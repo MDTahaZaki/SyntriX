@@ -20,8 +20,8 @@ export function Footer() {
               <Image
                 src="/logo.png"
                 alt="SYNTRIX Logo"
-                width={1536}
-                height={1024}
+                width={120}
+                height={80}
                 className="h-10 w-auto rounded-lg border border-cyan-500/30 dark:border-[#00e5ff]/30 object-contain shadow-[0_0_18px_-4px_rgba(0,229,255,0.4)] transition-transform duration-200 group-hover:scale-105"
               />
             </Link>
@@ -100,8 +100,8 @@ export function Footer() {
                 <Image
                   src="/logo.png"
                   alt=""
-                  width={1536}
-                  height={1024}
+                  width={40}
+                  height={40}
                   className="h-4 w-auto rounded-sm object-contain"
                 />
                 Register

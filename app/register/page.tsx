@@ -21,14 +21,14 @@ export default function RegisterPage() {
           Portal Standby
         </div>
 
-        <div className="mx-auto mb-6 inline-flex items-center justify-center rounded-2xl border border-purple-500/40 dark:border-[#b100ff]/50 bg-[#0a0b10] p-2 shadow-[0_0_28px_-6px_rgba(177,0,255,0.55)]">
+        <div className="mx-auto mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-purple-500/40 dark:border-[#b100ff]/50 bg-[#0a0b10] p-2 shadow-[0_0_28px_-6px_rgba(177,0,255,0.55)]">
           <Image
             src="/logo.png"
             alt="SYNTRIX Logo"
-            width={1536}
-            height={1024}
+            width={40}
+            height={40}
             priority
-            className="h-12 w-auto rounded-xl object-contain"
+            className="h-10 w-auto rounded-lg object-contain"
           />
         </div>
 

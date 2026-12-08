@@ -27,12 +27,12 @@ export function Navbar() {
           className="group flex items-center gap-2.5 sm:gap-3"
         >
           <Image
-            src="/yit new logo.svg"
+            src="/yit logo.png"
             alt="Yenepoya Institute of Technology Logo"
-            width={236}
-            height={54}
+            width={225}
+            height={225}
             priority
-            className="h-7 sm:h-8 w-auto object-contain dark:brightness-110 transition-transform duration-200 group-hover:scale-105"
+            className="h-8 w-auto rounded-lg border border-slate-200/80 dark:border-white/20 bg-white p-0.5 object-contain transition-transform duration-200 group-hover:scale-105"
           />
           <span
             aria-hidden="true"
@@ -44,7 +44,7 @@ export function Navbar() {
             width={1536}
             height={1024}
             priority
-            className="h-8 sm:h-9 w-auto rounded-lg border border-cyan-500/30 dark:border-[#00e5ff]/30 object-contain shadow-[0_0_15px_-4px_rgba(0,229,255,0.35)] transition-transform duration-200 group-hover:scale-105"
+            className="h-8 w-auto rounded-lg border border-cyan-500/30 dark:border-[#00e5ff]/30 object-contain shadow-[0_0_15px_-4px_rgba(0,229,255,0.35)] transition-transform duration-200 group-hover:scale-105"
           />
         </Link>
 

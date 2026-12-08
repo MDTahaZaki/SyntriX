@@ -44,16 +44,17 @@ export function Hero() {
             initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
-            className="w-full max-w-md sm:max-w-lg rounded-3xl bg-gradient-to-r from-[#00e5ff]/60 via-[#6e6bff]/50 to-[#b100ff]/60 p-[1.5px] shadow-[0_0_50px_-10px_rgba(0,229,255,0.45)]"
+            className="inline-block rounded-3xl bg-gradient-to-r from-[#00e5ff]/60 via-[#6e6bff]/50 to-[#b100ff]/60 p-[1.5px] shadow-[0_0_50px_-10px_rgba(0,229,255,0.45)]"
           >
-            <div className="overflow-hidden rounded-[22px] bg-[#0a0b10]">
+            <div className="overflow-hidden rounded-[22px] bg-[#0a0b10] p-1">
               <Image
                 src="/logo.png"
                 alt="SYNTRIX — National Level Hackathon"
                 width={1536}
                 height={1024}
+                sizes="250px"
                 priority
-                className="h-auto w-full object-cover"
+                className="max-w-[250px] w-full h-auto rounded-[18px] object-contain"
               />
             </div>
           </motion.div>
