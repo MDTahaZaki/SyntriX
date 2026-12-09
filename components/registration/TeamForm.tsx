@@ -46,6 +46,7 @@ export function TeamForm({
 }: TeamFormProps) {
   const [form, setForm] = useState<TeamData>(initialData);
   const [fieldErrors, setFieldErrors] = useState<FormFieldErrors>({});
+  const [duplicateError, setDuplicateError] = useState<string | null>(null);
 
   const clearFieldError = (field: keyof Omit<FormFieldErrors, "members">) => {
     setFieldErrors((prev) =>
@@ -63,6 +64,8 @@ export function TeamForm({
       nextMembers[index] = { ...nextMembers[index], [field]: value };
       return { ...prev, members: nextMembers };
     });
+
+    if (duplicateError) setDuplicateError(null);
 
     setFieldErrors((prev) => {
       if (!prev.members?.[index]?.[field]) return prev;
@@ -89,6 +92,7 @@ export function TeamForm({
 
   const removeMember = (index: number) => {
     if (form.members.length <= 1) return;
+    if (duplicateError) setDuplicateError(null);
     setForm((prev) => ({
       ...prev,
       members: prev.members.filter((_, i) => i !== index),
@@ -111,6 +115,9 @@ export function TeamForm({
 
     if (!form.teamName.trim()) {
       errors.teamName = "Team Name is required.";
+    } else if (/\s/.test(form.teamName)) {
+      errors.teamName =
+        "Team Name cannot contain spaces. Use underscores or single words (e.g., CyberNinjas).";
     }
     if (!form.college.trim()) {
       errors.college = "College / Institution is required.";
@@ -163,10 +170,40 @@ export function TeamForm({
       errors.members
     ) {
       setFieldErrors(errors);
+      setDuplicateError(null);
+      return;
+    }
+
+    const seenEmails = new Set<string>([form.leadEmail.trim().toLowerCase()]);
+    const seenPhones = new Set<string>([form.leadPhone.trim()]);
+    let hasDuplicate = false;
+
+    for (const member of form.members) {
+      const mEmail = member.email.trim().toLowerCase();
+      const mPhone = member.phone.trim();
+      if (!mEmail && !mPhone) continue;
+
+      if (
+        (mEmail && seenEmails.has(mEmail)) ||
+        (mPhone && seenPhones.has(mPhone))
+      ) {
+        hasDuplicate = true;
+        break;
+      }
+      if (mEmail) seenEmails.add(mEmail);
+      if (mPhone) seenPhones.add(mPhone);
+    }
+
+    if (hasDuplicate) {
+      setFieldErrors({});
+      setDuplicateError(
+        "Duplicate member detected. Each member must have a unique email and phone number."
+      );
       return;
     }
 
     setFieldErrors({});
+    setDuplicateError(null);
     onNext({
       ...form,
       teamName: form.teamName.trim(),
@@ -218,11 +255,24 @@ export function TeamForm({
           <input
             id="teamName"
             type="text"
-            placeholder="e.g. CyberSentinels"
+            placeholder="e.g. CyberNinjas"
             value={form.teamName}
             onChange={(e) => {
-              setForm((prev) => ({ ...prev, teamName: e.target.value }));
-              clearFieldError("teamName");
+              const raw = e.target.value;
+              if (/\s/.test(raw)) {
+                setForm((prev) => ({
+                  ...prev,
+                  teamName: raw.replace(/\s+/g, ""),
+                }));
+                setFieldErrors((prev) => ({
+                  ...prev,
+                  teamName:
+                    "Team Name cannot contain spaces. Use underscores or single words (e.g., CyberNinjas).",
+                }));
+              } else {
+                setForm((prev) => ({ ...prev, teamName: raw }));
+                clearFieldError("teamName");
+              }
             }}
             className={fieldErrors.teamName ? INPUT_ERROR : INPUT_DEFAULT}
           />
@@ -304,6 +354,7 @@ export function TeamForm({
               onChange={(e) => {
                 setForm((prev) => ({ ...prev, leadEmail: e.target.value }));
                 clearFieldError("leadEmail");
+                if (duplicateError) setDuplicateError(null);
               }}
               className={fieldErrors.leadEmail ? INPUT_ERROR : INPUT_DEFAULT}
             />
@@ -330,6 +381,7 @@ export function TeamForm({
               onChange={(e) => {
                 setForm((prev) => ({ ...prev, leadPhone: e.target.value }));
                 clearFieldError("leadPhone");
+                if (duplicateError) setDuplicateError(null);
               }}
               className={fieldErrors.leadPhone ? INPUT_ERROR : INPUT_DEFAULT}
             />
@@ -444,6 +496,15 @@ export function TeamForm({
           })}
         </div>
       </div>
+
+      {duplicateError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 font-mono text-xs text-rose-600 dark:text-rose-400"
+        >
+          {duplicateError}
+        </div>
+      )}
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button
