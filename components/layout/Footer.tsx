@@ -54,7 +54,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-purple-600 dark:text-[#b100ff]" />
-                <span>Main Innovation Arena, National Tech Campus</span>
+                <span>Yenepoya Institute of Technology, Moodbidri</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-[#00e5ff]" />
@@ -92,6 +92,18 @@ export function Footer() {
                 className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
               >
                 Prizes
+              </Link>
+              <Link
+                href="/#contact"
+                className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+              >
+                Contact Us
+              </Link>
+              <Link
+                href="/#location"
+                className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+              >
+                Location
               </Link>
               <Link
                 href="/register"

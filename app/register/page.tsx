@@ -58,7 +58,7 @@ export default function RegisterPage() {
           <div className="flex items-center gap-2 sm:flex-col sm:gap-1">
             <MapPin className="h-4 w-4 text-cyan-600 dark:text-[#00e5ff]" />
             <span className="font-mono text-slate-700 dark:text-slate-200">
-              National Tech Campus
+              YIT, Moodbidri
             </span>
           </div>
         </div>

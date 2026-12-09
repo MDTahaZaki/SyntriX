@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 
-const MAPS_DIRECT_LINK = "https://maps.app.goo.gl/Zr4B265KcNckFwdRA";
+const MAPS_DIRECT_LINK = "https://maps.app.goo.gl/8GekezWTXwMaxFk59?g_st=ac";
 const MAPS_EMBED_URL =
   "https://maps.google.com/maps?q=Yenepoya%20Institute%20of%20Technology%2C%20Moodbidri&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
@@ -20,7 +20,7 @@ export function Location() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-[#00e5ff]">
-            {"// 05. VENUE & COORDINATES"}
+            {"// 06. VENUE & COORDINATES"}
           </span>
           <h2 className="mt-3 font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Yenepoya Institute of Technology

@@ -93,12 +93,15 @@ export function Hero() {
               <Calendar className="h-4 w-4 shrink-0 text-cyan-600 dark:text-[#00e5ff]" />
               <span className="font-mono">1–2 April 2027</span>
             </div>
-            <div className="inline-flex items-center gap-2.5 rounded-2xl glass-panel px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
+            <Link
+              href="#location"
+              className="inline-flex items-center gap-2.5 rounded-2xl glass-panel px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-purple-500/50 dark:hover:border-[#b100ff]/50 transition-colors"
+            >
               <MapPin className="h-4 w-4 shrink-0 text-purple-600 dark:text-[#b100ff]" />
               <span className="font-mono">
-                Main Innovation Arena, National Tech Campus
+                Yenepoya Institute of Technology, Moodbidri
               </span>
-            </div>
+            </Link>
           </motion.div>
 
           {/* Primary CTAs */}
