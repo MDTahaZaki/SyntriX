@@ -11,8 +11,32 @@ interface TeamFormProps {
   onNext: (data: TeamData) => void;
 }
 
-const INPUT_CLASS =
-  "w-full rounded-xl border border-slate-200/90 dark:border-white/15 bg-white/80 dark:bg-[#0a0b10]/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-500 dark:focus:border-[#00e5ff] focus:outline-none focus:ring-1 focus:ring-cyan-500/40 dark:focus:ring-[#00e5ff]/40 transition-colors";
+interface MemberFieldErrors {
+  name?: string;
+  email?: string;
+  phone?: string;
+}
+
+interface FormFieldErrors {
+  teamName?: string;
+  college?: string;
+  leadName?: string;
+  leadEmail?: string;
+  leadPhone?: string;
+  members?: Record<number, MemberFieldErrors>;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_REGEX = /^\d{10}$/;
+
+const INPUT_BASE =
+  "w-full rounded-xl border bg-white/80 dark:bg-[#0a0b10]/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 transition-colors";
+
+const INPUT_DEFAULT =
+  `${INPUT_BASE} border-slate-200/90 dark:border-white/15 focus:border-cyan-500 dark:focus:border-[#00e5ff] focus:ring-cyan-500/40 dark:focus:ring-[#00e5ff]/40`;
+
+const INPUT_ERROR =
+  `${INPUT_BASE} border-rose-500/80 dark:border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/40`;
 
 export function TeamForm({
   domain,
@@ -21,7 +45,13 @@ export function TeamForm({
   onNext,
 }: TeamFormProps) {
   const [form, setForm] = useState<TeamData>(initialData);
-  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FormFieldErrors>({});
+
+  const clearFieldError = (field: keyof Omit<FormFieldErrors, "members">) => {
+    setFieldErrors((prev) =>
+      prev[field] ? { ...prev, [field]: undefined } : prev
+    );
+  };
 
   const updateMember = (
     index: number,
@@ -32,6 +62,20 @@ export function TeamForm({
       const nextMembers = [...prev.members];
       nextMembers[index] = { ...nextMembers[index], [field]: value };
       return { ...prev, members: nextMembers };
+    });
+
+    setFieldErrors((prev) => {
+      if (!prev.members?.[index]?.[field]) return prev;
+      return {
+        ...prev,
+        members: {
+          ...prev.members,
+          [index]: {
+            ...prev.members[index],
+            [field]: undefined,
+          },
+        },
+      };
     });
   };
 
@@ -49,34 +93,80 @@ export function TeamForm({
       ...prev,
       members: prev.members.filter((_, i) => i !== index),
     }));
+    setFieldErrors((prev) => {
+      if (!prev.members) return prev;
+      const reindexed: Record<number, MemberFieldErrors> = {};
+      Object.entries(prev.members).forEach(([key, val]) => {
+        const idx = Number(key);
+        if (idx < index) reindexed[idx] = val;
+        else if (idx > index) reindexed[idx - 1] = val;
+      });
+      return { ...prev, members: reindexed };
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const errors: FormFieldErrors = {};
+
+    if (!form.teamName.trim()) {
+      errors.teamName = "Team Name is required.";
+    }
+    if (!form.college.trim()) {
+      errors.college = "College / Institution is required.";
+    }
+    if (!form.leadName.trim()) {
+      errors.leadName = "Team Lead name is required.";
+    }
+    if (!EMAIL_REGEX.test(form.leadEmail.trim())) {
+      errors.leadEmail = "Enter a valid email address (e.g. name@domain.com).";
+    }
+    if (!PHONE_REGEX.test(form.leadPhone.trim())) {
+      errors.leadPhone = "Phone number must be exactly 10 digits.";
+    }
+
+    const memberErrors: Record<number, MemberFieldErrors> = {};
+    form.members.forEach((member, index) => {
+      const hasAnyValue =
+        member.name.trim() !== "" ||
+        member.email.trim() !== "" ||
+        member.phone.trim() !== "";
+
+      if (!hasAnyValue) return;
+
+      const mErr: MemberFieldErrors = {};
+      if (!member.name.trim()) {
+        mErr.name = "Member name is required.";
+      }
+      if (!EMAIL_REGEX.test(member.email.trim())) {
+        mErr.email = "Enter a valid email address.";
+      }
+      if (!PHONE_REGEX.test(member.phone.trim())) {
+        mErr.phone = "Phone number must be exactly 10 digits.";
+      }
+
+      if (mErr.name || mErr.email || mErr.phone) {
+        memberErrors[index] = mErr;
+      }
+    });
+
+    if (Object.keys(memberErrors).length > 0) {
+      errors.members = memberErrors;
+    }
+
     if (
-      !form.teamName.trim() ||
-      !form.college.trim() ||
-      !form.leadName.trim() ||
-      !form.leadEmail.trim() ||
-      !form.leadPhone.trim()
+      errors.teamName ||
+      errors.college ||
+      errors.leadName ||
+      errors.leadEmail ||
+      errors.leadPhone ||
+      errors.members
     ) {
-      setError("Please fill in Team Name, College, and all Team Lead details.");
+      setFieldErrors(errors);
       return;
     }
 
-    const incompleteMember = form.members.find(
-      (m) =>
-        (m.name.trim() || m.email.trim() || m.phone.trim()) &&
-        (!m.name.trim() || !m.email.trim() || !m.phone.trim())
-    );
-    if (incompleteMember) {
-      setError(
-        "Please complete all fields for any added team member, or remove unused rows."
-      );
-      return;
-    }
-
-    setError(null);
+    setFieldErrors({});
     onNext({
       ...form,
       teamName: form.teamName.trim(),
@@ -97,6 +187,7 @@ export function TeamForm({
   return (
     <form
       onSubmit={handleSubmit}
+      noValidate
       className="rounded-3xl glass-panel-elevated glow-cyan p-6 sm:p-8 space-y-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-white/10 pb-5">
@@ -125,14 +216,19 @@ export function TeamForm({
           <input
             id="teamName"
             type="text"
-            required
             placeholder="e.g. CyberSentinels"
             value={form.teamName}
-            onChange={(e) =>
-              setForm((prev) => ({ ...prev, teamName: e.target.value }))
-            }
-            className={INPUT_CLASS}
+            onChange={(e) => {
+              setForm((prev) => ({ ...prev, teamName: e.target.value }));
+              clearFieldError("teamName");
+            }}
+            className={fieldErrors.teamName ? INPUT_ERROR : INPUT_DEFAULT}
           />
+          {fieldErrors.teamName && (
+            <p className="mt-1 font-mono text-xs text-rose-500">
+              {fieldErrors.teamName}
+            </p>
+          )}
         </div>
 
         <div>
@@ -145,14 +241,19 @@ export function TeamForm({
           <input
             id="college"
             type="text"
-            required
             placeholder="e.g. Yenepoya Institute of Technology"
             value={form.college}
-            onChange={(e) =>
-              setForm((prev) => ({ ...prev, college: e.target.value }))
-            }
-            className={INPUT_CLASS}
+            onChange={(e) => {
+              setForm((prev) => ({ ...prev, college: e.target.value }));
+              clearFieldError("college");
+            }}
+            className={fieldErrors.college ? INPUT_ERROR : INPUT_DEFAULT}
           />
+          {fieldErrors.college && (
+            <p className="mt-1 font-mono text-xs text-rose-500">
+              {fieldErrors.college}
+            </p>
+          )}
         </div>
       </div>
 
@@ -172,14 +273,19 @@ export function TeamForm({
             <input
               id="leadName"
               type="text"
-              required
               placeholder="Lead name"
               value={form.leadName}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, leadName: e.target.value }))
-              }
-              className={INPUT_CLASS}
+              onChange={(e) => {
+                setForm((prev) => ({ ...prev, leadName: e.target.value }));
+                clearFieldError("leadName");
+              }}
+              className={fieldErrors.leadName ? INPUT_ERROR : INPUT_DEFAULT}
             />
+            {fieldErrors.leadName && (
+              <p className="mt-1 font-mono text-xs text-rose-500">
+                {fieldErrors.leadName}
+              </p>
+            )}
           </div>
           <div>
             <label
@@ -191,33 +297,45 @@ export function TeamForm({
             <input
               id="leadEmail"
               type="email"
-              required
               placeholder="lead@college.edu"
               value={form.leadEmail}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, leadEmail: e.target.value }))
-              }
-              className={INPUT_CLASS}
+              onChange={(e) => {
+                setForm((prev) => ({ ...prev, leadEmail: e.target.value }));
+                clearFieldError("leadEmail");
+              }}
+              className={fieldErrors.leadEmail ? INPUT_ERROR : INPUT_DEFAULT}
             />
+            {fieldErrors.leadEmail && (
+              <p className="mt-1 font-mono text-xs text-rose-500">
+                {fieldErrors.leadEmail}
+              </p>
+            )}
           </div>
           <div>
             <label
               htmlFor="leadPhone"
               className="mb-1.5 block font-mono text-xs text-slate-600 dark:text-slate-400"
             >
-              Phone Number *
+              Phone Number (10 Digits) *
             </label>
             <input
               id="leadPhone"
               type="tel"
-              required
-              placeholder="+91 98765 43210"
+              inputMode="numeric"
+              maxLength={10}
+              placeholder="9876543210"
               value={form.leadPhone}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, leadPhone: e.target.value }))
-              }
-              className={INPUT_CLASS}
+              onChange={(e) => {
+                setForm((prev) => ({ ...prev, leadPhone: e.target.value }));
+                clearFieldError("leadPhone");
+              }}
+              className={fieldErrors.leadPhone ? INPUT_ERROR : INPUT_DEFAULT}
             />
+            {fieldErrors.leadPhone && (
+              <p className="mt-1 font-mono text-xs text-rose-500">
+                {fieldErrors.leadPhone}
+              </p>
+            )}
           </div>
         </div>
       </div>
@@ -243,64 +361,87 @@ export function TeamForm({
         </div>
 
         <div className="space-y-3">
-          {form.members.map((member, index) => (
-            <div
-              key={index}
-              className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.02] dark:bg-white/[0.02] p-4"
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  Member 0{index + 2}
-                </span>
-                {form.members.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => removeMember(index)}
-                    aria-label={`Remove member ${index + 2}`}
-                    className="inline-flex items-center gap-1 font-mono text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                    Remove
-                  </button>
-                )}
-              </div>
+          {form.members.map((member, index) => {
+            const mErr = fieldErrors.members?.[index];
+            return (
+              <div
+                key={index}
+                className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.02] dark:bg-white/[0.02] p-4"
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    Member 0{index + 2}
+                  </span>
+                  {form.members.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeMember(index)}
+                      aria-label={`Remove member ${index + 2}`}
+                      className="inline-flex items-center gap-1 font-mono text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Remove
+                    </button>
+                  )}
+                </div>
 
-              <div className="grid gap-3 sm:grid-cols-3">
-                <input
-                  type="text"
-                  placeholder="Full Name"
-                  value={member.name}
-                  onChange={(e) => updateMember(index, "name", e.target.value)}
-                  className={INPUT_CLASS}
-                />
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  value={member.email}
-                  onChange={(e) => updateMember(index, "email", e.target.value)}
-                  className={INPUT_CLASS}
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone Number"
-                  value={member.phone}
-                  onChange={(e) => updateMember(index, "phone", e.target.value)}
-                  className={INPUT_CLASS}
-                />
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div>
+                    <input
+                      type="text"
+                      placeholder="Full Name"
+                      value={member.name}
+                      onChange={(e) =>
+                        updateMember(index, "name", e.target.value)
+                      }
+                      className={mErr?.name ? INPUT_ERROR : INPUT_DEFAULT}
+                    />
+                    {mErr?.name && (
+                      <p className="mt-1 font-mono text-xs text-rose-500">
+                        {mErr.name}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <input
+                      type="email"
+                      placeholder="Email Address"
+                      value={member.email}
+                      onChange={(e) =>
+                        updateMember(index, "email", e.target.value)
+                      }
+                      className={mErr?.email ? INPUT_ERROR : INPUT_DEFAULT}
+                    />
+                    {mErr?.email && (
+                      <p className="mt-1 font-mono text-xs text-rose-500">
+                        {mErr.email}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      placeholder="10-Digit Phone"
+                      value={member.phone}
+                      onChange={(e) =>
+                        updateMember(index, "phone", e.target.value)
+                      }
+                      className={mErr?.phone ? INPUT_ERROR : INPUT_DEFAULT}
+                    />
+                    {mErr?.phone && (
+                      <p className="mt-1 font-mono text-xs text-rose-500">
+                        {mErr.phone}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
-
-      {error && (
-        <div
-          role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 font-mono text-xs text-rose-700 dark:text-rose-300"
-        >
-          {error}
-        </div>
-      )}
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button

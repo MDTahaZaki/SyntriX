@@ -80,6 +80,22 @@ export function RegistrationFlow() {
       });
 
       if (error) {
+        if (error.code === "23505") {
+          const detail = `${error.message} ${error.details ?? ""}`.toLowerCase();
+          if (detail.includes("team_name")) {
+            setSubmitError("This Team Name is already taken.");
+            return;
+          }
+          if (detail.includes("lead_email")) {
+            setSubmitError("This email is already registered.");
+            return;
+          }
+          setSubmitError(
+            "A team with this Team Name or Lead Email is already registered."
+          );
+          return;
+        }
+
         setSubmitError(
           error.message || "Failed to submit your registration. Please try again."
         );
