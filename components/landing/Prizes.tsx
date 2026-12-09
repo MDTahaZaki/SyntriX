@@ -100,8 +100,8 @@ export function Prizes() {
                 <div className="font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                   Prize Pool
                 </div>
-                <div className="mt-1 font-mono text-3xl font-extrabold bg-gradient-to-r from-cyan-600 to-purple-600 dark:from-[#00e5ff] dark:to-[#b100ff] bg-clip-text text-transparent sm:text-4xl">
-                  ₹1,50,000
+                <div className="mt-1 font-mono text-2xl font-extrabold bg-gradient-to-r from-cyan-600 to-purple-600 dark:from-[#00e5ff] dark:to-[#b100ff] bg-clip-text text-transparent sm:text-3xl">
+                  Announcing Soon
                 </div>
                 <div className="mt-1.5 font-mono text-xs font-medium text-slate-600 dark:text-slate-300">
                   + Cloud Credits, Mentorship &amp; Trophy
