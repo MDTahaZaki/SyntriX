@@ -232,7 +232,7 @@ export function AdminDashboard() {
         if (domainShortlistedCount === 25) {
           setDomainFullNotice(
             targetTeam.domain === "cybersecurity"
-              ? "Cybersecurity"
+              ? "Cybersecurity & Blockchain"
               : "Agentic AI"
           );
         }
@@ -278,7 +278,7 @@ export function AdminDashboard() {
     doc.setFontSize(10);
     doc.setTextColor(71, 85, 105);
     doc.text(
-      `Exported: ${new Date().toLocaleString("en-IN")} | Total Shortlisted: ${shortlistedTeams.length} (Cybersecurity: ${cyberCount}, Agentic AI: ${aiCount})`,
+      `Exported: ${new Date().toLocaleString("en-IN")} | Total Shortlisted: ${shortlistedTeams.length} (Cybersecurity & Blockchain: ${cyberCount}, Agentic AI: ${aiCount})`,
       14,
       23
     );
@@ -296,7 +296,9 @@ export function AdminDashboard() {
         ],
       ],
       body: shortlistedTeams.map((team) => [
-        team.domain === "cybersecurity" ? "Cybersecurity" : "Agentic AI",
+        team.domain === "cybersecurity"
+          ? "Cybersecurity & Blockchain"
+          : "Agentic AI",
         team.team_name,
         team.college_name,
         team.lead_name,
@@ -484,7 +486,7 @@ export function AdminDashboard() {
         <div className="rounded-2xl glass-panel-elevated glow-cyan p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Cyber Shortlisted
+              Cyber &amp; Blockchain Shortlisted
             </span>
             <ShieldAlert className="h-4 w-4 text-cyan-600 dark:text-[#00e5ff]" />
           </div>
@@ -523,7 +525,7 @@ export function AdminDashboard() {
           {(
             [
               { key: "all", label: "All Domains" },
-              { key: "cybersecurity", label: "Cybersecurity" },
+              { key: "cybersecurity", label: "Cyber & Blockchain" },
               { key: "agentic-ai", label: "Agentic AI" },
             ] as const
           ).map((tab) => (
@@ -635,7 +637,7 @@ export function AdminDashboard() {
                             : "border-purple-500/40 dark:border-[#b100ff]/40 bg-purple-500/10 dark:bg-[#b100ff]/10 text-purple-800 dark:text-[#b100ff]"
                         }`}
                       >
-                        {isCyber ? "Cybersecurity" : "Agentic AI"}
+                        {isCyber ? "Cybersecurity & Blockchain" : "Agentic AI"}
                       </span>
                     </div>
 

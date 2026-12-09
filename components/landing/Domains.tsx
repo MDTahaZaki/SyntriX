@@ -16,9 +16,9 @@ interface DomainTrack {
 const DOMAINS: DomainTrack[] = [
   {
     id: "cybersecurity",
-    title: "Cybersecurity",
+    title: "Cybersecurity & Blockchain",
     subtitle:
-      "Defend critical infrastructure, harden APIs, and neutralize evolving threat vectors in real time.",
+      "Defend critical infrastructure, harden APIs, secure smart contracts, and neutralize evolving threat vectors in real time.",
     badge: "0/25 Teams Shortlisted",
     accent: "cyan",
     icon: ShieldAlert,

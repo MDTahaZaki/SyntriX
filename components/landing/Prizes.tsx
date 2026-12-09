@@ -6,10 +6,10 @@ import { Award, Bot, Crown, Shield, Sparkles } from "lucide-react";
 
 const TRACK_PRIZES = [
   {
-    title: "Cybersecurity Winner",
+    title: "Cybersecurity & Blockchain Winner",
     perks: "Trophy + Security Lab Vouchers & Hardware Keys",
     description:
-      "Awarded to the strongest defensive or offensive security prototype in the Cybersecurity track.",
+      "Awarded to the strongest defensive, offensive, or blockchain security prototype in the Cybersecurity & Blockchain track.",
     icon: Shield,
     accent: "cyan" as const,
   },

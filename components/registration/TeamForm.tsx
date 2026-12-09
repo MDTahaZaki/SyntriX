@@ -200,7 +200,9 @@ export function TeamForm({
           </h2>
         </div>
         <span className="rounded-full border border-purple-500/40 dark:border-[#b100ff]/40 bg-purple-500/10 dark:bg-[#b100ff]/10 px-3.5 py-1 font-mono text-xs font-semibold uppercase text-purple-800 dark:text-[#b100ff]">
-          {domain === "cybersecurity" ? "Cybersecurity" : "Agentic AI"}
+          {domain === "cybersecurity"
+            ? "Cybersecurity & Blockchain"
+            : "Agentic AI"}
         </span>
       </div>
 

@@ -22,7 +22,8 @@ const HIGHLIGHTS = [
   {
     value: "25 / Domain",
     label: "Balanced Cohorts",
-    description: "Equal capacity across Cybersecurity and Agentic AI tracks.",
+    description:
+      "Equal capacity across Cybersecurity & Blockchain and Agentic AI tracks.",
     icon: ShieldCheck,
     accent: "cyan",
   },

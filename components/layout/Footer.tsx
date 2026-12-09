@@ -28,7 +28,7 @@ export function Footer() {
             <p className="max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               National-Level 24-Hour Hackathon uniting builders in{" "}
               <span className="text-cyan-700 dark:text-[#00e5ff] font-medium">
-                Cybersecurity
+                Cybersecurity &amp; Blockchain
               </span>{" "}
               and{" "}
               <span className="text-purple-700 dark:text-[#b100ff] font-medium">

@@ -82,7 +82,7 @@ const SCHEDULE: DaySchedule[] = [
         time: "02:30 PM",
         title: "Top Finalist Main-Stage Pitches",
         description:
-          "Top teams from Cybersecurity and Agentic AI demo before the grand jury.",
+          "Top teams from Cybersecurity & Blockchain and Agentic AI demo before the grand jury.",
       },
       {
         time: "04:30 PM",

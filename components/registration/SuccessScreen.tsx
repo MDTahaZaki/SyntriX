@@ -43,7 +43,9 @@ export function SuccessScreen({ teamName, domain }: SuccessScreenProps) {
             </span>
             <span className="text-slate-400">•</span>
             <span className="text-purple-700 dark:text-[#b100ff]">
-              {domain === "cybersecurity" ? "Cybersecurity" : "Agentic AI"}
+              {domain === "cybersecurity"
+                ? "Cybersecurity & Blockchain"
+                : "Agentic AI"}
             </span>
           </div>
 
