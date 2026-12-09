@@ -7,8 +7,7 @@ import { Award, Bot, Crown, Shield, Sparkles } from "lucide-react";
 const TRACK_PRIZES = [
   {
     title: "Cybersecurity Winner",
-    amount: "₹75,000",
-    perks: "Cash Prize + Security Lab Vouchers & Hardware Keys",
+    perks: "Trophy + Security Lab Vouchers & Hardware Keys",
     description:
       "Awarded to the strongest defensive or offensive security prototype in the Cybersecurity track.",
     icon: Shield,
@@ -16,8 +15,7 @@ const TRACK_PRIZES = [
   },
   {
     title: "Agentic AI Winner",
-    amount: "₹75,000",
-    perks: "Cash Prize + GPU Compute Credits & API Grants",
+    perks: "Trophy + GPU Compute Credits & API Grants",
     description:
       "Awarded to the most reliable, creative, and impactful autonomous system in the Agentic AI track.",
     icon: Bot,
@@ -25,8 +23,7 @@ const TRACK_PRIZES = [
   },
   {
     title: "Best Runner-Up",
-    amount: "₹50,000",
-    perks: "Cash Prize + Developer Tooling Suite & Merch",
+    perks: "Certificate + Developer Tooling Suite & Merch",
     description:
       "Recognizing the second-highest scoring team across technical execution and live demo resilience.",
     icon: Award,
@@ -34,8 +31,7 @@ const TRACK_PRIZES = [
   },
   {
     title: "Best Innovation & Impact",
-    amount: "₹25,000",
-    perks: "Cash Prize + Incubation Fast-Track Pitch",
+    perks: "Certificate + Incubation Fast-Track Pitch",
     description:
       "Special jury distinction for bold original architecture and immediate real-world deployability.",
     icon: Sparkles,
@@ -101,7 +97,10 @@ export function Prizes() {
               </div>
 
               <div className="shrink-0 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.03] dark:bg-white/[0.04] px-6 py-5 text-left lg:text-right">
-                <div className="font-mono text-3xl font-extrabold bg-gradient-to-r from-cyan-600 to-purple-600 dark:from-[#00e5ff] dark:to-[#b100ff] bg-clip-text text-transparent sm:text-4xl">
+                <div className="font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  Prize Pool
+                </div>
+                <div className="mt-1 font-mono text-3xl font-extrabold bg-gradient-to-r from-cyan-600 to-purple-600 dark:from-[#00e5ff] dark:to-[#b100ff] bg-clip-text text-transparent sm:text-4xl">
                   ₹1,50,000
                 </div>
                 <div className="mt-1.5 font-mono text-xs font-medium text-slate-600 dark:text-slate-300">
@@ -142,15 +141,6 @@ export function Prizes() {
                   <h3 className="font-mono text-lg font-bold text-slate-900 dark:text-white">
                     {prize.title}
                   </h3>
-                  <div
-                    className={`mt-2 font-mono text-2xl font-extrabold ${
-                      isCyan
-                        ? "text-cyan-700 dark:text-[#00e5ff]"
-                        : "text-purple-700 dark:text-[#b100ff]"
-                    }`}
-                  >
-                    {prize.amount}
-                  </div>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {prize.description}
                   </p>
