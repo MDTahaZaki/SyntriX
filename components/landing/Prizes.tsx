@@ -51,7 +51,7 @@ export function Prizes() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-purple-700 dark:text-[#b100ff]">
-            {"// 04. Prize Pool & Honors"}
+            {"// 05. Prize Pool & Honors"}
           </span>
           <h2 className="mt-3 font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Compete for Top Honors

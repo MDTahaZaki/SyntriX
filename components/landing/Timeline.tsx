@@ -106,7 +106,7 @@ export function Timeline() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-[#00e5ff]">
-            {"// 03. Event Timeline"}
+            {"// 04. Event Timeline"}
           </span>
           <h2 className="mt-3 font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             24 Hours in Motion
