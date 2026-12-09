@@ -19,7 +19,7 @@ const DOMAINS: DomainTrack[] = [
     title: "Cybersecurity",
     subtitle:
       "Defend critical infrastructure, harden APIs, and neutralize evolving threat vectors in real time.",
-    badge: "0/25 Teams Approved",
+    badge: "0/25 Teams Shortlisted",
     accent: "cyan",
     icon: ShieldAlert,
   },
@@ -28,7 +28,7 @@ const DOMAINS: DomainTrack[] = [
     title: "Agentic AI",
     subtitle:
       "Architect reliable multi-agent systems capable of reasoning, tool execution, and verifiable autonomy.",
-    badge: "0/25 Teams Approved",
+    badge: "0/25 Teams Shortlisted",
     accent: "purple",
     icon: Bot,
   },
