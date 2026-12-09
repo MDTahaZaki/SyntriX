@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, FileText, Send, Video } from "lucide-react";
+import { ArrowLeft, FileText, Loader2, Send, Video } from "lucide-react";
 import type { IdeaScreeningData } from "./types";
 
 interface IdeaScreeningProps {
   initialData: IdeaScreeningData;
+  isSubmitting: boolean;
+  submitError: string | null;
   onBack: () => void;
-  onSubmit: (data: IdeaScreeningData) => void;
+  onSubmit: (data: IdeaScreeningData) => Promise<void> | void;
 }
 
 function isValidHttpUrl(value: string): boolean {
@@ -24,6 +26,8 @@ const INPUT_CLASS =
 
 export function IdeaScreening({
   initialData,
+  isSubmitting,
+  submitError,
   onBack,
   onSubmit,
 }: IdeaScreeningProps) {
@@ -87,6 +91,7 @@ export function IdeaScreening({
           id="pptLink"
           type="url"
           required
+          disabled={isSubmitting}
           placeholder="https://drive.google.com/..."
           value={pptLink}
           onChange={(e) => {
@@ -119,6 +124,7 @@ export function IdeaScreening({
           id="videoLink"
           type="url"
           required
+          disabled={isSubmitting}
           placeholder="https://drive.google.com/..."
           value={videoLink}
           onChange={(e) => {
@@ -139,11 +145,21 @@ export function IdeaScreening({
         )}
       </div>
 
+      {submitError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 font-mono text-xs text-rose-700 dark:text-rose-300"
+        >
+          {submitError}
+        </div>
+      )}
+
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-2 rounded-xl glass-panel px-5 py-3 font-mono text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 transition-colors cursor-pointer"
+          disabled={isSubmitting}
+          className="inline-flex items-center justify-center gap-2 rounded-xl glass-panel px-5 py-3 font-mono text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ArrowLeft className="h-4 w-4" />
           Back
@@ -151,10 +167,20 @@ export function IdeaScreening({
 
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-7 py-3 font-mono text-sm font-bold text-white shadow-[0_0_28px_-6px_rgba(177,0,255,0.65)] transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+          disabled={isSubmitting}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-7 py-3 font-mono text-sm font-bold text-white shadow-[0_0_28px_-6px_rgba(177,0,255,0.65)] transition-transform duration-200 hover:scale-[1.02] cursor-pointer disabled:opacity-60 disabled:hover:scale-100 disabled:cursor-not-allowed"
         >
-          <Send className="h-4 w-4" />
-          Submit Idea for Review
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Submitting...
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" />
+              Submit Idea for Review
+            </>
+          )}
         </button>
       </div>
     </form>

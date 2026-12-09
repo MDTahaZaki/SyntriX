@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import { getSupabaseClient } from "@/lib/supabase/client";
 import { DomainSelect } from "./DomainSelect";
 import { TeamForm } from "./TeamForm";
 import { IdeaScreening } from "./IdeaScreening";
@@ -39,6 +40,8 @@ export function RegistrationFlow() {
   const [domain, setDomain] = useState<DomainId | null>(null);
   const [teamData, setTeamData] = useState<TeamData>(INITIAL_TEAM);
   const [ideaData, setIdeaData] = useState<IdeaScreeningData>(INITIAL_IDEA);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleDomainSelect = (selected: DomainId) => {
     setDomain(selected);
@@ -47,20 +50,52 @@ export function RegistrationFlow() {
 
   const handleTeamNext = (data: TeamData) => {
     setTeamData(data);
+    setSubmitError(null);
     setStep("idea-screening");
   };
 
-  const handleIdeaSubmit = (data: IdeaScreeningData) => {
+  const handleIdeaSubmit = async (data: IdeaScreeningData) => {
+    if (!domain) {
+      setSubmitError("Please select a competition domain first.");
+      return;
+    }
+
     setIdeaData(data);
-    const payload = {
-      round: "Round 1: Online Idea Screening",
-      domain,
-      team: teamData,
-      ideaScreening: data,
-      submittedAt: new Date().toISOString(),
-    };
-    console.log("SYNTRIX Round 1 Submission Payload:", payload);
-    setStep("success");
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const supabase = getSupabaseClient();
+      const { error } = await supabase.from("teams").insert({
+        team_name: teamData.teamName,
+        college_name: teamData.college,
+        domain,
+        lead_name: teamData.leadName,
+        lead_email: teamData.leadEmail,
+        lead_phone: teamData.leadPhone,
+        members: teamData.members,
+        ppt_link: data.pptLink,
+        video_link: data.videoLink,
+        status: "pending",
+      });
+
+      if (error) {
+        setSubmitError(
+          error.message || "Failed to submit your registration. Please try again."
+        );
+        return;
+      }
+
+      setStep("success");
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "An unexpected error occurred while submitting. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const activeIndex = STEP_LABELS.findIndex((s) => s.key === step);
@@ -159,6 +194,8 @@ export function RegistrationFlow() {
           >
             <IdeaScreening
               initialData={ideaData}
+              isSubmitting={isSubmitting}
+              submitError={submitError}
               onBack={() => setStep("team-form")}
               onSubmit={handleIdeaSubmit}
             />
