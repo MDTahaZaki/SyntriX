@@ -14,6 +14,8 @@
     "@tsparticles/react": "^4.6.0",
     "@tsparticles/slim": "^4.6.0",
     "framer-motion": "^15.0.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
     "lucide-react": "^1.89.0",
     "next": "16.5.1",
     "react": "19.3.1",

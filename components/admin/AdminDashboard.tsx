@@ -2,20 +2,25 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
 import {
   Building2,
   CheckCircle2,
   Clock,
+  Download,
   ExternalLink,
   Loader2,
   LogOut,
   Mail,
+  PartyPopper,
   Phone,
   RefreshCw,
   Search,
   ShieldAlert,
   UserCheck,
   Users,
+  X,
   XCircle,
 } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase/client";
@@ -82,6 +87,7 @@ export function AdminDashboard() {
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [domainFullNotice, setDomainFullNotice] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [domainFilter, setDomainFilter] = useState<
@@ -91,7 +97,7 @@ export function AdminDashboard() {
     "all" | "pending" | "shortlisted" | "rejected"
   >("all");
 
-  const loadTeams = useCallback(async () => {
+  const fetchTeams = useCallback(async () => {
     setLoading(true);
     setFetchError(null);
     try {
@@ -196,6 +202,7 @@ export function AdminDashboard() {
     teamId: string,
     nextStatus: "shortlisted" | "rejected"
   ) => {
+    const targetTeam = teams.find((t) => t.id === teamId);
     setUpdatingId(teamId);
     setFetchError(null);
     try {
@@ -210,11 +217,26 @@ export function AdminDashboard() {
         return;
       }
 
-      setTeams((prev) =>
-        prev.map((team) =>
-          team.id === teamId ? { ...team, status: nextStatus } : team
-        )
+      const updatedTeams = teams.map((team) =>
+        team.id === teamId ? { ...team, status: nextStatus } : team
       );
+      setTeams(updatedTeams);
+
+      if (nextStatus === "shortlisted" && targetTeam) {
+        const domainShortlistedCount = updatedTeams.filter(
+          (t) =>
+            t.domain === targetTeam.domain &&
+            (t.status || "").toLowerCase() === "shortlisted"
+        ).length;
+
+        if (domainShortlistedCount === 25) {
+          setDomainFullNotice(
+            targetTeam.domain === "cybersecurity"
+              ? "Cybersecurity"
+              : "Agentic AI"
+          );
+        }
+      }
     } catch (err) {
       setFetchError(
         err instanceof Error ? err.message : "Failed to update team status."
@@ -222,6 +244,80 @@ export function AdminDashboard() {
     } finally {
       setUpdatingId(null);
     }
+  };
+
+  const handleExportPdf = () => {
+    const shortlistedTeams = teams.filter(
+      (t) => (t.status || "").toLowerCase() === "shortlisted"
+    );
+
+    if (shortlistedTeams.length === 0) {
+      window.alert("No teams shortlisted yet.");
+      return;
+    }
+
+    const doc = new jsPDF({
+      orientation: "landscape",
+      unit: "mm",
+      format: "a4",
+    });
+
+    const cyberCount = shortlistedTeams.filter(
+      (t) => t.domain === "cybersecurity"
+    ).length;
+    const aiCount = shortlistedTeams.filter(
+      (t) => t.domain === "agentic-ai"
+    ).length;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(16);
+    doc.setTextColor(15, 23, 42);
+    doc.text("SYNTRIX 2027 - Round 1 Shortlisted Teams", 14, 16);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.setTextColor(71, 85, 105);
+    doc.text(
+      `Exported: ${new Date().toLocaleString("en-IN")} | Total Shortlisted: ${shortlistedTeams.length} (Cybersecurity: ${cyberCount}, Agentic AI: ${aiCount})`,
+      14,
+      23
+    );
+
+    autoTable(doc, {
+      startY: 28,
+      head: [
+        [
+          "Domain",
+          "Team Name",
+          "College",
+          "Lead Name",
+          "Lead Email",
+          "Lead Phone",
+        ],
+      ],
+      body: shortlistedTeams.map((team) => [
+        team.domain === "cybersecurity" ? "Cybersecurity" : "Agentic AI",
+        team.team_name,
+        team.college_name,
+        team.lead_name,
+        team.lead_email,
+        team.lead_phone,
+      ]),
+      styles: {
+        fontSize: 9,
+        cellPadding: 3,
+      },
+      headStyles: {
+        fillColor: [10, 11, 16],
+        textColor: [0, 229, 255],
+        fontStyle: "bold",
+      },
+      alternateRowStyles: {
+        fillColor: [244, 247, 251],
+      },
+    });
+
+    doc.save("syntrix-2027-shortlisted-teams.pdf");
   };
 
   if (authChecking) {
@@ -280,7 +376,15 @@ export function AdminDashboard() {
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={() => void loadTeams()}
+            onClick={handleExportPdf}
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-4 py-2.5 font-mono text-xs font-bold text-white shadow-[0_0_22px_-6px_rgba(0,229,255,0.55)] transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+          >
+            <Download className="h-4 w-4" />
+            Export Shortlisted to PDF
+          </button>
+          <button
+            type="button"
+            onClick={() => void fetchTeams()}
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl glass-panel px-4 py-2.5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 transition-colors cursor-pointer disabled:opacity-50"
           >
@@ -299,6 +403,69 @@ export function AdminDashboard() {
           </button>
         </div>
       </div>
+
+      {/* 25-Team Limit Notification Modal */}
+      {domainFullNotice && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="domain-full-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm"
+        >
+          <div className="relative w-full max-w-lg rounded-3xl bg-gradient-to-r from-[#00e5ff] via-[#6e6bff] to-[#b100ff] p-[1.5px] shadow-[0_0_50px_-8px_rgba(0,229,255,0.6)]">
+            <div className="relative rounded-[22px] bg-white dark:bg-[#0d1018] p-7 sm:p-8 text-center">
+              <button
+                type="button"
+                onClick={() => setDomainFullNotice(null)}
+                aria-label="Close notification"
+                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-900/5 dark:hover:bg-white/10 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                <PartyPopper className="h-7 w-7" />
+              </div>
+
+              <h2
+                id="domain-full-title"
+                className="font-mono text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl"
+              >
+                Domain Quota Reached (25/25)
+              </h2>
+
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+                🎉 Domain Full! You have successfully shortlisted 25 teams for{" "}
+                <span className="font-mono font-bold text-cyan-700 dark:text-[#00e5ff]">
+                  {domainFullNotice}
+                </span>
+                . Please export the PDF and send out the Round 2 invites.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleExportPdf();
+                    setDomainFullNotice(null);
+                  }}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-5 py-2.5 font-mono text-xs sm:text-sm font-bold text-white shadow-[0_0_24px_-6px_rgba(0,229,255,0.55)] cursor-pointer"
+                >
+                  <Download className="h-4 w-4" />
+                  Export Shortlisted to PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDomainFullNotice(null)}
+                  className="inline-flex items-center justify-center rounded-xl glass-panel px-5 py-2.5 font-mono text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                >
+                  Continue Reviewing
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Top Stats Bar */}
       <div className="grid gap-4 sm:grid-cols-3">
