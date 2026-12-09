@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/layout/ThemeToggle";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MouseGlow } from "@/components/ui/MouseGlow";
+import { StarBackground } from "@/components/ui/StarBackground";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -48,14 +49,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${inter.variable} ${jetbrainsMono.variable} dark bg-cyber-grid`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="relative min-h-screen flex flex-col bg-cyber-grid antialiased selection:bg-[#00e5ff]/25">
+      <body className="relative min-h-screen flex flex-col antialiased selection:bg-[#00e5ff]/25">
         <ThemeProvider>
+          <StarBackground />
           <MouseGlow />
           <Navbar />
           <main className="relative z-10 flex-1">{children}</main>

@@ -44,14 +44,16 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  background-color: var(--background);
+  transition: background-color 0.25s ease;
 }
 
 body {
-  background-color: var(--background);
+  background-color: transparent;
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: clip;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: color 0.25s ease;
 }
 
 h1,
