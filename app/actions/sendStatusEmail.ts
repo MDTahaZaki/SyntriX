@@ -11,6 +11,15 @@ export interface SendStatusEmailResult {
   error?: string;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function sendStatusEmail({
   leadEmail,
   teamName,
@@ -28,25 +37,99 @@ export async function sendStatusEmail({
     }
 
     const isShortlisted = status === "shortlisted";
+    const safeTeamName = escapeHtml(teamName);
 
     const subject = isShortlisted
       ? "🎉 You are shortlisted for SYNTRIX 2027!"
       : "Update regarding your SYNTRIX 2027 Application";
 
     const text = isShortlisted
-      ? `Congratulations! Your team, ${teamName}, has been shortlisted for Round 2 of SYNTRIX 2027. We were highly impressed by your idea and presentation. Keep an eye on your inbox for the link to the on-spot coding challenge and payment details. Get ready to build!`
-      : `Dear ${teamName}, thank you for applying to SYNTRIX 2027. Unfortunately, your team was not shortlisted for Round 2. We received many impressive submissions. We appreciate your effort and wish you the best. Better luck next time!`;
+      ? [
+          `Dear Team ${teamName},`,
+          "",
+          "Congratulations!",
+          "",
+          "We are pleased to inform you that your team has been shortlisted for Round 2 of SYNTRIX 2027, the National-Level Hackathon organized by Yenepoya Institute of Technology, Moodbidri.",
+          "",
+          "Your submission stood out during the evaluation process, and we appreciate the effort, creativity, and innovation demonstrated by your team.",
+          "",
+          "We are excited to have you progress to the next stage of the competition. Further details regarding Round 2, including the schedule, guidelines, and other important instructions, will be communicated to you shortly.",
+          "",
+          "We encourage your team to continue building on your ideas and prepare for the upcoming round.",
+          "",
+          "Once again, congratulations on this achievement!",
+          "",
+          "We look forward to seeing your innovation in the next round.",
+          "",
+          "Warm regards,",
+          "Team SYNTRIX 2027",
+          "National-Level Hackathon",
+          "Yenepoya Institute of Technology, Moodbidri",
+        ].join("\n")
+      : [
+          `Dear Team ${teamName},`,
+          "",
+          "Thank you for participating in SYNTRIX 2027 and for taking the time to submit your project.",
+          "",
+          "After careful evaluation of the submissions, we regret to inform you that your team has not been shortlisted for Round 2 of the hackathon.",
+          "",
+          "We received an impressive number of applications, and the selection process was highly competitive. While your team has not progressed to the next round, we sincerely appreciate the effort, creativity, and dedication demonstrated through your submission.",
+          "",
+          "We encourage you to continue developing your ideas, exploring new opportunities, and participating in future events. We hope to see your team participate in our upcoming initiatives.",
+          "",
+          "Thank you once again for being a part of SYNTRIX 2027.",
+          "",
+          "We wish you all the very best in your future endeavors!",
+          "",
+          "Warm regards,",
+          "Team SYNTRIX 2027",
+          "National-Level Hackathon",
+          "Yenepoya Institute of Technology, Moodbidri",
+        ].join("\n");
+
+    const bodyHtml = isShortlisted
+      ? `
+        <p style="margin: 0 0 16px;">Dear Team ${safeTeamName},</p>
+        <p style="margin: 0 0 16px;"><strong>Congratulations!</strong></p>
+        <p style="margin: 0 0 16px;">We are pleased to inform you that your team has been shortlisted for Round 2 of SYNTRIX 2027, the National-Level Hackathon organized by Yenepoya Institute of Technology, Moodbidri.</p>
+        <p style="margin: 0 0 16px;">Your submission stood out during the evaluation process, and we appreciate the effort, creativity, and innovation demonstrated by your team.</p>
+        <p style="margin: 0 0 16px;">We are excited to have you progress to the next stage of the competition. Further details regarding Round 2, including the schedule, guidelines, and other important instructions, will be communicated to you shortly.</p>
+        <p style="margin: 0 0 16px;">We encourage your team to continue building on your ideas and prepare for the upcoming round.</p>
+        <p style="margin: 0 0 16px;">Once again, congratulations on this achievement!</p>
+        <p style="margin: 0 0 24px;">We look forward to seeing your innovation in the next round.</p>
+        <p style="margin: 0;">
+          Warm regards,<br />
+          <strong>Team SYNTRIX 2027</strong><br />
+          National-Level Hackathon<br />
+          Yenepoya Institute of Technology, Moodbidri
+        </p>
+      `
+      : `
+        <p style="margin: 0 0 16px;">Dear Team ${safeTeamName},</p>
+        <p style="margin: 0 0 16px;">Thank you for participating in SYNTRIX 2027 and for taking the time to submit your project.</p>
+        <p style="margin: 0 0 16px;">After careful evaluation of the submissions, we regret to inform you that your team has not been shortlisted for Round 2 of the hackathon.</p>
+        <p style="margin: 0 0 16px;">We received an impressive number of applications, and the selection process was highly competitive. While your team has not progressed to the next round, we sincerely appreciate the effort, creativity, and dedication demonstrated through your submission.</p>
+        <p style="margin: 0 0 16px;">We encourage you to continue developing your ideas, exploring new opportunities, and participating in future events. We hope to see your team participate in our upcoming initiatives.</p>
+        <p style="margin: 0 0 16px;">Thank you once again for being a part of SYNTRIX 2027.</p>
+        <p style="margin: 0 0 24px;">We wish you all the very best in your future endeavors!</p>
+        <p style="margin: 0;">
+          Warm regards,<br />
+          <strong>Team SYNTRIX 2027</strong><br />
+          National-Level Hackathon<br />
+          Yenepoya Institute of Technology, Moodbidri
+        </p>
+      `;
 
     const htmlContent = `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #06070b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 32px;">
-        <h2 style="margin: 0 0 16px; color: ${
+        <h2 style="margin: 0 0 20px; color: ${
           isShortlisted ? "#38bdf8" : "#e2e8f0"
         }; font-size: 20px;">
           ${subject}
         </h2>
-        <p style="margin: 0 0 24px; line-height: 1.6; color: #cbd5e1; font-size: 15px;">
-          ${text}
-        </p>
+        <div style="line-height: 1.65; color: #cbd5e1; font-size: 15px;">
+          ${bodyHtml}
+        </div>
         <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.12); margin: 24px 0;" />
         <p style="margin: 0; font-size: 12px; color: #94a3b8;">
           SYNTRIX 2027 • National-Level Hackathon • Yenepoya Institute of Technology, Moodbidri
