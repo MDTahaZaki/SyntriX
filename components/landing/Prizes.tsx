@@ -2,39 +2,39 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Award, Bot, Crown, Shield, Sparkles } from "lucide-react";
+import { Bot, Crown, Medal, Shield } from "lucide-react";
 
 const TRACK_PRIZES = [
   {
-    title: "Cybersecurity & Blockchain Winner",
-    perks: "Trophy + Security Lab Vouchers & Hardware Keys",
+    title: "Cybersecurity 1st",
+    perks: "Winner Trophy + Security Lab Vouchers & Hardware Keys",
     description:
-      "Awarded to the strongest defensive, offensive, or blockchain security prototype in the Cybersecurity & Blockchain track.",
+      "First place in the Cybersecurity & Blockchain track for the top defensive, offensive, or Web3 security prototype.",
     icon: Shield,
     accent: "cyan" as const,
   },
   {
-    title: "Agentic AI Winner",
-    perks: "Trophy + GPU Compute Credits & API Grants",
+    title: "Cybersecurity 2nd",
+    perks: "Runner-Up Trophy + Developer Tooling & Merch",
     description:
-      "Awarded to the most reliable, creative, and impactful autonomous system in the Agentic AI track.",
+      "Second place in the Cybersecurity & Blockchain track recognizing strong architecture and threat-modeling rigor.",
+    icon: Medal,
+    accent: "cyan" as const,
+  },
+  {
+    title: "Agentic AI 1st",
+    perks: "Winner Trophy + GPU Compute Credits & API Grants",
+    description:
+      "First place in the Agentic AI track for the most capable, reliable, and impactful autonomous multi-agent system.",
     icon: Bot,
     accent: "purple" as const,
   },
   {
-    title: "Best Runner-Up",
-    perks: "Certificate + Developer Tooling Suite & Merch",
+    title: "Agentic AI 2nd",
+    perks: "Runner-Up Trophy + AI API Credits & Merch",
     description:
-      "Recognizing the second-highest scoring team across technical execution and live demo resilience.",
-    icon: Award,
-    accent: "cyan" as const,
-  },
-  {
-    title: "Best Innovation & Impact",
-    perks: "Certificate + Incubation Fast-Track Pitch",
-    description:
-      "Special jury distinction for bold original architecture and immediate real-world deployability.",
-    icon: Sparkles,
+      "Second place in the Agentic AI track recognizing creative orchestration, safety guardrails, and live demo execution.",
+    icon: Medal,
     accent: "purple" as const,
   },
 ];

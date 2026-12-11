@@ -24,6 +24,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import { sendStatusEmail } from "@/app/actions/sendStatusEmail";
 import type { TeamMember } from "@/components/registration/types";
 
 type TeamStatus = "pending" | "shortlisted" | "rejected";
@@ -88,6 +89,10 @@ export function AdminDashboard() {
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [domainFullNotice, setDomainFullNotice] = useState<string | null>(null);
+  const [emailNotice, setEmailNotice] = useState<{
+    type: "success" | "warning";
+    message: string;
+  } | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [domainFilter, setDomainFilter] = useState<
@@ -205,6 +210,7 @@ export function AdminDashboard() {
     const targetTeam = teams.find((t) => t.id === teamId);
     setUpdatingId(teamId);
     setFetchError(null);
+    setEmailNotice(null);
     try {
       const supabase = getSupabaseClient();
       const { error } = await supabase
@@ -235,6 +241,36 @@ export function AdminDashboard() {
               ? "Cybersecurity & Blockchain"
               : "Agentic AI"
           );
+        }
+      }
+
+      if (targetTeam) {
+        try {
+          const emailRes = await sendStatusEmail({
+            leadEmail: targetTeam.lead_email,
+            teamName: targetTeam.team_name,
+            status: nextStatus,
+          });
+
+          if (emailRes.success) {
+            setEmailNotice({
+              type: "success",
+              message: `Status updated and notification email sent to ${targetTeam.lead_email}.`,
+            });
+          } else {
+            setEmailNotice({
+              type: "warning",
+              message: `Status updated, but email could not be sent: ${
+                emailRes.error ?? "Unknown error"
+              }`,
+            });
+          }
+        } catch {
+          setEmailNotice({
+            type: "warning",
+            message:
+              "Status updated, but the notification email failed to send.",
+          });
         }
       }
     } catch (err) {
@@ -578,6 +614,27 @@ export function AdminDashboard() {
           className="rounded-2xl border border-rose-500/40 bg-rose-500/10 px-5 py-4 font-mono text-xs text-rose-700 dark:text-rose-300"
         >
           Supabase Error: {fetchError}
+        </div>
+      )}
+
+      {emailNotice && (
+        <div
+          role="status"
+          className={`flex items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 font-mono text-xs ${
+            emailNotice.type === "success"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+              : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300"
+          }`}
+        >
+          <span>{emailNotice.message}</span>
+          <button
+            type="button"
+            onClick={() => setEmailNotice(null)}
+            aria-label="Dismiss notification"
+            className="shrink-0 opacity-70 hover:opacity-100 cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
       )}
 
