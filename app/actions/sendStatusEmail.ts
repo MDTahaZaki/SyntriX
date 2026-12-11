@@ -1,7 +1,5 @@
 "use server";
 
-import { Resend } from "resend";
-
 export interface SendStatusEmailParams {
   leadEmail: string;
   teamName: string;
@@ -19,16 +17,16 @@ export async function sendStatusEmail({
   status,
 }: SendStatusEmailParams): Promise<SendStatusEmailResult> {
   try {
-    const apiKey = process.env.RESEND_API_KEY;
+    const apiKey = process.env.BREVO_API_KEY;
 
     if (!apiKey) {
+      console.error("BREVO_API_KEY is not configured on the server.");
       return {
         success: false,
-        error: "RESEND_API_KEY is not configured on the server.",
+        error: "BREVO_API_KEY is not configured on the server.",
       };
     }
 
-    const resend = new Resend(apiKey);
     const isShortlisted = status === "shortlisted";
 
     const subject = isShortlisted
@@ -39,7 +37,7 @@ export async function sendStatusEmail({
       ? `Congratulations! Your team, ${teamName}, has been shortlisted for Round 2 of SYNTRIX 2027. We were highly impressed by your idea and presentation. Keep an eye on your inbox for the link to the on-spot coding challenge and payment details. Get ready to build!`
       : `Dear ${teamName}, thank you for applying to SYNTRIX 2027. Unfortunately, your team was not shortlisted for Round 2. We received many impressive submissions. We appreciate your effort and wish you the best. Better luck next time!`;
 
-    const html = `
+    const htmlContent = `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #06070b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 32px;">
         <h2 style="margin: 0 0 16px; color: ${
           isShortlisted ? "#38bdf8" : "#e2e8f0"
@@ -56,25 +54,37 @@ export async function sendStatusEmail({
       </div>
     `;
 
-    const { error } = await resend.emails.send({
-      from: "SYNTRIX Team <onboarding@resend.dev>",
-      to: leadEmail,
-      subject,
-      text,
-      html,
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": apiKey,
+        "content-type": "application/json",
+        accept: "application/json",
+      },
+      body: JSON.stringify({
+        sender: {
+          name: "SYNTRIX Team",
+          email: "hackathonsyntrix@gmail.com",
+        },
+        to: [{ email: leadEmail }],
+        subject,
+        htmlContent,
+        textContent: text,
+      }),
     });
 
-    if (error) {
-      console.error("Resend API error:", error);
+    if (!response.ok) {
+      const errorBody = await response.text().catch(() => "");
+      console.error("Brevo API error:", response.status, errorBody);
       return {
         success: false,
-        error: error.message || "Failed to send status email via Resend.",
+        error: `Brevo API error (${response.status}).`,
       };
     }
 
     return { success: true };
   } catch (err) {
-    console.error("Failed to send status email:", err);
+    console.error("Failed to send status email via Brevo:", err);
     return {
       success: false,
       error:

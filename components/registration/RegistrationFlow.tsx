@@ -89,6 +89,13 @@ export function RegistrationFlow() {
       });
 
       if (error) {
+        if (error.message?.toLowerCase().includes("schema cache")) {
+          setSubmitError(
+            "System configuration error: A required database column is missing. Please contact the organizing team."
+          );
+          return;
+        }
+
         if (error.code === "23505") {
           const detail = `${error.message} ${error.details ?? ""}`.toLowerCase();
           if (detail.includes("team_name")) {
@@ -113,6 +120,16 @@ export function RegistrationFlow() {
 
       setStep("success");
     } catch (err) {
+      if (
+        err instanceof Error &&
+        err.message.toLowerCase().includes("schema cache")
+      ) {
+        setSubmitError(
+          "System configuration error: A required database column is missing. Please contact the organizing team."
+        );
+        return;
+      }
+
       setSubmitError(
         err instanceof Error
           ? err.message

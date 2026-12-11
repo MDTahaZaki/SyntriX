@@ -60,6 +60,11 @@ export function IdeaScreening({
     });
   };
 
+  const displaySubmitError =
+    submitError && submitError.toLowerCase().includes("schema cache")
+      ? "System configuration error: A required database column is missing. Please contact the organizing team."
+      : submitError;
+
   return (
     <form
       onSubmit={handleSubmit}
@@ -145,12 +150,12 @@ export function IdeaScreening({
         )}
       </div>
 
-      {submitError && (
+      {displaySubmitError && (
         <div
           role="alert"
           className="rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-600 dark:text-rose-400"
         >
-          {submitError}
+          {displaySubmitError}
         </div>
       )}
 

@@ -262,18 +262,17 @@ export function AdminDashboard() {
               message: `Status updated and notification email sent to ${targetTeam.lead_email}.`,
             });
           } else {
+            console.error("Status email failed:", emailRes.error);
             setEmailNotice({
               type: "warning",
-              message: `Status updated, but email could not be sent: ${
-                emailRes.error ?? "Unknown error"
-              }`,
+              message: "Status updated, but email could not be sent.",
             });
           }
-        } catch {
+        } catch (emailErr) {
+          console.error("Status email error:", emailErr);
           setEmailNotice({
             type: "warning",
-            message:
-              "Status updated, but the notification email failed to send.",
+            message: "Status updated, but email could not be sent.",
           });
         }
       }
