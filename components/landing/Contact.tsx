@@ -33,7 +33,7 @@ const STUDENT_COORDINATORS = [
     tel: "+919481411952",
   },
   {
-    name: "Prem Gowda",
+    name: "Prem Gouda",
     initials: "PG",
     phone: "+91 7204970418",
     tel: "+917204970418",
