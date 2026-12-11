@@ -24,6 +24,8 @@ const STEP_LABELS: { key: Exclude<RegistrationStep, "success">; label: string }[
 const INITIAL_TEAM: TeamData = {
   teamName: "",
   college: "",
+  state: "",
+  district: "",
   leadName: "",
   leadEmail: "",
   leadPhone: "",
@@ -69,6 +71,8 @@ export function RegistrationFlow() {
       const { error } = await supabase.from("teams").insert({
         team_name: teamData.teamName,
         college_name: teamData.college,
+        state: teamData.state,
+        district: teamData.district,
         domain,
         lead_name: teamData.leadName,
         lead_email: teamData.leadEmail,

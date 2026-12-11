@@ -33,6 +33,8 @@ interface TeamRecord {
   id: string;
   team_name: string;
   college_name: string;
+  state?: string | null;
+  district?: string | null;
   domain: string;
   lead_name: string;
   lead_email: string;
@@ -246,6 +248,7 @@ export function AdminDashboard() {
 
       if (targetTeam) {
         try {
+          console.log("Attempting to send email to:", targetTeam.lead_email);
           const emailRes = await sendStatusEmail({
             leadEmail: targetTeam.lead_email,
             teamName: targetTeam.team_name,
@@ -702,6 +705,11 @@ export function AdminDashboard() {
                       <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-slate-100">
                         <Building2 className="h-4 w-4 shrink-0 text-cyan-600 dark:text-[#00e5ff]" />
                         {team.college_name}
+                        {(team.district || team.state) && (
+                          <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                            ({[team.district, team.state].filter(Boolean).join(", ")})
+                          </span>
+                        )}
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
                         <Clock className="h-3.5 w-3.5" />
@@ -809,38 +817,50 @@ export function AdminDashboard() {
                     </a>
                   </div>
 
-                  {/* Shortlist / Reject Actions */}
+                  {/* Shortlist / Reject Actions (Mutually Exclusive) */}
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="button"
-                      disabled={isUpdating || status === "shortlisted"}
+                      disabled={isUpdating || status !== "pending"}
                       onClick={() =>
                         void handleStatusChange(team.id, "shortlisted")
                       }
-                      className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/20 px-5 py-2.5 font-mono text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/30 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                      className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border px-5 py-2.5 font-mono text-xs sm:text-sm font-bold transition-colors ${
+                        status === "shortlisted"
+                          ? "border-emerald-400 bg-emerald-500/30 text-emerald-700 dark:text-emerald-200 ring-2 ring-emerald-400/50 cursor-default"
+                          : status === "rejected"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 opacity-30 cursor-not-allowed"
+                          : "border-emerald-500/50 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/30 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                      }`}
                     >
                       {isUpdating ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
                         <CheckCircle2 className="h-4 w-4" />
                       )}
-                      Shortlist
+                      {status === "shortlisted" ? "Shortlisted" : "Shortlist"}
                     </button>
 
                     <button
                       type="button"
-                      disabled={isUpdating || status === "rejected"}
+                      disabled={isUpdating || status !== "pending"}
                       onClick={() =>
                         void handleStatusChange(team.id, "rejected")
                       }
-                      className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border border-rose-500/50 bg-rose-500/20 px-5 py-2.5 font-mono text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/30 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                      className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border px-5 py-2.5 font-mono text-xs sm:text-sm font-bold transition-colors ${
+                        status === "rejected"
+                          ? "border-rose-400 bg-rose-500/30 text-rose-700 dark:text-rose-200 ring-2 ring-rose-400/50 cursor-default"
+                          : status === "shortlisted"
+                          ? "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 opacity-30 cursor-not-allowed"
+                          : "border-rose-500/50 bg-rose-500/20 text-rose-700 dark:text-rose-300 hover:bg-rose-500/30 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                      }`}
                     >
                       {isUpdating ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
                         <XCircle className="h-4 w-4" />
                       )}
-                      Reject
+                      {status === "rejected" ? "Rejected" : "Reject"}
                     </button>
                   </div>
                 </div>

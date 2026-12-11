@@ -30,7 +30,12 @@ const STUDENT_COORDINATORS = [
     tel: "+919481411952",
   },
   {
-    name: "Anas Shareef Mohammed",
+    name: "Prem Gowda",
+    phone: "+91 7204970418",
+    tel: "+917204970418",
+  },
+  {
+    name: "Anas Sharbeef Mohamed",
     phone: "+91 82961 27920",
     tel: "+918296127920",
   },
@@ -136,13 +141,13 @@ export function Contact() {
             <span>Student Coordinators</span>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-4">
             {STUDENT_COORDINATORS.map((student, idx) => {
               const isCyan = idx % 2 === 0;
               return (
                 <div
                   key={student.name}
-                  className={`rounded-2xl glass-panel p-5 transition-all duration-300 hover:-translate-y-1 ${
+                  className={`w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)] rounded-2xl glass-panel p-5 transition-all duration-300 hover:-translate-y-1 ${
                     isCyan ? "hover:glow-cyan" : "hover:glow-purple"
                   }`}
                 >

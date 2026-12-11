@@ -15,6 +15,8 @@ export interface TeamMember {
 export interface TeamData {
   teamName: string;
   college: string;
+  state: string;
+  district: string;
   leadName: string;
   leadEmail: string;
   leadPhone: string;

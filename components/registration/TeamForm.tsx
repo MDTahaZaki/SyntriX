@@ -20,6 +20,8 @@ interface MemberFieldErrors {
 interface FormFieldErrors {
   teamName?: string;
   college?: string;
+  state?: string;
+  district?: string;
   leadName?: string;
   leadEmail?: string;
   leadPhone?: string;
@@ -122,6 +124,12 @@ export function TeamForm({
     if (!form.college.trim()) {
       errors.college = "College / Institution is required.";
     }
+    if (!form.state.trim()) {
+      errors.state = "State is required.";
+    }
+    if (!form.district.trim()) {
+      errors.district = "District is required.";
+    }
     if (!form.leadName.trim()) {
       errors.leadName = "Team Lead name is required.";
     }
@@ -164,6 +172,8 @@ export function TeamForm({
     if (
       errors.teamName ||
       errors.college ||
+      errors.state ||
+      errors.district ||
       errors.leadName ||
       errors.leadEmail ||
       errors.leadPhone ||
@@ -208,6 +218,8 @@ export function TeamForm({
       ...form,
       teamName: form.teamName.trim(),
       college: form.college.trim(),
+      state: form.state.trim(),
+      district: form.district.trim(),
       leadName: form.leadName.trim(),
       leadEmail: form.leadEmail.trim(),
       leadPhone: form.leadPhone.trim(),
@@ -304,6 +316,56 @@ export function TeamForm({
           {fieldErrors.college && (
             <p className="mt-1 font-mono text-xs text-rose-500">
               {fieldErrors.college}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="state"
+            className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+          >
+            State *
+          </label>
+          <input
+            id="state"
+            type="text"
+            placeholder="e.g. Karnataka"
+            value={form.state}
+            onChange={(e) => {
+              setForm((prev) => ({ ...prev, state: e.target.value }));
+              clearFieldError("state");
+            }}
+            className={fieldErrors.state ? INPUT_ERROR : INPUT_DEFAULT}
+          />
+          {fieldErrors.state && (
+            <p className="mt-1 font-mono text-xs text-rose-500">
+              {fieldErrors.state}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="district"
+            className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+          >
+            District *
+          </label>
+          <input
+            id="district"
+            type="text"
+            placeholder="e.g. Dakshina Kannada"
+            value={form.district}
+            onChange={(e) => {
+              setForm((prev) => ({ ...prev, district: e.target.value }));
+              clearFieldError("district");
+            }}
+            className={fieldErrors.district ? INPUT_ERROR : INPUT_DEFAULT}
+          />
+          {fieldErrors.district && (
+            <p className="mt-1 font-mono text-xs text-rose-500">
+              {fieldErrors.district}
             </p>
           )}
         </div>
