@@ -116,7 +116,7 @@ export function Contact() {
                     </h3>
                     <a
                       href={`tel:${person.tel}`}
-                      className="mt-3 inline-flex items-center gap-2 rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.03] dark:bg-white/[0.04] px-3.5 py-2 font-mono text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+                      className="mt-3 inline-flex items-center gap-2 rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.03] dark:bg-white/[0.04] px-3.5 py-2 font-mono text-sm font-medium text-cyan-700 dark:text-[#00e5ff] hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 transition-colors"
                     >
                       <Phone className="h-4 w-4 shrink-0 text-cyan-600 dark:text-[#00e5ff]" />
                       <span>{person.phone}</span>
@@ -159,11 +159,7 @@ export function Contact() {
                   </h3>
                   <a
                     href={`tel:${student.tel}`}
-                    className={`mt-3 inline-flex items-center gap-2 font-mono text-sm font-medium transition-colors ${
-                      isCyan
-                        ? "text-cyan-700 dark:text-[#00e5ff] hover:underline"
-                        : "text-purple-700 dark:text-[#b100ff] hover:underline"
-                    }`}
+                    className="mt-3 inline-flex items-center gap-2 font-mono text-sm font-medium text-cyan-700 dark:text-[#00e5ff] hover:underline transition-colors"
                   >
                     <Phone className="h-3.5 w-3.5 shrink-0" />
                     <span>{student.phone}</span>
