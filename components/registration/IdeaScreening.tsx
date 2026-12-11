@@ -22,7 +22,7 @@ function isValidHttpUrl(value: string): boolean {
 }
 
 const INPUT_CLASS =
-  "w-full rounded-xl border border-slate-200/90 dark:border-white/15 bg-white/80 dark:bg-[#0a0b10]/80 px-4 py-3 font-mono text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-purple-500 dark:focus:border-[#b100ff] focus:outline-none focus:ring-1 focus:ring-purple-500/40 dark:focus:ring-[#b100ff]/40 transition-colors";
+  "w-full rounded-2xl spatial-input px-4 py-3 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500";
 
 export function IdeaScreening({
   initialData,
@@ -64,16 +64,16 @@ export function IdeaScreening({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl glass-panel-elevated glow-purple p-6 sm:p-8 space-y-6"
+      className="rounded-[24px] spatial-card p-6 sm:p-8 space-y-6"
     >
-      <div className="border-b border-slate-200/80 dark:border-white/10 pb-5">
-        <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-purple-700 dark:text-[#b100ff]">
-          Step 03 // Submission
+      <div className="border-b border-black/10 dark:border-white/10 pb-5">
+        <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+          Step 3 — Submission
         </span>
-        <h2 className="mt-1 font-mono text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+        <h2 className="mt-1 font-heading text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-3xl">
           ROUND 1: ONLINE IDEA SCREENING
         </h2>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+        <p className="mt-2 text-sm text-slate-600 dark:text-[#94A3B8] sm:text-base">
           Show us your innovation before you build it!
         </p>
       </div>
@@ -82,9 +82,9 @@ export function IdeaScreening({
       <div className="space-y-2">
         <label
           htmlFor="pptLink"
-          className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
+          className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
         >
-          <FileText className="h-4 w-4 text-cyan-600 dark:text-[#00e5ff]" />
+          <FileText className="h-4 w-4 text-slate-500 dark:text-slate-300" />
           <span>Google Drive Link for PPT Presentation *</span>
         </label>
         <input
@@ -100,12 +100,12 @@ export function IdeaScreening({
           }}
           className={INPUT_CLASS}
         />
-        <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
           6-8 slides, max 10MB. Ensure link sharing is set to &apos;Anyone with
           the link&apos;.
         </p>
         {errors.ppt && (
-          <p role="alert" className="font-mono text-xs text-rose-600 dark:text-rose-400">
+          <p role="alert" className="text-xs text-rose-500">
             {errors.ppt}
           </p>
         )}
@@ -115,9 +115,9 @@ export function IdeaScreening({
       <div className="space-y-2">
         <label
           htmlFor="videoLink"
-          className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
+          className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
         >
-          <Video className="h-4 w-4 text-purple-600 dark:text-[#b100ff]" />
+          <Video className="h-4 w-4 text-slate-500 dark:text-slate-300" />
           <span>Google Drive Link for Video Explanation *</span>
         </label>
         <input
@@ -134,12 +134,12 @@ export function IdeaScreening({
           }}
           className={INPUT_CLASS}
         />
-        <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
           5-7 minutes, max 150MB. Ensure link sharing is set to &apos;Anyone
           with the link&apos;.
         </p>
         {errors.video && (
-          <p role="alert" className="font-mono text-xs text-rose-600 dark:text-rose-400">
+          <p role="alert" className="text-xs text-rose-500">
             {errors.video}
           </p>
         )}
@@ -148,7 +148,7 @@ export function IdeaScreening({
       {submitError && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 font-mono text-xs text-rose-700 dark:text-rose-300"
+          className="rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-600 dark:text-rose-400"
         >
           {submitError}
         </div>
@@ -159,7 +159,7 @@ export function IdeaScreening({
           type="button"
           onClick={onBack}
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-xl glass-panel px-5 py-3 font-mono text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-2 rounded-full spatial-card spatial-card-hover px-5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ArrowLeft className="h-4 w-4" />
           Back
@@ -168,7 +168,7 @@ export function IdeaScreening({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-7 py-3 font-mono text-sm font-bold text-white shadow-[0_0_28px_-6px_rgba(177,0,255,0.65)] transition-transform duration-200 hover:scale-[1.02] cursor-pointer disabled:opacity-60 disabled:hover:scale-100 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 dark:bg-[#F8FAFC] px-7 py-2.5 text-sm font-semibold text-white dark:text-[#090A0F] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_12px_28px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer disabled:opacity-60 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>

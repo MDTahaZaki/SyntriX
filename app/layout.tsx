@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeToggle";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { MouseGlow } from "@/components/ui/MouseGlow";
 import { StarBackground } from "@/components/ui/StarBackground";
+import { MouseGlow } from "@/components/ui/MouseGlow";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,8 +13,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "SYNTRIX 2027 | National-Level Hackathon",
   description:
-    "Secure. Automate. Innovate. A 24-hour national-level hackathon uniting 50 elite teams across Cybersecurity and Agentic AI on 1–2 April 2027.",
+    "Secure. Automate. Innovate. A 24-hour national-level hackathon uniting 50 elite teams across Cybersecurity & Blockchain and Agentic AI on 1–2 April 2027.",
 };
 
 const THEME_INIT_SCRIPT = `
@@ -49,16 +49,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark bg-cyber-grid`}
+      className={`${inter.variable} ${plusJakartaSans.variable} dark`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="relative min-h-screen flex flex-col antialiased selection:bg-[#00e5ff]/25">
+      <body className="relative min-h-screen flex flex-col antialiased selection:bg-white/20">
         <ThemeProvider>
-          <StarBackground />
           <MouseGlow />
+          <StarBackground />
           <Navbar />
           <main className="relative z-10 flex-1">{children}</main>
           <div className="relative z-10">

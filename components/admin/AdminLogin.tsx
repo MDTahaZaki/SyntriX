@@ -72,8 +72,8 @@ export function AdminLogin() {
   if (checkingSession) {
     return (
       <div className="mx-auto flex min-h-[65vh] max-w-md items-center justify-center">
-        <div className="inline-flex items-center gap-2.5 rounded-2xl glass-panel px-5 py-3 font-mono text-xs text-slate-500 dark:text-slate-300">
-          <Loader2 className="h-4 w-4 animate-spin text-[#00e5ff]" />
+        <div className="inline-flex items-center gap-2.5 rounded-full spatial-window px-5 py-3 text-xs font-medium text-slate-600 dark:text-slate-300">
+          <Loader2 className="h-4 w-4 animate-spin text-slate-700 dark:text-slate-200" />
           Checking admin session...
         </div>
       </div>
@@ -81,22 +81,22 @@ export function AdminLogin() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[65vh] max-w-md items-center justify-center">
+    <div className="mx-auto flex min-h-[68vh] max-w-md items-center justify-center">
       <form
         onSubmit={handleSubmit}
-        className="w-full rounded-3xl glass-panel-elevated glow-dual p-7 sm:p-9 space-y-6"
+        className="w-full rounded-[32px] spatial-window p-7 sm:p-10 space-y-7"
       >
         <div className="text-center">
-          <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-500/40 dark:border-[#00e5ff]/40 bg-cyan-500/10 dark:bg-[#00e5ff]/10 text-cyan-700 dark:text-[#00e5ff]">
-            <Lock className="h-7 w-7" />
+          <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-[20px] border border-cyan-500/20 dark:border-cyan-400/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+            <Lock className="h-6 w-6" />
           </div>
-          <span className="block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-purple-700 dark:text-[#b100ff]">
-            Supabase Auth Protected
+          <span className="inline-flex items-center rounded-full spatial-card px-3.5 py-1 text-[11px] font-medium tracking-wide text-slate-600 dark:text-slate-300">
+            Organizer Authentication
           </span>
-          <h1 className="mt-2 font-mono text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="mt-3.5 font-heading text-2xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-[26px]">
             SYNTRIX Admin Login
           </h1>
-          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
             Sign in with your organizer account to access Round 1 evaluations.
           </p>
         </div>
@@ -105,9 +105,9 @@ export function AdminLogin() {
           <div>
             <label
               htmlFor="adminEmail"
-              className="mb-1.5 flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+              className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300"
             >
-              <Mail className="h-3.5 w-3.5 text-cyan-600 dark:text-[#00e5ff]" />
+              <Mail className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
               Admin Email
             </label>
             <input
@@ -121,16 +121,16 @@ export function AdminLogin() {
                 setEmail(e.target.value);
                 if (error) setError(null);
               }}
-              className="w-full rounded-xl border border-slate-200/90 dark:border-white/15 bg-white/80 dark:bg-[#0a0b10]/80 px-4 py-3 font-mono text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-500 dark:focus:border-[#00e5ff] focus:outline-none focus:ring-1 focus:ring-cyan-500/40 dark:focus:ring-[#00e5ff]/40 disabled:opacity-60"
+              className="w-full rounded-2xl spatial-input px-4 py-3 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500 disabled:opacity-60"
             />
           </div>
 
           <div>
             <label
               htmlFor="adminPassword"
-              className="mb-1.5 flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+              className="mb-2 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300"
             >
-              <Lock className="h-3.5 w-3.5 text-purple-600 dark:text-[#b100ff]" />
+              <Lock className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
               Password
             </label>
             <input
@@ -144,7 +144,7 @@ export function AdminLogin() {
                 setPassword(e.target.value);
                 if (error) setError(null);
               }}
-              className="w-full rounded-xl border border-slate-200/90 dark:border-white/15 bg-white/80 dark:bg-[#0a0b10]/80 px-4 py-3 font-mono text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-500 dark:focus:border-[#00e5ff] focus:outline-none focus:ring-1 focus:ring-cyan-500/40 dark:focus:ring-[#00e5ff]/40 disabled:opacity-60"
+              className="w-full rounded-2xl spatial-input px-4 py-3 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500 disabled:opacity-60"
             />
           </div>
         </div>
@@ -152,7 +152,7 @@ export function AdminLogin() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 font-mono text-xs text-rose-600 dark:text-rose-400"
+            className="rounded-2xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-700 dark:text-rose-300"
           >
             {error}
           </div>
@@ -161,7 +161,7 @@ export function AdminLogin() {
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-6 py-3 font-mono text-sm font-bold text-white shadow-[0_0_24px_-6px_rgba(0,229,255,0.55)] transition-transform duration-200 hover:scale-[1.02] cursor-pointer disabled:opacity-60 disabled:hover:scale-100 disabled:cursor-not-allowed"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 dark:bg-[#F8FAFC] px-6 py-3.5 text-sm font-semibold text-white dark:text-[#06070B] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_10px_28px_-8px_rgba(56,189,248,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_14px_32px_-6px_rgba(6,182,212,0.42),0_0_24px_-6px_rgba(168,85,247,0.38)] cursor-pointer disabled:opacity-60 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
         >
           {loading ? (
             <>

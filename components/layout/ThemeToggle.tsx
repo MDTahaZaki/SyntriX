@@ -49,7 +49,7 @@ export function setAppTheme(nextTheme: Theme) {
   try {
     window.localStorage.setItem(STORAGE_KEY, nextTheme);
   } catch {
-    // Ignore storage access errors in restricted browsing modes
+    // Ignore storage errors in restricted browsing modes
   }
   window.dispatchEvent(new Event(THEME_EVENT));
 }
@@ -88,13 +88,13 @@ export function ThemeToggle() {
           ? `Switch to ${theme === "dark" ? "light" : "dark"} mode`
           : "Toggle color theme"
       }
-      className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl glass-panel text-slate-700 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-[#00e5ff] hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full spatial-card spatial-card-hover text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
     >
       {mounted ? (
         theme === "dark" ? (
-          <Sun className="h-4 w-4 text-[#00e5ff] transition-transform duration-300 rotate-0" />
+          <Sun className="h-4 w-4 text-amber-200/90" />
         ) : (
-          <Moon className="h-4 w-4 text-[#8f00d6] transition-transform duration-300 rotate-0" />
+          <Moon className="h-4 w-4 text-slate-700" />
         )
       ) : (
         <Sun className="h-4 w-4 opacity-70" />

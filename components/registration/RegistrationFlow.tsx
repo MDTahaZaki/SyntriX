@@ -15,10 +15,15 @@ import type {
   TeamData,
 } from "./types";
 
-const STEP_LABELS: { key: Exclude<RegistrationStep, "success">; label: string }[] = [
-  { key: "domain", label: "01. Domain" },
-  { key: "team-form", label: "02. Team Info" },
-  { key: "idea-screening", label: "03. Idea Screening" },
+const EASE_SPRING = [0.22, 1, 0.36, 1] as const;
+
+const STEP_LABELS: {
+  key: Exclude<RegistrationStep, "success">;
+  label: string;
+}[] = [
+  { key: "domain", label: "1. Domain" },
+  { key: "team-form", label: "2. Team Info" },
+  { key: "idea-screening", label: "3. Idea Screening" },
 ];
 
 const INITIAL_TEAM: TeamData = {
@@ -121,10 +126,10 @@ export function RegistrationFlow() {
   const activeIndex = STEP_LABELS.findIndex((s) => s.key === step);
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="mx-auto w-full max-w-4xl rounded-[32px] spatial-window p-6 sm:p-10">
       {/* Header */}
       <div className="mb-8 flex flex-col items-center text-center">
-        <div className="mb-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-purple-500/40 dark:border-[#b100ff]/50 bg-[#0a0b10] p-2 shadow-[0_0_28px_-6px_rgba(177,0,255,0.55)]">
+        <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-[20px] spatial-card bg-[#090A0F] p-2">
           <Image
             src="/logo.png"
             alt="SYNTRIX Logo"
@@ -135,19 +140,19 @@ export function RegistrationFlow() {
           />
         </div>
 
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/35 dark:border-[#00e5ff]/35 bg-cyan-500/10 dark:bg-[#00e5ff]/10 px-4 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-[#00e5ff]">
-          <span className="h-2 w-2 rounded-full bg-[#00e5ff] animate-pulse" />
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full spatial-card px-4 py-1 text-xs font-medium text-slate-700 dark:text-slate-200">
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
           Round 1: Online Idea Screening
         </div>
 
-        <h1 className="font-mono text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-4xl">
           SYNTRIX 2027 Registration
         </h1>
       </div>
 
-      {/* 3-Step Progress Bar */}
+      {/* Segmented Pill Progress Bar */}
       {step !== "success" && (
-        <div className="mb-8 grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="mb-8 rounded-full spatial-card p-1.5 grid grid-cols-3 gap-1.5">
           {STEP_LABELS.map((item, idx) => {
             const isCurrent = item.key === step;
             const isCompleted = activeIndex > idx;
@@ -155,12 +160,12 @@ export function RegistrationFlow() {
             return (
               <div
                 key={item.key}
-                className={`rounded-xl border px-3 py-2.5 text-center font-mono text-xs font-semibold transition-all ${
+                className={`rounded-full px-3 py-2 text-center text-xs font-semibold transition-all duration-300 tabular-nums ${
                   isCurrent
-                    ? "border-cyan-500/60 dark:border-[#00e5ff]/60 bg-cyan-500/15 dark:bg-[#00e5ff]/15 text-cyan-800 dark:text-[#00e5ff] shadow-[0_0_16px_-6px_rgba(0,229,255,0.5)]"
+                    ? "bg-slate-900 dark:bg-[#F8FAFC] text-white dark:text-[#090A0F] shadow-sm"
                     : isCompleted
-                    ? "border-purple-500/40 dark:border-[#b100ff]/40 bg-purple-500/10 dark:bg-[#b100ff]/10 text-purple-800 dark:text-[#b100ff]"
-                    : "border-slate-200/80 dark:border-white/10 glass-panel text-slate-500 dark:text-slate-400"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "text-slate-500 dark:text-[#94A3B8]"
                 }`}
               >
                 {item.label}
@@ -175,10 +180,10 @@ export function RegistrationFlow() {
         {step === "domain" && (
           <motion.div
             key="domain"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 14, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.99 }}
+            transition={{ duration: 0.28, ease: EASE_SPRING }}
           >
             <DomainSelect
               selectedDomain={domain}
@@ -190,10 +195,10 @@ export function RegistrationFlow() {
         {step === "team-form" && domain && (
           <motion.div
             key="team-form"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 14, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.99 }}
+            transition={{ duration: 0.28, ease: EASE_SPRING }}
           >
             <TeamForm
               domain={domain}
@@ -207,10 +212,10 @@ export function RegistrationFlow() {
         {step === "idea-screening" && (
           <motion.div
             key="idea-screening"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 14, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.99 }}
+            transition={{ duration: 0.28, ease: EASE_SPRING }}
           >
             <IdeaScreening
               initialData={ideaData}
@@ -228,7 +233,7 @@ export function RegistrationFlow() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+            transition={{ duration: 0.32, ease: EASE_SPRING }}
           >
             <SuccessScreen teamName={teamData.teamName} domain={domain} />
           </motion.div>

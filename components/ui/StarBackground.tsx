@@ -35,16 +35,16 @@ export function StarBackground() {
         },
         modes: {
           repulse: {
-            distance: 130,
-            duration: 0.4,
-            factor: 100,
-            speed: 0.8,
+            distance: 165,
+            duration: 0.45,
+            factor: 120,
+            speed: 1,
           },
         },
       },
       particles: {
         number: {
-          value: 70,
+          value: 95,
           density: {
             enable: true,
           },
@@ -53,30 +53,30 @@ export function StarBackground() {
           fill: {
             enable: true,
             color: {
-              value: ["#00e5ff", "#b100ff", "#94a3b8"],
+              value: ["#f8fafc", "#cbd5e1", "#38bdf8", "#a855f7"],
             },
-            opacity: 0.55,
+            opacity: 0.62,
           },
         },
         opacity: {
-          value: { min: 0.2, max: 0.55 },
+          value: { min: 0.25, max: 0.7 },
         },
         size: {
-          value: { min: 1, max: 2.3 },
+          value: { min: 1, max: 2.4 },
         },
         shape: {
           type: "circle",
         },
         links: {
           enable: true,
-          distance: 140,
-          color: "#00e5ff",
-          opacity: 0.18,
+          distance: 145,
+          color: "#94a3b8",
+          opacity: 0.22,
           width: 1,
         },
         move: {
           enable: true,
-          speed: 0.65,
+          speed: 0.55,
           direction: "none",
           random: true,
           straight: false,
@@ -92,7 +92,8 @@ export function StarBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden"
+      style={{ position: "fixed", inset: 0, zIndex: -1, pointerEvents: "none" }}
+      className="overflow-hidden opacity-75 dark:opacity-100"
     >
       <ParticlesProvider init={initParticles}>
         <Particles

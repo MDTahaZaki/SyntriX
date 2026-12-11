@@ -32,13 +32,10 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_REGEX = /^\d{10}$/;
 
 const INPUT_BASE =
-  "w-full rounded-xl border bg-white/80 dark:bg-[#0a0b10]/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 transition-colors";
-
-const INPUT_DEFAULT =
-  `${INPUT_BASE} border-slate-200/90 dark:border-white/15 focus:border-cyan-500 dark:focus:border-[#00e5ff] focus:ring-cyan-500/40 dark:focus:ring-[#00e5ff]/40`;
+  "w-full rounded-2xl spatial-input px-4 py-2.5 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500";
 
 const INPUT_ERROR =
-  `${INPUT_BASE} border-rose-500/80 dark:border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/40`;
+  "w-full rounded-2xl spatial-input border-rose-500/80 px-4 py-2.5 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-rose-500";
 
 export function TeamForm({
   domain,
@@ -237,30 +234,30 @@ export function TeamForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl glass-panel-elevated glow-cyan p-6 sm:p-8 space-y-6"
+      className="rounded-[24px] spatial-card p-6 sm:p-8 space-y-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-white/10 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 dark:border-white/10 pb-5">
         <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-[#00e5ff]">
-            Step 02 // Squad Details
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+            Step 2 — Squad Details
           </span>
-          <h2 className="mt-1 font-mono text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900 dark:text-[#F8FAFC]">
             Team Registration Form
           </h2>
         </div>
-        <span className="rounded-full border border-purple-500/40 dark:border-[#b100ff]/40 bg-purple-500/10 dark:bg-[#b100ff]/10 px-3.5 py-1 font-mono text-xs font-semibold uppercase text-purple-800 dark:text-[#b100ff]">
+        <span className="rounded-full spatial-card px-3.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
           {domain === "cybersecurity"
             ? "Cybersecurity & Blockchain"
             : "Agentic AI"}
         </span>
       </div>
 
-      {/* Team & College */}
+      {/* Team, College, State, District */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="teamName"
-            className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
           >
             Team Name *
           </label>
@@ -286,19 +283,17 @@ export function TeamForm({
                 clearFieldError("teamName");
               }
             }}
-            className={fieldErrors.teamName ? INPUT_ERROR : INPUT_DEFAULT}
+            className={fieldErrors.teamName ? INPUT_ERROR : INPUT_BASE}
           />
           {fieldErrors.teamName && (
-            <p className="mt-1 font-mono text-xs text-rose-500">
-              {fieldErrors.teamName}
-            </p>
+            <p className="mt-1 text-xs text-rose-500">{fieldErrors.teamName}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="college"
-            className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
           >
             College / Institution *
           </label>
@@ -311,19 +306,17 @@ export function TeamForm({
               setForm((prev) => ({ ...prev, college: e.target.value }));
               clearFieldError("college");
             }}
-            className={fieldErrors.college ? INPUT_ERROR : INPUT_DEFAULT}
+            className={fieldErrors.college ? INPUT_ERROR : INPUT_BASE}
           />
           {fieldErrors.college && (
-            <p className="mt-1 font-mono text-xs text-rose-500">
-              {fieldErrors.college}
-            </p>
+            <p className="mt-1 text-xs text-rose-500">{fieldErrors.college}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="state"
-            className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
           >
             State *
           </label>
@@ -336,19 +329,17 @@ export function TeamForm({
               setForm((prev) => ({ ...prev, state: e.target.value }));
               clearFieldError("state");
             }}
-            className={fieldErrors.state ? INPUT_ERROR : INPUT_DEFAULT}
+            className={fieldErrors.state ? INPUT_ERROR : INPUT_BASE}
           />
           {fieldErrors.state && (
-            <p className="mt-1 font-mono text-xs text-rose-500">
-              {fieldErrors.state}
-            </p>
+            <p className="mt-1 text-xs text-rose-500">{fieldErrors.state}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="district"
-            className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
           >
             District *
           </label>
@@ -361,26 +352,24 @@ export function TeamForm({
               setForm((prev) => ({ ...prev, district: e.target.value }));
               clearFieldError("district");
             }}
-            className={fieldErrors.district ? INPUT_ERROR : INPUT_DEFAULT}
+            className={fieldErrors.district ? INPUT_ERROR : INPUT_BASE}
           />
           {fieldErrors.district && (
-            <p className="mt-1 font-mono text-xs text-rose-500">
-              {fieldErrors.district}
-            </p>
+            <p className="mt-1 text-xs text-rose-500">{fieldErrors.district}</p>
           )}
         </div>
       </div>
 
       {/* Team Lead */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.025] dark:bg-white/[0.025] p-4 sm:p-5 space-y-4">
-        <div className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-[#00e5ff]">
+      <div className="rounded-[20px] spatial-card p-4 sm:p-5 space-y-4">
+        <div className="text-xs font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-300">
           Team Lead (Primary Contact)
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <label
               htmlFor="leadName"
-              className="mb-1.5 block font-mono text-xs text-slate-600 dark:text-slate-400"
+              className="mb-1.5 block text-xs text-slate-600 dark:text-[#94A3B8]"
             >
               Full Name *
             </label>
@@ -393,10 +382,10 @@ export function TeamForm({
                 setForm((prev) => ({ ...prev, leadName: e.target.value }));
                 clearFieldError("leadName");
               }}
-              className={fieldErrors.leadName ? INPUT_ERROR : INPUT_DEFAULT}
+              className={fieldErrors.leadName ? INPUT_ERROR : INPUT_BASE}
             />
             {fieldErrors.leadName && (
-              <p className="mt-1 font-mono text-xs text-rose-500">
+              <p className="mt-1 text-xs text-rose-500">
                 {fieldErrors.leadName}
               </p>
             )}
@@ -404,7 +393,7 @@ export function TeamForm({
           <div>
             <label
               htmlFor="leadEmail"
-              className="mb-1.5 block font-mono text-xs text-slate-600 dark:text-slate-400"
+              className="mb-1.5 block text-xs text-slate-600 dark:text-[#94A3B8]"
             >
               Email Address *
             </label>
@@ -418,10 +407,10 @@ export function TeamForm({
                 clearFieldError("leadEmail");
                 if (duplicateError) setDuplicateError(null);
               }}
-              className={fieldErrors.leadEmail ? INPUT_ERROR : INPUT_DEFAULT}
+              className={fieldErrors.leadEmail ? INPUT_ERROR : INPUT_BASE}
             />
             {fieldErrors.leadEmail && (
-              <p className="mt-1 font-mono text-xs text-rose-500">
+              <p className="mt-1 text-xs text-rose-500">
                 {fieldErrors.leadEmail}
               </p>
             )}
@@ -429,7 +418,7 @@ export function TeamForm({
           <div>
             <label
               htmlFor="leadPhone"
-              className="mb-1.5 block font-mono text-xs text-slate-600 dark:text-slate-400"
+              className="mb-1.5 block text-xs text-slate-600 dark:text-[#94A3B8]"
             >
               Phone Number (10 Digits) *
             </label>
@@ -445,10 +434,12 @@ export function TeamForm({
                 clearFieldError("leadPhone");
                 if (duplicateError) setDuplicateError(null);
               }}
-              className={fieldErrors.leadPhone ? INPUT_ERROR : INPUT_DEFAULT}
+              className={`${
+                fieldErrors.leadPhone ? INPUT_ERROR : INPUT_BASE
+              } tabular-nums`}
             />
             {fieldErrors.leadPhone && (
-              <p className="mt-1 font-mono text-xs text-rose-500">
+              <p className="mt-1 text-xs text-rose-500">
                 {fieldErrors.leadPhone}
               </p>
             )}
@@ -459,7 +450,7 @@ export function TeamForm({
       {/* Team Members */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-purple-700 dark:text-[#b100ff]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-300">
             <Users className="h-4 w-4" />
             <span>Team Members (Up to 3 Additional)</span>
           </div>
@@ -468,7 +459,7 @@ export function TeamForm({
             <button
               type="button"
               onClick={addMember}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/35 dark:border-[#00e5ff]/35 bg-cyan-500/10 dark:bg-[#00e5ff]/10 px-3 py-1.5 font-mono text-xs font-semibold text-cyan-800 dark:text-[#00e5ff] hover:bg-cyan-500/20 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full spatial-card spatial-card-hover px-3.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Member
@@ -480,12 +471,9 @@ export function TeamForm({
           {form.members.map((member, index) => {
             const mErr = fieldErrors.members?.[index];
             return (
-              <div
-                key={index}
-                className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.02] dark:bg-white/[0.02] p-4"
-              >
+              <div key={index} className="rounded-[20px] spatial-card p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
                     Member 0{index + 2}
                   </span>
                   {form.members.length > 1 && (
@@ -493,7 +481,7 @@ export function TeamForm({
                       type="button"
                       onClick={() => removeMember(index)}
                       aria-label={`Remove member ${index + 2}`}
-                      className="inline-flex items-center gap-1 font-mono text-xs text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Remove
@@ -510,12 +498,10 @@ export function TeamForm({
                       onChange={(e) =>
                         updateMember(index, "name", e.target.value)
                       }
-                      className={mErr?.name ? INPUT_ERROR : INPUT_DEFAULT}
+                      className={mErr?.name ? INPUT_ERROR : INPUT_BASE}
                     />
                     {mErr?.name && (
-                      <p className="mt-1 font-mono text-xs text-rose-500">
-                        {mErr.name}
-                      </p>
+                      <p className="mt-1 text-xs text-rose-500">{mErr.name}</p>
                     )}
                   </div>
                   <div>
@@ -526,12 +512,10 @@ export function TeamForm({
                       onChange={(e) =>
                         updateMember(index, "email", e.target.value)
                       }
-                      className={mErr?.email ? INPUT_ERROR : INPUT_DEFAULT}
+                      className={mErr?.email ? INPUT_ERROR : INPUT_BASE}
                     />
                     {mErr?.email && (
-                      <p className="mt-1 font-mono text-xs text-rose-500">
-                        {mErr.email}
-                      </p>
+                      <p className="mt-1 text-xs text-rose-500">{mErr.email}</p>
                     )}
                   </div>
                   <div>
@@ -544,12 +528,12 @@ export function TeamForm({
                       onChange={(e) =>
                         updateMember(index, "phone", e.target.value)
                       }
-                      className={mErr?.phone ? INPUT_ERROR : INPUT_DEFAULT}
+                      className={`${
+                        mErr?.phone ? INPUT_ERROR : INPUT_BASE
+                      } tabular-nums`}
                     />
                     {mErr?.phone && (
-                      <p className="mt-1 font-mono text-xs text-rose-500">
-                        {mErr.phone}
-                      </p>
+                      <p className="mt-1 text-xs text-rose-500">{mErr.phone}</p>
                     )}
                   </div>
                 </div>
@@ -562,7 +546,7 @@ export function TeamForm({
       {duplicateError && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 font-mono text-xs text-rose-600 dark:text-rose-400"
+          className="rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-600 dark:text-rose-400"
         >
           {duplicateError}
         </div>
@@ -572,7 +556,7 @@ export function TeamForm({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-2 rounded-xl glass-panel px-5 py-3 font-mono text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-full spatial-card spatial-card-hover px-5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           Back
@@ -580,7 +564,7 @@ export function TeamForm({
 
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-7 py-3 font-mono text-sm font-bold text-white shadow-[0_0_24px_-6px_rgba(0,229,255,0.6)] transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 dark:bg-[#F8FAFC] px-7 py-2.5 text-sm font-semibold text-white dark:text-[#090A0F] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_12px_28px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
         >
           Next: Idea Screening
           <ArrowRight className="h-4 w-4" />

@@ -4,6 +4,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { CalendarDays } from "lucide-react";
 
+const EASE_SPRING = [0.22, 1, 0.36, 1] as const;
+
 interface TimelineEvent {
   time: string;
   title: string;
@@ -13,7 +15,6 @@ interface TimelineEvent {
 interface DaySchedule {
   dayLabel: string;
   date: string;
-  accent: "cyan" | "purple";
   events: TimelineEvent[];
 }
 
@@ -21,7 +22,6 @@ const SCHEDULE: DaySchedule[] = [
   {
     dayLabel: "Day 01",
     date: "1 April 2027",
-    accent: "cyan",
     events: [
       {
         time: "08:30 AM",
@@ -58,7 +58,6 @@ const SCHEDULE: DaySchedule[] = [
   {
     dayLabel: "Day 02",
     date: "2 April 2027",
-    accent: "purple",
     events: [
       {
         time: "02:00 AM",
@@ -96,121 +95,81 @@ const SCHEDULE: DaySchedule[] = [
 
 export function Timeline() {
   return (
-    <section id="timeline" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="timeline"
+      className="relative px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+    >
+      <div className="mx-auto max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mx-auto max-w-3xl text-center"
+          transition={{ duration: 0.55, ease: EASE_SPRING }}
+          className="rounded-[32px] spatial-window p-7 sm:p-10 lg:p-12"
         >
-          <span className="inline-block font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-[#00e5ff]">
-            {"// 04. Event Timeline"}
-          </span>
-          <h2 className="mt-3 font-mono text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            24 Hours in Motion
-          </h2>
-          <p className="mt-4 text-base text-slate-600 dark:text-slate-300">
-            Every milestone across Day 1 and Day 2 engineered for maximum
-            building velocity.
-          </p>
-        </motion.div>
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex items-center rounded-full spatial-card px-3.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+              Event Schedule
+            </span>
+            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-4xl">
+              24 Hours in Motion
+            </h2>
+            <p className="mt-4 text-base text-slate-600 dark:text-[#94A3B8]">
+              Every milestone across Day 1 and Day 2 structured for focused
+              building velocity.
+            </p>
+          </div>
 
-        <div className="mt-14 space-y-14">
-          {SCHEDULE.map((day) => {
-            const isCyan = day.accent === "cyan";
-
-            return (
-              <div key={day.dayLabel} className="space-y-6">
-                {/* Day Header */}
-                <motion.div
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.4 }}
-                  className="inline-flex items-center gap-3 rounded-2xl glass-panel px-4 py-2.5"
-                >
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            {SCHEDULE.map((day, dayIdx) => (
+              <div key={day.dayLabel} className="space-y-4">
+                <div className="inline-flex items-center gap-2.5 rounded-full spatial-card px-4 py-2 text-sm font-semibold text-slate-900 dark:text-[#F8FAFC] tabular-nums">
                   <CalendarDays
                     className={`h-4 w-4 ${
-                      isCyan
-                        ? "text-cyan-600 dark:text-[#00e5ff]"
-                        : "text-purple-600 dark:text-[#b100ff]"
+                      dayIdx === 0
+                        ? "text-cyan-600 dark:text-cyan-300"
+                        : "text-purple-600 dark:text-purple-300"
                     }`}
                   />
-                  <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">
-                    {day.dayLabel}
-                  </span>
+                  <span>{day.dayLabel}</span>
                   <span className="text-slate-400">•</span>
-                  <span
-                    className={`font-mono text-xs font-semibold ${
-                      isCyan
-                        ? "text-cyan-700 dark:text-[#00e5ff]"
-                        : "text-purple-700 dark:text-[#b100ff]"
-                    }`}
-                  >
+                  <span className="text-slate-600 dark:text-slate-300">
                     {day.date}
                   </span>
-                </motion.div>
+                </div>
 
-                {/* Vertical Spine */}
-                <div className="relative pl-6 sm:pl-8">
-                  <div
-                    aria-hidden="true"
-                    className={`absolute bottom-2 left-2.5 top-2 w-px sm:left-3.5 ${
-                      isCyan
-                        ? "bg-gradient-to-b from-[#00e5ff] via-[#00e5ff]/40 to-transparent"
-                        : "bg-gradient-to-b from-[#b100ff] via-[#b100ff]/40 to-transparent"
-                    }`}
-                  />
-
-                  <div className="space-y-5">
-                    {day.events.map((event, idx) => (
-                      <motion.div
-                        key={event.title}
-                        initial={{ opacity: 0, y: 18 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.4, delay: idx * 0.06 }}
-                        className="relative"
-                      >
-                        {/* Timeline Node */}
-                        <span
-                          aria-hidden="true"
-                          className={`absolute -left-[22px] top-6 h-3.5 w-3.5 rounded-full border-2 border-white dark:border-[#0a0b10] sm:-left-[25px] ${
-                            isCyan
-                              ? "bg-[#00e5ff] shadow-[0_0_12px_#00e5ff]"
-                              : "bg-[#b100ff] shadow-[0_0_12px_#b100ff]"
-                          }`}
-                        />
-
-                        <div className="rounded-2xl glass-panel p-5 sm:p-6 transition-all duration-200 hover:border-cyan-500/35 dark:hover:border-white/25">
-                          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                            <h3 className="font-mono text-base font-bold text-slate-900 dark:text-white sm:text-lg">
-                              {event.title}
-                            </h3>
-                            <span
-                              className={`inline-flex w-fit items-center rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${
-                                isCyan
-                                  ? "border-cyan-500/30 dark:border-[#00e5ff]/30 bg-cyan-500/10 dark:bg-[#00e5ff]/10 text-cyan-800 dark:text-[#00e5ff]"
-                                  : "border-purple-500/30 dark:border-[#b100ff]/30 bg-purple-500/10 dark:bg-[#b100ff]/10 text-purple-800 dark:text-[#b100ff]"
-                              }`}
-                            >
-                              {event.time}
-                            </span>
-                          </div>
-                          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                            {event.description}
-                          </p>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
+                <div className="space-y-3">
+                  {day.events.map((event, idx) => (
+                    <motion.div
+                      key={event.title}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: (dayIdx * 3 + idx) * 0.04,
+                        ease: EASE_SPRING,
+                      }}
+                      className="rounded-[20px] spatial-card spatial-card-hover p-5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-heading text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
+                          {event.title}
+                        </h3>
+                        <span className="inline-flex items-center rounded-full spatial-card px-3 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                          {event.time}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                        {event.description}
+                      </p>
+                    </motion.div>
+                  ))}
                 </div>
               </div>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

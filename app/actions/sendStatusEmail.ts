@@ -1,6 +1,6 @@
 "use server";
 
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
 export interface SendStatusEmailParams {
   leadEmail: string;
@@ -19,25 +19,16 @@ export async function sendStatusEmail({
   status,
 }: SendStatusEmailParams): Promise<SendStatusEmailResult> {
   try {
-    const emailUser = process.env.EMAIL_USER;
-    const emailPass = process.env.EMAIL_PASS;
+    const apiKey = process.env.RESEND_API_KEY;
 
-    if (!emailUser || !emailPass) {
+    if (!apiKey) {
       return {
         success: false,
-        error:
-          "Email credentials (EMAIL_USER / EMAIL_PASS) are not configured on the server.",
+        error: "RESEND_API_KEY is not configured on the server.",
       };
     }
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: emailUser,
-        pass: emailPass,
-      },
-    });
-
+    const resend = new Resend(apiKey);
     const isShortlisted = status === "shortlisted";
 
     const subject = isShortlisted
@@ -49,11 +40,9 @@ export async function sendStatusEmail({
       : `Dear ${teamName}, thank you for applying to SYNTRIX 2027. Unfortunately, your team was not shortlisted for Round 2. We received many impressive submissions. We appreciate your effort and wish you the best. Better luck next time!`;
 
     const html = `
-      <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0b10; color: #f1f5f9; border: 1px solid ${
-        isShortlisted ? "#00e5ff" : "#b100ff"
-      }; border-radius: 16px; padding: 32px;">
+      <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #06070b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 32px;">
         <h2 style="margin: 0 0 16px; color: ${
-          isShortlisted ? "#00e5ff" : "#e2e8f0"
+          isShortlisted ? "#38bdf8" : "#e2e8f0"
         }; font-size: 20px;">
           ${subject}
         </h2>
@@ -67,13 +56,21 @@ export async function sendStatusEmail({
       </div>
     `;
 
-    await transporter.sendMail({
-      from: `"SYNTRIX 2027" <${emailUser}>`,
+    const { error } = await resend.emails.send({
+      from: "SYNTRIX Team <onboarding@resend.dev>",
       to: leadEmail,
       subject,
       text,
       html,
     });
+
+    if (error) {
+      console.error("Resend API error:", error);
+      return {
+        success: false,
+        error: error.message || "Failed to send status email via Resend.",
+      };
+    }
 
     return { success: true };
   } catch (err) {

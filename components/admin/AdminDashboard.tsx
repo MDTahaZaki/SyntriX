@@ -8,6 +8,7 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  Cpu,
   Download,
   ExternalLink,
   Loader2,
@@ -17,7 +18,7 @@ import {
   Phone,
   RefreshCw,
   Search,
-  ShieldAlert,
+  ShieldCheck,
   UserCheck,
   Users,
   X,
@@ -349,8 +350,8 @@ export function AdminDashboard() {
         cellPadding: 3,
       },
       headStyles: {
-        fillColor: [10, 11, 16],
-        textColor: [0, 229, 255],
+        fillColor: [15, 23, 42],
+        textColor: [248, 250, 252],
         fontStyle: "bold",
       },
       alternateRowStyles: {
@@ -364,8 +365,8 @@ export function AdminDashboard() {
   if (authChecking) {
     return (
       <div className="mx-auto flex min-h-[65vh] max-w-md items-center justify-center">
-        <div className="inline-flex items-center gap-2.5 rounded-2xl glass-panel px-5 py-3 font-mono text-xs text-slate-500 dark:text-slate-300">
-          <Loader2 className="h-4 w-4 animate-spin text-[#00e5ff]" />
+        <div className="inline-flex items-center gap-2.5 rounded-full spatial-window px-5 py-3 text-xs font-medium text-slate-600 dark:text-slate-300">
+          <Loader2 className="h-4 w-4 animate-spin text-slate-700 dark:text-slate-200" />
           Verifying admin session...
         </div>
       </div>
@@ -378,6 +379,9 @@ export function AdminDashboard() {
   ).length;
   const aiShortlisted = teams.filter(
     (t) => t.domain === "agentic-ai" && t.status === "shortlisted"
+  ).length;
+  const pendingCount = teams.filter(
+    (t) => (t.status || "pending").toLowerCase() === "pending"
   ).length;
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -396,52 +400,149 @@ export function AdminDashboard() {
     return matchesDomain && matchesStatus && matchesQuery;
   });
 
+  const cyberQuotaPct = Math.min(100, Math.round((cyberShortlisted / 25) * 100));
+  const aiQuotaPct = Math.min(100, Math.round((aiShortlisted / 25) * 100));
+
   return (
-    <div className="mx-auto max-w-7xl space-y-8">
-      {/* Header Bar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-[#00e5ff]">
-            {"// Organizer Console — Round 1 Screening"}
-          </span>
-          <h1 className="mt-1 font-mono text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
-            Round 1 Evaluation Dashboard
-          </h1>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-            Showing all registered teams with no cap. The 25-team-per-domain
-            limit applies when shortlisted teams advance to Round 2.
-            {adminEmail ? ` • Signed in as ${adminEmail}` : ""}
-          </p>
+    <div className="mx-auto max-w-7xl space-y-6">
+      {/* Spatial Header Window */}
+      <div className="rounded-[32px] spatial-window p-6 sm:p-8">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <span className="inline-flex items-center rounded-full spatial-card px-3.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+              Organizer Console — Round 1 Screening
+            </span>
+            <h1 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-3xl">
+              Round 1 Evaluation Dashboard
+            </h1>
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8]">
+              Showing all registered teams with no cap. The 25-team-per-domain
+              limit applies when shortlisted teams advance to Round 2.
+              {adminEmail ? (
+                <span className="ml-1.5 font-medium text-slate-700 dark:text-slate-200">
+                  Signed in as {adminEmail}
+                </span>
+              ) : null}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleExportPdf}
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-[#F8FAFC] px-5 py-2.5 text-xs font-semibold text-white dark:text-[#06070B] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_8px_24px_-6px_rgba(56,189,248,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_12px_28px_-6px_rgba(6,182,212,0.4),0_0_20px_-6px_rgba(168,85,247,0.35)] cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export Shortlisted to PDF
+            </button>
+            <button
+              type="button"
+              onClick={() => void fetchTeams()}
+              disabled={loading}
+              className="inline-flex items-center gap-2 rounded-full spatial-card spatial-card-hover px-4 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+              />
+              Refresh
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleSignOut()}
+              className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Sign Out
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={handleExportPdf}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-4 py-2.5 font-mono text-xs font-bold text-white shadow-[0_0_22px_-6px_rgba(0,229,255,0.55)] transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
-          >
-            <Download className="h-4 w-4" />
-            Export Shortlisted to PDF
-          </button>
-          <button
-            type="button"
-            onClick={() => void fetchTeams()}
-            disabled={loading}
-            className="inline-flex items-center gap-2 rounded-xl glass-panel px-4 py-2.5 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 dark:hover:border-[#00e5ff]/50 transition-colors cursor-pointer disabled:opacity-50"
-          >
-            <RefreshCw
-              className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
-            />
-            Refresh
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleSignOut()}
-            className="inline-flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-2.5 font-mono text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
-          >
-            <LogOut className="h-4 w-4" />
-            Sign Out
-          </button>
+        {/* Top Metric Widgets */}
+        <div className="mt-7 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-[22px] spatial-card spatial-card-hover p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                Total Submissions
+              </span>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">
+                <Users className="h-4 w-4" />
+              </span>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between gap-2">
+              <div className="font-heading text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] tabular-nums">
+                {totalSubmissions}
+              </div>
+              <span className="rounded-full bg-slate-900/5 dark:bg-white/[0.08] px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
+                {pendingCount} pending
+              </span>
+            </div>
+            {/* Subtle sparkline visual */}
+            <div className="mt-4 flex h-2 items-end gap-1" aria-hidden="true">
+              {[35, 55, 42, 70, 60, 88, 76, 100].map((height, idx) => (
+                <span
+                  key={idx}
+                  style={{ height: `${height}%` }}
+                  className="flex-1 rounded-full bg-slate-400/40 dark:bg-white/20"
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[22px] spatial-card spatial-card-hover p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                Cyber &amp; Blockchain Shortlisted
+              </span>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-cyan-500/20 dark:border-cyan-400/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
+                <ShieldCheck className="h-4 w-4" />
+              </span>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between gap-2">
+              <div className="font-heading text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] tabular-nums">
+                {cyberShortlisted}
+                <span className="ml-1 text-base font-normal text-slate-400 dark:text-slate-500">
+                  / 25
+                </span>
+              </div>
+              <span className="text-[11px] font-medium text-cyan-700 dark:text-cyan-300 tabular-nums">
+                {cyberQuotaPct}% quota
+              </span>
+            </div>
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div
+                style={{ width: `${cyberQuotaPct}%` }}
+                className="h-full rounded-full bg-cyan-500/80 dark:bg-cyan-400/85 transition-all duration-500"
+              />
+            </div>
+          </div>
+
+          <div className="rounded-[22px] spatial-card spatial-card-hover p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                AI Shortlisted
+              </span>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-purple-500/20 dark:border-purple-400/20 bg-purple-500/10 text-purple-700 dark:text-purple-300">
+                <Cpu className="h-4 w-4" />
+              </span>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between gap-2">
+              <div className="font-heading text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] tabular-nums">
+                {aiShortlisted}
+                <span className="ml-1 text-base font-normal text-slate-400 dark:text-slate-500">
+                  / 25
+                </span>
+              </div>
+              <span className="text-[11px] font-medium text-purple-700 dark:text-purple-300 tabular-nums">
+                {aiQuotaPct}% quota
+              </span>
+            </div>
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div
+                style={{ width: `${aiQuotaPct}%` }}
+                className="h-full rounded-full bg-purple-500/80 dark:bg-purple-400/85 transition-all duration-500"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -451,170 +552,132 @@ export function AdminDashboard() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="domain-full-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 px-4 backdrop-blur-md"
         >
-          <div className="relative w-full max-w-lg rounded-3xl bg-gradient-to-r from-[#00e5ff] via-[#6e6bff] to-[#b100ff] p-[1.5px] shadow-[0_0_50px_-8px_rgba(0,229,255,0.6)]">
-            <div className="relative rounded-[22px] bg-white dark:bg-[#0d1018] p-7 sm:p-8 text-center">
+          <div className="relative w-full max-w-lg rounded-[32px] spatial-window p-7 sm:p-9 text-center">
+            <button
+              type="button"
+              onClick={() => setDomainFullNotice(null)}
+              aria-label="Close notification"
+              className="absolute right-5 top-5 inline-flex h-8 w-8 items-center justify-center rounded-full spatial-card text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-[20px] border border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+              <PartyPopper className="h-7 w-7" />
+            </div>
+
+            <h2
+              id="domain-full-title"
+              className="font-heading text-xl font-semibold text-slate-900 dark:text-[#F8FAFC] sm:text-2xl"
+            >
+              Domain Quota Reached (25/25)
+            </h2>
+
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-base">
+              🎉 Domain Full! You have successfully shortlisted 25 teams for{" "}
+              <span className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                {domainFullNotice}
+              </span>
+              . Please export the PDF and send out the Round 2 invites.
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  handleExportPdf();
+                  setDomainFullNotice(null);
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 dark:bg-[#F8FAFC] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white dark:text-slate-950 shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
+              >
+                <Download className="h-4 w-4" />
+                Export Shortlisted to PDF
+              </button>
               <button
                 type="button"
                 onClick={() => setDomainFullNotice(null)}
-                aria-label="Close notification"
-                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-900/5 dark:hover:bg-white/10 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                className="inline-flex items-center justify-center rounded-full spatial-card spatial-card-hover px-6 py-2.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                Continue Reviewing
               </button>
-
-              <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                <PartyPopper className="h-7 w-7" />
-              </div>
-
-              <h2
-                id="domain-full-title"
-                className="font-mono text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl"
-              >
-                Domain Quota Reached (25/25)
-              </h2>
-
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-                🎉 Domain Full! You have successfully shortlisted 25 teams for{" "}
-                <span className="font-mono font-bold text-cyan-700 dark:text-[#00e5ff]">
-                  {domainFullNotice}
-                </span>
-                . Please export the PDF and send out the Round 2 invites.
-              </p>
-
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleExportPdf();
-                    setDomainFullNotice(null);
-                  }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#b100ff] px-5 py-2.5 font-mono text-xs sm:text-sm font-bold text-white shadow-[0_0_24px_-6px_rgba(0,229,255,0.55)] cursor-pointer"
-                >
-                  <Download className="h-4 w-4" />
-                  Export Shortlisted to PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDomainFullNotice(null)}
-                  className="inline-flex items-center justify-center rounded-xl glass-panel px-5 py-2.5 font-mono text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
-                >
-                  Continue Reviewing
-                </button>
-              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* Top Stats Bar */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl glass-panel-elevated glow-cyan p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Total Submissions
-            </span>
-            <Users className="h-4 w-4 text-cyan-600 dark:text-[#00e5ff]" />
+      {/* Floating Glass Search & Segmented Pill Toolbar */}
+      <div className="rounded-[28px] spatial-window p-3.5 sm:p-4">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <div className="relative flex-1 xl:max-w-md">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by team name, college, or lead..."
+              className="w-full rounded-full spatial-input py-2.5 pl-10 pr-4 text-xs sm:text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            />
           </div>
-          <div className="mt-2 font-mono text-3xl font-extrabold text-slate-900 dark:text-white">
-            {totalSubmissions}
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Domain Segmented Pill Group */}
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-full spatial-card p-1">
+              {(
+                [
+                  { key: "all", label: "All Domains" },
+                  { key: "cybersecurity", label: "Cyber & Blockchain" },
+                  { key: "agentic-ai", label: "Agentic AI" },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setDomainFilter(tab.key)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                    domainFilter === tab.key
+                      ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-sm"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Status Segmented Pill Group */}
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-full spatial-card p-1">
+              {(
+                [
+                  { key: "all", label: "All Status" },
+                  { key: "pending", label: "Pending" },
+                  { key: "shortlisted", label: "Shortlisted" },
+                  { key: "rejected", label: "Rejected" },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.key)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                    statusFilter === tab.key
+                      ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-sm"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <div className="rounded-2xl glass-panel-elevated glow-cyan p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Cyber &amp; Blockchain Shortlisted
-            </span>
-            <ShieldAlert className="h-4 w-4 text-cyan-600 dark:text-[#00e5ff]" />
-          </div>
-          <div className="mt-2 font-mono text-3xl font-extrabold text-cyan-700 dark:text-[#00e5ff]">
-            {cyberShortlisted}
-          </div>
-        </div>
-
-        <div className="rounded-2xl glass-panel-elevated glow-purple p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              AI Shortlisted
-            </span>
-            <CheckCircle2 className="h-4 w-4 text-purple-600 dark:text-[#b100ff]" />
-          </div>
-          <div className="mt-2 font-mono text-3xl font-extrabold text-purple-700 dark:text-[#b100ff]">
-            {aiShortlisted}
-          </div>
-        </div>
-      </div>
-
-      {/* Search & Filters */}
-      <div className="flex flex-col gap-4 rounded-2xl glass-panel p-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative flex-1 lg:max-w-md">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by team name, college, or lead..."
-            className="w-full rounded-xl border border-slate-200/90 dark:border-white/15 bg-white/80 dark:bg-[#0a0b10]/80 py-2.5 pl-10 pr-4 font-mono text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-500 dark:focus:border-[#00e5ff] focus:outline-none focus:ring-1 focus:ring-cyan-500/40 dark:focus:ring-[#00e5ff]/40"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {(
-            [
-              { key: "all", label: "All Domains" },
-              { key: "cybersecurity", label: "Cyber & Blockchain" },
-              { key: "agentic-ai", label: "Agentic AI" },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setDomainFilter(tab.key)}
-              className={`rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition-all cursor-pointer ${
-                domainFilter === tab.key
-                  ? "border-cyan-500/60 dark:border-[#00e5ff]/60 bg-cyan-500/15 dark:bg-[#00e5ff]/15 text-cyan-800 dark:text-[#00e5ff]"
-                  : "border-slate-200/80 dark:border-white/10 glass-panel text-slate-600 dark:text-slate-300 hover:border-cyan-500/35"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-
-          <span
-            aria-hidden="true"
-            className="mx-1 hidden h-5 w-px bg-slate-300 dark:bg-white/15 sm:inline-block"
-          />
-
-          {(
-            [
-              { key: "all", label: "All Status" },
-              { key: "pending", label: "Pending" },
-              { key: "shortlisted", label: "Shortlisted" },
-              { key: "rejected", label: "Rejected" },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setStatusFilter(tab.key)}
-              className={`rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition-all cursor-pointer ${
-                statusFilter === tab.key
-                  ? "border-purple-500/60 dark:border-[#b100ff]/60 bg-purple-500/15 dark:bg-[#b100ff]/15 text-purple-800 dark:text-[#b100ff]"
-                  : "border-slate-200/80 dark:border-white/10 glass-panel text-slate-600 dark:text-slate-300 hover:border-purple-500/35"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
         </div>
       </div>
 
       {fetchError && (
         <div
           role="alert"
-          className="rounded-2xl border border-rose-500/40 bg-rose-500/10 px-5 py-4 font-mono text-xs text-rose-700 dark:text-rose-300"
+          className="rounded-2xl border border-rose-500/35 bg-rose-500/10 px-5 py-3.5 text-xs font-medium text-rose-700 dark:text-rose-300"
         >
           Supabase Error: {fetchError}
         </div>
@@ -623,10 +686,10 @@ export function AdminDashboard() {
       {emailNotice && (
         <div
           role="status"
-          className={`flex items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 font-mono text-xs ${
+          className={`flex items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 text-xs font-medium ${
             emailNotice.type === "success"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-              : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300"
+              ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+              : "border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-300"
           }`}
         >
           <span>{emailNotice.message}</span>
@@ -643,24 +706,24 @@ export function AdminDashboard() {
 
       {/* Results Count */}
       {!loading && teams.length > 0 && (
-        <div className="font-mono text-xs text-slate-500 dark:text-slate-400">
+        <div className="px-1 text-xs font-medium text-slate-500 dark:text-[#94A3B8] tabular-nums">
           Displaying {filteredTeams.length} of {teams.length} team
           {teams.length === 1 ? "" : "s"}
         </div>
       )}
 
-      {/* Detailed Team Cards */}
+      {/* Detailed Layered Spatial Team Cards */}
       {loading && teams.length === 0 ? (
-        <div className="flex items-center justify-center rounded-3xl glass-panel p-14 font-mono text-sm text-slate-500 dark:text-slate-400">
-          <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#00e5ff]" />
+        <div className="flex items-center justify-center rounded-[28px] spatial-window p-14 text-sm font-medium text-slate-500 dark:text-[#94A3B8]">
+          <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-slate-700 dark:text-slate-200" />
           Loading all team submissions...
         </div>
       ) : filteredTeams.length === 0 ? (
-        <div className="rounded-3xl glass-panel p-12 text-center font-mono text-sm text-slate-500 dark:text-slate-400">
+        <div className="rounded-[28px] spatial-window p-12 text-center text-sm text-slate-500 dark:text-[#94A3B8]">
           No team submissions match your current search or filter.
         </div>
       ) : (
-        <div className="grid gap-6">
+        <div className="grid gap-5">
           {filteredTeams.map((team) => {
             const isCyber = team.domain === "cybersecurity";
             const status = (team.status || "pending").toLowerCase();
@@ -669,49 +732,50 @@ export function AdminDashboard() {
 
             const statusBadgeClass =
               status === "shortlisted"
-                ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                 : status === "rejected"
-                ? "border-rose-500/45 bg-rose-500/15 text-rose-700 dark:text-rose-400"
-                : "border-amber-500/45 bg-amber-500/15 text-amber-700 dark:text-amber-300";
+                ? "border-rose-500/35 bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                : "border-amber-500/35 bg-amber-500/15 text-amber-700 dark:text-amber-300";
 
             return (
               <article
                 key={team.id}
-                className={`rounded-3xl glass-panel-elevated p-6 sm:p-7 transition-all duration-200 ${
-                  isCyber
-                    ? "border-cyan-500/20 hover:border-cyan-500/45 dark:hover:border-[#00e5ff]/45"
-                    : "border-purple-500/20 hover:border-purple-500/45 dark:hover:border-[#b100ff]/45"
-                }`}
+                className="rounded-[28px] spatial-window p-6 sm:p-7 transition-all duration-300 hover:-translate-y-0.5"
               >
                 {/* Card Header */}
-                <div className="flex flex-col gap-3 border-b border-slate-200/80 dark:border-white/10 pb-5 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="space-y-1.5">
+                <div className="flex flex-col gap-3 border-b border-slate-200/75 dark:border-white/10 pb-5 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <h2 className="font-mono text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
+                      <h2 className="font-heading text-xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-2xl">
                         {team.team_name}
                       </h2>
                       <span
-                        className={`rounded-full border px-3 py-0.5 font-mono text-xs font-semibold ${
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium ${
                           isCyber
-                            ? "border-cyan-500/40 dark:border-[#00e5ff]/40 bg-cyan-500/10 dark:bg-[#00e5ff]/10 text-cyan-800 dark:text-[#00e5ff]"
-                            : "border-purple-500/40 dark:border-[#b100ff]/40 bg-purple-500/10 dark:bg-[#b100ff]/10 text-purple-800 dark:text-[#b100ff]"
+                            ? "border-cyan-500/25 dark:border-cyan-400/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300"
+                            : "border-purple-500/25 dark:border-purple-400/20 bg-purple-500/10 text-purple-700 dark:text-purple-300"
                         }`}
                       >
+                        {isCyber ? (
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                        ) : (
+                          <Cpu className="h-3.5 w-3.5" />
+                        )}
                         {isCyber ? "Cybersecurity & Blockchain" : "Agentic AI"}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-slate-100">
-                        <Building2 className="h-4 w-4 shrink-0 text-cyan-600 dark:text-[#00e5ff]" />
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8]">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-slate-200">
+                        <Building2 className="h-4 w-4 shrink-0 text-slate-400" />
                         {team.college_name}
                         {(team.district || team.state) && (
-                          <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                          <span className="text-xs font-normal text-slate-500 dark:text-[#94A3B8]">
                             ({[team.district, team.state].filter(Boolean).join(", ")})
                           </span>
                         )}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-[#94A3B8] tabular-nums">
                         <Clock className="h-3.5 w-3.5" />
                         {formatTimestamp(team.created_at)}
                       </span>
@@ -719,7 +783,7 @@ export function AdminDashboard() {
                   </div>
 
                   <span
-                    className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider ${statusBadgeClass}`}
+                    className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-semibold capitalize ${statusBadgeClass}`}
                   >
                     {status === "shortlisted"
                       ? "Shortlisted"
@@ -729,44 +793,44 @@ export function AdminDashboard() {
                   </span>
                 </div>
 
-                {/* Card Body: Lead Info + Members List */}
-                <div className="mt-5 grid gap-5 md:grid-cols-2">
+                {/* Card Body: Nested Glass Lead Info & Members */}
+                <div className="mt-5 grid gap-4 md:grid-cols-2">
                   {/* Lead Info */}
-                  <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.025] dark:bg-white/[0.025] p-4 space-y-2.5">
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-[#00e5ff]">
-                      <UserCheck className="h-4 w-4" />
+                  <div className="rounded-[20px] spatial-card p-4 sm:p-5 space-y-2.5">
+                    <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                      <UserCheck className="h-4 w-4 text-slate-600 dark:text-slate-300" />
                       <span>Team Lead</span>
                     </div>
-                    <div className="font-mono text-base font-bold text-slate-900 dark:text-white">
+                    <div className="font-heading text-base font-semibold text-slate-900 dark:text-[#F8FAFC]">
                       {team.lead_name}
                     </div>
-                    <div className="flex flex-col gap-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    <div className="flex flex-col gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                       <a
                         href={`mailto:${team.lead_email}`}
-                        className="inline-flex items-center gap-2 font-mono hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors break-all"
+                        className="inline-flex items-center gap-2 hover:text-slate-950 dark:hover:text-white transition-colors break-all"
                       >
                         <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                         <span>{team.lead_email}</span>
                       </a>
                       <a
                         href={`tel:${team.lead_phone}`}
-                        className="inline-flex items-center gap-2 font-mono hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+                        className="inline-flex w-fit items-center gap-2 rounded-full bg-slate-900/5 dark:bg-white/[0.06] px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors tabular-nums"
                       >
-                        <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                        <Phone className="h-3 w-3 shrink-0 text-slate-400" />
                         <span>{team.lead_phone}</span>
                       </a>
                     </div>
                   </div>
 
                   {/* Members List */}
-                  <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-900/[0.025] dark:bg-white/[0.025] p-4 space-y-2.5">
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-purple-700 dark:text-[#b100ff]">
-                      <Users className="h-4 w-4" />
+                  <div className="rounded-[20px] spatial-card p-4 sm:p-5 space-y-2.5">
+                    <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                      <Users className="h-4 w-4 text-slate-600 dark:text-slate-300" />
                       <span>Team Members ({membersList.length})</span>
                     </div>
 
                     {membersList.length === 0 ? (
-                      <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
                         No additional members listed.
                       </p>
                     ) : (
@@ -774,15 +838,15 @@ export function AdminDashboard() {
                         {membersList.map((member, idx) => (
                           <li
                             key={`${member.name}-${member.phone}-${idx}`}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/70 dark:border-white/[0.08] bg-white/60 dark:bg-[#0a0b10]/50 px-3 py-2 text-xs sm:text-sm"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/70 dark:border-white/[0.08] bg-white/55 dark:bg-white/[0.04] px-3.5 py-2 text-xs sm:text-sm"
                           >
                             <span className="font-medium text-slate-800 dark:text-slate-100">
-                              <span className="mr-2 font-mono text-xs text-slate-400">
+                              <span className="mr-2 text-xs font-normal text-slate-400">
                                 Member {idx + 2}:
                               </span>
                               {member.name || "Unnamed"}
                             </span>
-                            <span className="font-mono text-xs text-slate-600 dark:text-slate-300">
+                            <span className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                               {member.phone || "No phone"}
                             </span>
                           </li>
@@ -792,45 +856,45 @@ export function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* Card Footer: Submission Links + Coordinator Actions */}
-                <div className="mt-5 flex flex-col gap-4 border-t border-slate-200/80 dark:border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  {/* Prominent PPT & Video Buttons */}
-                  <div className="flex flex-wrap items-center gap-3">
+                {/* Card Footer: Tactile Pill Links + Mutually Exclusive Actions */}
+                <div className="mt-5 flex flex-col gap-4 border-t border-slate-200/75 dark:border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  {/* PPT & Video Glass Pill Buttons */}
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <a
                       href={team.ppt_link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/45 dark:border-[#00e5ff]/45 bg-cyan-500/15 dark:bg-[#00e5ff]/15 px-4 py-2.5 font-mono text-xs sm:text-sm font-bold text-cyan-800 dark:text-[#00e5ff] shadow-[0_0_18px_-6px_rgba(0,229,255,0.45)] hover:bg-cyan-500/25 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-full spatial-card spatial-card-hover px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-[#F8FAFC]"
                     >
                       <span>📄 View PPT</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
                     </a>
 
                     <a
                       href={team.video_link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-purple-500/45 dark:border-[#b100ff]/45 bg-purple-500/15 dark:bg-[#b100ff]/15 px-4 py-2.5 font-mono text-xs sm:text-sm font-bold text-purple-800 dark:text-[#b100ff] shadow-[0_0_18px_-6px_rgba(177,0,255,0.45)] hover:bg-purple-500/25 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-full spatial-card spatial-card-hover px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-[#F8FAFC]"
                     >
                       <span>🎥 View Video</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
                     </a>
                   </div>
 
                   {/* Shortlist / Reject Actions (Mutually Exclusive) */}
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <button
                       type="button"
                       disabled={isUpdating || status !== "pending"}
                       onClick={() =>
                         void handleStatusChange(team.id, "shortlisted")
                       }
-                      className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border px-5 py-2.5 font-mono text-xs sm:text-sm font-bold transition-colors ${
+                      className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full border px-5 py-2 text-xs sm:text-sm font-semibold transition-all ${
                         status === "shortlisted"
-                          ? "border-emerald-400 bg-emerald-500/30 text-emerald-700 dark:text-emerald-200 ring-2 ring-emerald-400/50 cursor-default"
+                          ? "border-emerald-400/60 bg-emerald-500/25 text-emerald-700 dark:text-emerald-200 ring-2 ring-emerald-400/35 cursor-default"
                           : status === "rejected"
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 opacity-30 cursor-not-allowed"
-                          : "border-emerald-500/50 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/30 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                          ? "border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300 opacity-30 cursor-not-allowed"
+                          : "border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                       }`}
                     >
                       {isUpdating ? (
@@ -847,12 +911,12 @@ export function AdminDashboard() {
                       onClick={() =>
                         void handleStatusChange(team.id, "rejected")
                       }
-                      className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl border px-5 py-2.5 font-mono text-xs sm:text-sm font-bold transition-colors ${
+                      className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full border px-5 py-2 text-xs sm:text-sm font-semibold transition-all ${
                         status === "rejected"
-                          ? "border-rose-400 bg-rose-500/30 text-rose-700 dark:text-rose-200 ring-2 ring-rose-400/50 cursor-default"
+                          ? "border-rose-400/60 bg-rose-500/25 text-rose-700 dark:text-rose-200 ring-2 ring-rose-400/35 cursor-default"
                           : status === "shortlisted"
-                          ? "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 opacity-30 cursor-not-allowed"
-                          : "border-rose-500/50 bg-rose-500/20 text-rose-700 dark:text-rose-300 hover:bg-rose-500/30 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                          ? "border-rose-500/20 bg-rose-500/5 text-rose-700 dark:text-rose-300 opacity-30 cursor-not-allowed"
+                          : "border-rose-500/35 bg-rose-500/15 text-rose-700 dark:text-rose-300 hover:bg-rose-500/25 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                       }`}
                     >
                       {isUpdating ? (

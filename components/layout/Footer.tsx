@@ -5,109 +5,107 @@ import { Calendar, MapPin, ShieldCheck } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-[#07080c]/90 backdrop-blur-xl">
-      {/* Top neon accent line */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#00e5ff]/60 to-transparent" />
-
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="relative px-4 pb-10 pt-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl rounded-[32px] spatial-window p-8 sm:p-10">
         <div className="grid gap-10 md:grid-cols-3">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link
-              href="/"
-              className="group inline-flex items-center"
-            >
+            <Link href="/" className="group inline-flex items-center">
               <Image
                 src="/logo.png"
                 alt="SYNTRIX Logo"
                 width={120}
                 height={80}
-                className="h-10 w-auto rounded-lg border border-cyan-500/30 dark:border-[#00e5ff]/30 object-contain shadow-[0_0_18px_-4px_rgba(0,229,255,0.4)] transition-transform duration-200 group-hover:scale-105"
+                className="h-10 w-auto rounded-2xl border border-black/10 dark:border-white/15 object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              National-Level 24-Hour Hackathon uniting builders in{" "}
-              <span className="text-cyan-700 dark:text-[#00e5ff] font-medium">
+            <p className="max-w-xs text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+              National-level 24-hour hackathon uniting builders across{" "}
+              <span className="font-medium text-slate-900 dark:text-[#F8FAFC]">
                 Cybersecurity &amp; Blockchain
               </span>{" "}
               and{" "}
-              <span className="text-purple-700 dark:text-[#b100ff] font-medium">
+              <span className="font-medium text-slate-900 dark:text-[#F8FAFC]">
                 Agentic AI
               </span>
               .
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-700 dark:text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              SYSTEM_ONLINE // 2027 EDITION
+            <div className="inline-flex items-center gap-2 rounded-full spatial-card px-3.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              2027 Edition
             </div>
           </div>
 
           {/* Event Logistics */}
           <div className="space-y-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              Event Coordinates
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-[#94A3B8]">
+              Event Details
             </h3>
-            <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <ul className="space-y-3 text-sm text-slate-700 dark:text-slate-300">
               <li className="flex items-start gap-2.5">
-                <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-[#00e5ff]" />
-                <span>1–2 April 2027 (24 Hours Non-Stop)</span>
+                <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
+                <span className="tabular-nums">
+                  1–2 April 2027 (24 Hours Non-Stop)
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-purple-600 dark:text-[#b100ff]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
                 <span>Yenepoya Institute of Technology, Moodbidri</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-[#00e5ff]" />
-                <span>50 Shortlisted Teams • 25 Per Domain</span>
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
+                <span className="tabular-nums">
+                  50 Shortlisted Teams • 25 Per Domain
+                </span>
               </li>
             </ul>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-[#94A3B8]">
               Navigation
             </h3>
-            <div className="grid grid-cols-2 gap-2 text-sm">
+            <div className="grid grid-cols-2 gap-2.5 text-sm">
               <Link
                 href="/#about"
-                className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+                className="text-slate-600 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-white transition-colors"
               >
                 About
               </Link>
               <Link
                 href="/#domains"
-                className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+                className="text-slate-600 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-white transition-colors"
               >
                 Domains
               </Link>
               <Link
                 href="/#timeline"
-                className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+                className="text-slate-600 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-white transition-colors"
               >
                 Timeline
               </Link>
               <Link
                 href="/#prizes"
-                className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+                className="text-slate-600 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-white transition-colors"
               >
                 Prizes
               </Link>
               <Link
                 href="/#contact"
-                className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+                className="text-slate-600 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-white transition-colors"
               >
                 Contact Us
               </Link>
               <Link
                 href="/#location"
-                className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-[#00e5ff] transition-colors"
+                className="text-slate-600 dark:text-[#94A3B8] hover:text-slate-950 dark:hover:text-white transition-colors"
               >
                 Location
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-1.5 font-mono text-cyan-700 dark:text-[#00e5ff] hover:underline"
+                className="inline-flex items-center gap-1.5 font-medium text-slate-900 dark:text-white hover:underline"
               >
                 <Image
                   src="/logo.png"
@@ -123,13 +121,11 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 dark:border-white/10 pt-6 text-xs text-slate-500 dark:text-slate-400 sm:flex-row">
-          <p className="font-mono">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-black/10 dark:border-white/10 pt-6 text-xs text-slate-500 dark:text-[#94A3B8] sm:flex-row">
+          <p className="tabular-nums">
             &copy; 2027 SYNTRIX National Hackathon. All rights reserved.
           </p>
-          <p className="font-mono text-slate-400 dark:text-slate-500">
-            Secure. Automate. Innovate.
-          </p>
+          <p>Secure. Automate. Innovate.</p>
         </div>
       </div>
     </footer>
