@@ -242,6 +242,7 @@ export function RegistrationFlow() {
             transition={{ duration: 0.28, ease: EASE_SPRING }}
           >
             <IdeaScreening
+              domain={domain}
               initialData={ideaData}
               isSubmitting={isSubmitting}
               submitError={submitError}

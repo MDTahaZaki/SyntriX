@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import { ArrowLeft, FileText, Loader2, Send, Video } from "lucide-react";
-import type { IdeaScreeningData } from "./types";
+import type { DomainId, IdeaScreeningData } from "./types";
 
 interface IdeaScreeningProps {
+  domain: DomainId | null;
   initialData: IdeaScreeningData;
   isSubmitting: boolean;
   submitError: string | null;
@@ -25,12 +26,19 @@ const INPUT_CLASS =
   "w-full rounded-2xl spatial-input px-4 py-3 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500";
 
 export function IdeaScreening({
+  domain,
   initialData,
   isSubmitting,
   submitError,
   onBack,
   onSubmit,
 }: IdeaScreeningProps) {
+  const domainLabel =
+    domain === "cybersecurity"
+      ? "Cybersecurity & Blockchain"
+      : domain === "agentic-ai"
+      ? "Agentic AI"
+      : "Selected";
   const [pptLink, setPptLink] = useState(initialData.pptLink);
   const [videoLink, setVideoLink] = useState(initialData.videoLink);
   const [errors, setErrors] = useState<{ ppt?: string; video?: string }>({});
@@ -81,6 +89,14 @@ export function IdeaScreening({
         <p className="mt-2 text-sm text-slate-600 dark:text-[#94A3B8] sm:text-base">
           Show us your innovation before you build it!
         </p>
+        <p className="mt-3 rounded-2xl border border-cyan-500/25 dark:border-cyan-400/25 bg-cyan-500/10 px-4 py-2.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+          Your submission (PPT &amp; Video) must propose a technical solution
+          specifically for the{" "}
+          <strong className="font-semibold text-cyan-800 dark:text-cyan-300">
+            {domainLabel}
+          </strong>{" "}
+          track. Generic ideas will not be evaluated.
+        </p>
       </div>
 
       {/* Input 1: Google Drive PPT Link */}
@@ -105,9 +121,11 @@ export function IdeaScreening({
           }}
           className={INPUT_CLASS}
         />
-        <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
-          6-8 slides, max 10MB. Ensure link sharing is set to &apos;Anyone with
-          the link&apos;.
+        <p className="text-xs font-bold leading-relaxed text-red-600 dark:text-red-400 animate-pulse">
+          ⚠️ CRITICAL WARNING: You MUST set your Google Drive link permissions
+          to &apos;Anyone with the link can view&apos;. If our judges get an
+          &apos;Access Denied&apos; error, your team will be immediately
+          rejected without further review.
         </p>
         {errors.ppt && (
           <p role="alert" className="text-xs text-rose-500">
@@ -139,9 +157,11 @@ export function IdeaScreening({
           }}
           className={INPUT_CLASS}
         />
-        <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
-          5-7 minutes, max 150MB. Ensure link sharing is set to &apos;Anyone
-          with the link&apos;.
+        <p className="text-xs font-bold leading-relaxed text-red-600 dark:text-red-400 animate-pulse">
+          ⚠️ CRITICAL WARNING: You MUST set your Google Drive link permissions
+          to &apos;Anyone with the link can view&apos;. If our judges get an
+          &apos;Access Denied&apos; error, your team will be immediately
+          rejected without further review.
         </p>
         {errors.video && (
           <p role="alert" className="text-xs text-rose-500">
@@ -158,6 +178,13 @@ export function IdeaScreening({
           {displaySubmitError}
         </div>
       )}
+
+      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm leading-relaxed text-amber-800 dark:text-amber-300">
+        <strong className="font-semibold">Note:</strong> Round 1 Idea
+        Submission is 100% FREE. The ₹1,000 registration fee is only applicable
+        for teams that are shortlisted for Round 2 (On-the-Spot Coding). Payment
+        details will be sent via email to shortlisted teams.
+      </div>
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button
