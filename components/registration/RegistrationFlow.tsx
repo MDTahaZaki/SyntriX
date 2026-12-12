@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { getSupabaseClient } from "@/lib/supabase/client";
@@ -49,6 +49,13 @@ export function RegistrationFlow() {
   const [ideaData, setIdeaData] = useState<IdeaScreeningData>(INITIAL_IDEA);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [step]);
 
   const handleDomainSelect = (selected: DomainId) => {
     setDomain(selected);

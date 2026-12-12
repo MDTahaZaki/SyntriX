@@ -53,9 +53,9 @@ export function StarBackground() {
           fill: {
             enable: true,
             color: {
-              value: ["#f8fafc", "#cbd5e1", "#38bdf8", "#a855f7"],
+              value: ["#f8fafc", "#cbd5e1", "#00e5ff", "#b100ff"],
             },
-            opacity: 0.62,
+            opacity: 0.68,
           },
         },
         opacity: {
@@ -70,8 +70,8 @@ export function StarBackground() {
         links: {
           enable: true,
           distance: 145,
-          color: "#94a3b8",
-          opacity: 0.22,
+          color: "#00e5ff",
+          opacity: 0.2,
           width: 1,
         },
         move: {

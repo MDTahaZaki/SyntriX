@@ -44,12 +44,13 @@ export function Hero() {
               transition={{ duration: 0.55, delay: 0.14, ease: EASE_SPRING }}
               className="relative"
             >
+              {/* Animated Cyan & Purple Neon Halo Behind Emblem & Headline */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-[32px] bg-gradient-to-r from-cyan-500/20 via-transparent to-purple-500/20 blur-2xl"
+                className="animate-spatial-drift-a pointer-events-none absolute -inset-8 rounded-[40px] bg-[radial-gradient(circle_at_30%_45%,rgba(0,229,255,0.28),transparent_58%),radial-gradient(circle_at_70%_55%,rgba(177,0,255,0.28),transparent_58%)] blur-2xl"
               />
-              <div className="relative rounded-[26px] border border-white/20 bg-white/[0.06] p-2.5 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_20px_40px_-14px_rgba(0,0,0,0.6)]">
-                <div className="overflow-hidden rounded-[18px] bg-[#06070B]/90">
+              <div className="relative rounded-[26px] border border-cyan-400/25 bg-white/[0.06] p-2.5 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_20px_44px_-14px_rgba(0,0,0,0.68),0_0_32px_-10px_rgba(0,229,255,0.3)]">
+                <div className="overflow-hidden rounded-[18px] bg-[#09090B]/95">
                   <Image
                     src="/logo.png"
                     alt="SYNTRIX — National Level Hackathon"
@@ -57,7 +58,7 @@ export function Hero() {
                     height={1024}
                     sizes="250px"
                     priority
-                    className="max-w-[250px] w-full h-auto object-contain"
+                    className="max-w-[250px] w-full h-auto object-contain drop-shadow-[0_0_20px_rgba(0,229,255,0.24)]"
                   />
                 </div>
               </div>
@@ -68,7 +69,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2, ease: EASE_SPRING }}
-              className="mt-7 font-heading text-2xl font-semibold tracking-tight text-slate-900 dark:bg-gradient-to-b dark:from-white dark:via-[#F8FAFC] dark:to-cyan-200/85 dark:bg-clip-text dark:text-transparent sm:text-3xl"
+              className="mt-7 font-heading text-2xl font-semibold tracking-tight text-slate-900 dark:bg-gradient-to-r dark:from-[#00e5ff] dark:via-[#F8FAFC] dark:to-[#b100ff] dark:bg-clip-text dark:text-transparent dark:drop-shadow-[0_0_22px_rgba(0,229,255,0.32)] sm:text-3xl"
             >
               Secure. Automate. Innovate.
             </motion.p>
@@ -113,7 +114,7 @@ export function Hero() {
             >
               <Link
                 href="/register"
-                className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-slate-900 dark:bg-[#F8FAFC] px-8 py-3.5 text-sm font-semibold text-white dark:text-[#06070B] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_12px_32px_-10px_rgba(56,189,248,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800 dark:hover:bg-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_16px_38px_-8px_rgba(6,182,212,0.42),0_0_26px_-6px_rgba(168,85,247,0.38)]"
+                className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-slate-900 dark:bg-[#F8FAFC] px-8 py-3.5 text-sm font-semibold text-white dark:text-[#09090b] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_12px_32px_-8px_rgba(0,229,255,0.38)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800 dark:hover:bg-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_16px_40px_-6px_rgba(0,229,255,0.52),0_0_28px_-4px_rgba(177,0,255,0.45)]"
               >
                 <span>Register Now</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

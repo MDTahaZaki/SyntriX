@@ -19,18 +19,24 @@
 }
 
 .dark {
-  --background: #06070b;
+  --background: #09090b;
   --foreground: #f8fafc;
   --muted: #94a3b8;
-  --spatial-window: rgba(18, 20, 28, 0.58);
+  --neon-cyan: #00e5ff;
+  --neon-purple: #b100ff;
+  --spatial-window: rgba(15, 16, 24, 0.54);
   --spatial-card: rgba(255, 255, 255, 0.055);
   --spatial-input: rgba(10, 12, 18, 0.62);
-  --spatial-border: rgba(255, 255, 255, 0.1);
-  --spatial-border-highlight: rgba(255, 255, 255, 0.14);
-  --spatial-border-left: rgba(255, 255, 255, 0.09);
-  --spatial-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.68);
-  --spatial-card-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.52);
-  --scrollbar-track: #06070b;
+  --spatial-border: rgba(0, 229, 255, 0.14);
+  --spatial-border-highlight: rgba(255, 255, 255, 0.16);
+  --spatial-border-left: rgba(0, 229, 255, 0.1);
+  --spatial-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.72),
+    0 0 36px -18px rgba(0, 229, 255, 0.16);
+  --spatial-card-shadow:
+    0 14px 32px -10px rgba(0, 0, 0, 0.55),
+    0 0 22px -14px rgba(177, 0, 255, 0.14);
+  --scrollbar-track: #09090b;
   --scrollbar-thumb: #272935;
 }
 
@@ -94,7 +100,29 @@ h4,
 
 .spatial-card-hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(0, 229, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 1px 0 0 0 rgba(0, 229, 255, 0.14),
+    0 18px 36px -12px rgba(0, 0, 0, 0.6),
+    0 0 24px -10px rgba(0, 229, 255, 0.22);
+}
+
+:root:not(.dark) .spatial-card-hover:hover {
+  border-color: rgba(15, 23, 42, 0.22);
+  box-shadow: var(--spatial-card-shadow);
+}
+
+.neon-text-glow {
+  text-shadow:
+    0 0 18px rgba(0, 229, 255, 0.32),
+    0 0 32px rgba(177, 0, 255, 0.22);
+}
+
+.neon-box-glow {
+  box-shadow:
+    0 0 28px -8px rgba(0, 229, 255, 0.34),
+    0 0 42px -14px rgba(177, 0, 255, 0.28);
 }
 
 .spatial-pill-dock {

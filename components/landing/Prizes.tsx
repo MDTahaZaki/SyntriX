@@ -90,14 +90,14 @@ export function Prizes() {
           <div className="relative mt-9 overflow-hidden rounded-[24px] spatial-card p-7 text-center sm:p-9">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan-500/[0.06] via-transparent to-purple-500/[0.06]"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#00e5ff]/[0.09] via-transparent to-[#b100ff]/[0.09]"
             />
             <div className="relative flex flex-col items-center gap-3">
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-[#94A3B8]">
                 Total Hackathon Rewards
               </span>
-              <div className="font-heading text-3xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] tabular-nums sm:text-5xl">
-                Prize Pool: ₹2,00,000
+              <div className="font-heading text-3xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:neon-text-glow tabular-nums sm:text-5xl">
+                Prize Pool: ₹1,00,000
               </div>
               <span className="mt-1 inline-flex items-center rounded-full spatial-card px-4 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
                 + Cloud Credits, Mentorship &amp; Trophy
