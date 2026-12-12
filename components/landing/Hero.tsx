@@ -122,6 +122,15 @@ export function Hero() {
                 <span>Explore Domains</span>
               </Link>
             </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.42, ease: EASE_SPRING }}
+              className="mt-4 text-xs sm:text-sm font-medium text-slate-600 dark:text-[#94A3B8] tabular-nums"
+            >
+              Free to apply. ₹1,000 entry fee for shortlisted teams.
+            </motion.p>
           </div>
         </motion.div>
       </div>

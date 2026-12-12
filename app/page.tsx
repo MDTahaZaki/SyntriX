@@ -2,6 +2,7 @@ import React from "react";
 import { Hero } from "@/components/landing/Hero";
 import { About } from "@/components/landing/About";
 import { Domains } from "@/components/landing/Domains";
+import { Guidelines } from "@/components/landing/Guidelines";
 import { SelectionProcess } from "@/components/landing/SelectionProcess";
 import { Timeline } from "@/components/landing/Timeline";
 import { Prizes } from "@/components/landing/Prizes";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Hero />
       <About />
       <Domains />
+      <Guidelines />
       <SelectionProcess />
       <Timeline />
       <Prizes />
