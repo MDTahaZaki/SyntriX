@@ -47,7 +47,7 @@ export function SelectionProcess() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: EASE_SPRING }}
-          className="rounded-[32px] spatial-window p-7 sm:p-10 lg:p-12"
+          className="rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-7 sm:p-10 lg:p-12"
         >
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full spatial-card px-3.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">
@@ -76,7 +76,7 @@ export function SelectionProcess() {
                       delay: idx * 0.08,
                       ease: EASE_SPRING,
                     }}
-                    className="flex flex-col justify-between rounded-[22px] spatial-card spatial-card-hover p-6"
+                    className="flex flex-col justify-between rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-6"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">

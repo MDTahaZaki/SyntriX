@@ -12,7 +12,7 @@ interface SuccessScreenProps {
 
 export function SuccessScreen({ teamName, domain }: SuccessScreenProps) {
   return (
-    <div className="rounded-[24px] spatial-card p-7 sm:p-10 text-center">
+    <div className="rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-7 sm:p-10 text-center">
       <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full spatial-card px-4 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
         <Sparkles className="h-3.5 w-3.5" />
         Round 1 Logged

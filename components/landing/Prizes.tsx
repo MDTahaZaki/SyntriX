@@ -71,7 +71,7 @@ export function Prizes() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: EASE_SPRING }}
-          className="rounded-[32px] spatial-window p-7 sm:p-10 lg:p-12"
+          className="rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-7 sm:p-10 lg:p-12"
         >
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full spatial-card px-3.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">
@@ -87,7 +87,7 @@ export function Prizes() {
           </div>
 
           {/* Elevated Wide Prize Pool Card */}
-          <div className="relative mt-9 overflow-hidden rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-7 text-center sm:p-9">
+          <div className="relative mt-9 overflow-hidden rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-7 text-center sm:p-9">
             <div className="relative flex flex-col items-center gap-3">
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-[#94A3B8]">
                 Total Hackathon Rewards
@@ -117,7 +117,7 @@ export function Prizes() {
                     delay: colIdx * 0.08,
                     ease: EASE_SPRING,
                   }}
-                  className="rounded-[24px] spatial-card p-6 sm:p-7 space-y-5"
+                  className="rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-6 sm:p-7 space-y-5"
                 >
                   {/* Column Heading */}
                   <div className="flex items-center gap-3.5 border-b border-black/10 dark:border-white/10 pb-4">
@@ -138,7 +138,7 @@ export function Prizes() {
                       return (
                         <div
                           key={prize.place}
-                          className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5"
+                          className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-5"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="flex items-center gap-3">

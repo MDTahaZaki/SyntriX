@@ -21,7 +21,7 @@ export function Navbar() {
   return (
     <header className="sticky top-4 z-50 w-full px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="flex h-14 items-center justify-between rounded-full spatial-pill-dock px-4 sm:px-5">
+        <div className="flex h-14 items-center justify-between rounded-full spatial-pill-dock dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow px-4 sm:px-5">
           {/* Brand Logos */}
           <Link
             href="/"
@@ -107,7 +107,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2.5 overflow-hidden rounded-[28px] spatial-window p-3 md:hidden"
+              className="mt-2.5 overflow-hidden rounded-[28px] spatial-window dark:bg-[#0a0b10]/90 backdrop-blur-xl neon-border-glow p-3 md:hidden"
             >
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((link) => (

@@ -86,13 +86,13 @@ export function Hero() {
               transition={{ duration: 0.55, delay: 0.3, ease: EASE_SPRING }}
               className="mt-8 flex flex-wrap items-center justify-center gap-3"
             >
-              <div className="inline-flex items-center gap-2 rounded-full spatial-card px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 tabular-nums">
+              <div className="inline-flex items-center gap-2 rounded-full spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 tabular-nums">
                 <Calendar className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-300" />
                 <span>1–2 April 2027</span>
               </div>
               <Link
                 href="#location"
-                className="inline-flex items-center gap-2 rounded-full spatial-card spatial-card-hover px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200"
+                className="inline-flex items-center gap-2 rounded-full spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200"
               >
                 <MapPin className="h-4 w-4 shrink-0 text-purple-600 dark:text-purple-300" />
                 <span>Yenepoya Institute of Technology, Moodbidri</span>
@@ -116,7 +116,7 @@ export function Hero() {
 
               <Link
                 href="#domains"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full spatial-card spatial-card-hover px-7 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-100"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 px-7 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-100"
               >
                 <Shield className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
                 <span>Explore Domains</span>

@@ -49,7 +49,7 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: EASE_SPRING }}
-          className="rounded-[32px] spatial-window p-7 sm:p-10 lg:p-12"
+          className="rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-7 sm:p-10 lg:p-12"
         >
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full spatial-card px-3.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">
@@ -88,7 +88,7 @@ export function About() {
                     delay: idx * 0.06,
                     ease: EASE_SPRING,
                   }}
-                  className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-6"
+                  className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-6"
                 >
                   <div
                     className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl border backdrop-blur-md ${item.iconTint}`}

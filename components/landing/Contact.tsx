@@ -70,7 +70,7 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: EASE_SPRING }}
-          className="rounded-[32px] spatial-window p-7 sm:p-10 lg:p-12"
+          className="rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-7 sm:p-10 lg:p-12"
         >
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full spatial-card px-3.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">
@@ -101,7 +101,7 @@ export function Contact() {
                     delay: idx * 0.08,
                     ease: EASE_SPRING,
                   }}
-                  className="rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-6 sm:p-7"
+                  className="rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-6 sm:p-7"
                 >
                   <div className="flex items-start gap-4">
                     {/* Glass Avatar Medallion */}
@@ -148,7 +148,7 @@ export function Contact() {
                     delay: idx * 0.05,
                     ease: EASE_SPRING,
                   }}
-                  className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)] rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5"
+                  className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)] rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-5"
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full spatial-card text-xs font-bold text-slate-700 dark:text-slate-200">

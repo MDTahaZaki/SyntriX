@@ -84,7 +84,7 @@ export function AdminLogin() {
     <div className="mx-auto flex min-h-[68vh] max-w-md items-center justify-center">
       <form
         onSubmit={handleSubmit}
-        className="w-full rounded-[32px] spatial-window p-7 sm:p-10 space-y-7"
+        className="w-full rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-7 sm:p-10 space-y-7"
       >
         <div className="text-center">
           <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-[20px] border border-cyan-500/20 dark:border-cyan-400/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">

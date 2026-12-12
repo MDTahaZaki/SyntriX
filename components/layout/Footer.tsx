@@ -6,7 +6,7 @@ import { Calendar, MapPin, ShieldCheck } from "lucide-react";
 export function Footer() {
   return (
     <footer className="relative px-4 pb-10 pt-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl rounded-[32px] spatial-window p-8 sm:p-10">
+      <div className="mx-auto max-w-6xl rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-8 sm:p-10">
         <div className="grid gap-10 md:grid-cols-3">
           {/* Brand Column */}
           <div className="space-y-4">

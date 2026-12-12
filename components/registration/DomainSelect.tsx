@@ -70,7 +70,7 @@ export function DomainSelect({ selectedDomain, onSelect }: DomainSelectProps) {
               key={domain.id}
               type="button"
               onClick={() => onSelect(domain.id)}
-              className={`group flex flex-col justify-between rounded-[24px] spatial-card spatial-card-hover p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+              className={`group flex flex-col justify-between rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-6 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                 isSelected ? "ring-2 ring-slate-900/30 dark:ring-white/40" : ""
               }`}
             >

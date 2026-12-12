@@ -234,7 +234,7 @@ export function TeamForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[24px] spatial-card p-6 sm:p-8 space-y-6"
+      className="rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-6 sm:p-8 space-y-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 dark:border-white/10 pb-5">
         <div>
@@ -361,7 +361,7 @@ export function TeamForm({
       </div>
 
       {/* Team Lead */}
-      <div className="rounded-[20px] spatial-card p-4 sm:p-5 space-y-4">
+      <div className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-4 sm:p-5 space-y-4">
         <div className="text-xs font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-300">
           Team Lead (Primary Contact)
         </div>
@@ -471,7 +471,7 @@ export function TeamForm({
           {form.members.map((member, index) => {
             const mErr = fieldErrors.members?.[index];
             return (
-              <div key={index} className="rounded-[20px] spatial-card p-4">
+              <div key={index} className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
                     Member 0{index + 2}

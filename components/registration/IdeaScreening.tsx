@@ -69,7 +69,7 @@ export function IdeaScreening({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[24px] spatial-card p-6 sm:p-8 space-y-6"
+      className="rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-6 sm:p-8 space-y-6"
     >
       <div className="border-b border-black/10 dark:border-white/10 pb-5">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">

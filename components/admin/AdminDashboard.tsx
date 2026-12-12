@@ -405,7 +405,7 @@ export function AdminDashboard() {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       {/* Spatial Header Window */}
-      <div className="rounded-[32px] spatial-window p-6 sm:p-8">
+      <div className="rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-6 sm:p-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <span className="inline-flex items-center rounded-full spatial-card px-3.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">
@@ -458,7 +458,7 @@ export function AdminDashboard() {
 
         {/* Top Metric Widgets */}
         <div className="mt-7 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5">
+          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                 Total Submissions
@@ -487,7 +487,7 @@ export function AdminDashboard() {
             </div>
           </div>
 
-          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5">
+          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                 Cyber &amp; Blockchain Shortlisted
@@ -515,7 +515,7 @@ export function AdminDashboard() {
             </div>
           </div>
 
-          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5">
+          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow hover:-translate-y-0.5 p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                 AI Shortlisted
@@ -553,7 +553,7 @@ export function AdminDashboard() {
           aria-labelledby="domain-full-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 px-4 backdrop-blur-md"
         >
-          <div className="relative w-full max-w-lg rounded-[32px] spatial-window p-7 sm:p-9 text-center">
+          <div className="relative w-full max-w-lg rounded-[32px] spatial-window dark:bg-[#0a0b10]/90 backdrop-blur-xl neon-border-glow p-7 sm:p-9 text-center">
             <button
               type="button"
               onClick={() => setDomainFullNotice(null)}
@@ -713,12 +713,12 @@ export function AdminDashboard() {
 
       {/* Detailed Layered Spatial Team Cards */}
       {loading && teams.length === 0 ? (
-        <div className="flex items-center justify-center rounded-[28px] spatial-window p-14 text-sm font-medium text-slate-500 dark:text-[#94A3B8]">
+        <div className="flex items-center justify-center rounded-[28px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-14 text-sm font-medium text-slate-500 dark:text-[#94A3B8]">
           <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-slate-700 dark:text-slate-200" />
           Loading all team submissions...
         </div>
       ) : filteredTeams.length === 0 ? (
-        <div className="rounded-[28px] spatial-window p-12 text-center text-sm text-slate-500 dark:text-[#94A3B8]">
+        <div className="rounded-[28px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-12 text-center text-sm text-slate-500 dark:text-[#94A3B8]">
           No team submissions match your current search or filter.
         </div>
       ) : (
@@ -795,7 +795,7 @@ export function AdminDashboard() {
                 {/* Card Body: Nested Glass Lead Info & Members */}
                 <div className="mt-5 grid gap-4 md:grid-cols-2">
                   {/* Lead Info */}
-                  <div className="rounded-[20px] spatial-card p-4 sm:p-5 space-y-2.5">
+                  <div className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-4 sm:p-5 space-y-2.5">
                     <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                       <UserCheck className="h-4 w-4 text-slate-600 dark:text-slate-300" />
                       <span>Team Lead</span>
@@ -822,7 +822,7 @@ export function AdminDashboard() {
                   </div>
 
                   {/* Members List */}
-                  <div className="rounded-[20px] spatial-card p-4 sm:p-5 space-y-2.5">
+                  <div className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-4 sm:p-5 space-y-2.5">
                     <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                       <Users className="h-4 w-4 text-slate-600 dark:text-slate-300" />
                       <span>Team Members ({membersList.length})</span>
