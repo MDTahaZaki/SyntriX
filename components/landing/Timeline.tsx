@@ -150,7 +150,7 @@ export function Timeline() {
                         delay: (dayIdx * 3 + idx) * 0.04,
                         ease: EASE_SPRING,
                       }}
-                      className="rounded-[20px] spatial-card spatial-card-hover p-5"
+                      className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="font-heading text-base font-bold text-slate-900 dark:text-[#F8FAFC]">

@@ -16,14 +16,8 @@ export function Hero() {
           initial={{ opacity: 0, y: 20, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.65, ease: EASE_SPRING }}
-          className="relative overflow-hidden rounded-[32px] spatial-window px-6 py-12 text-center sm:px-12 sm:py-16"
+          className="relative overflow-hidden rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow px-6 py-12 text-center sm:px-12 sm:py-16"
         >
-          {/* Subtle internal top specular sheen */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/[0.06] to-transparent"
-          />
-
           <div className="relative flex flex-col items-center">
             {/* Event Pill */}
             <motion.div

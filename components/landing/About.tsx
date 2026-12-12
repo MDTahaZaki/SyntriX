@@ -88,7 +88,7 @@ export function About() {
                     delay: idx * 0.06,
                     ease: EASE_SPRING,
                   }}
-                  className="rounded-[20px] spatial-card spatial-card-hover p-6"
+                  className="rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-6"
                 >
                   <div
                     className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl border backdrop-blur-md ${item.iconTint}`}

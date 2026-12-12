@@ -150,7 +150,7 @@ export function RegistrationFlow() {
   const activeIndex = STEP_LABELS.findIndex((s) => s.key === step);
 
   return (
-    <div className="mx-auto w-full max-w-4xl rounded-[32px] spatial-window p-6 sm:p-10">
+    <div className="mx-auto w-full max-w-4xl rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-6 sm:p-10">
       {/* Header */}
       <div className="mb-8 flex flex-col items-center text-center">
         <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-[20px] spatial-card bg-[#090A0F] p-2">

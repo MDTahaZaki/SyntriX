@@ -83,7 +83,7 @@ export function Domains() {
                     delay: index * 0.08,
                     ease: EASE_SPRING,
                   }}
-                  className="flex flex-col justify-between rounded-[24px] spatial-card spatial-card-hover p-6 sm:p-8"
+                  className="flex flex-col justify-between rounded-[24px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-6 sm:p-8"
                 >
                   <div>
                     <div className="flex flex-wrap items-start justify-between gap-4">

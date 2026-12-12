@@ -458,7 +458,7 @@ export function AdminDashboard() {
 
         {/* Top Metric Widgets */}
         <div className="mt-7 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-[22px] spatial-card spatial-card-hover p-5">
+          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                 Total Submissions
@@ -487,7 +487,7 @@ export function AdminDashboard() {
             </div>
           </div>
 
-          <div className="rounded-[22px] spatial-card spatial-card-hover p-5">
+          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                 Cyber &amp; Blockchain Shortlisted
@@ -515,7 +515,7 @@ export function AdminDashboard() {
             </div>
           </div>
 
-          <div className="rounded-[22px] spatial-card spatial-card-hover p-5">
+          <div className="rounded-[22px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow hover:-translate-y-0.5 p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                 AI Shortlisted
@@ -607,7 +607,7 @@ export function AdminDashboard() {
       )}
 
       {/* Floating Glass Search & Segmented Pill Toolbar */}
-      <div className="rounded-[28px] spatial-window p-3.5 sm:p-4">
+      <div className="rounded-[28px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-3.5 sm:p-4">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="relative flex-1 xl:max-w-md">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -739,7 +739,7 @@ export function AdminDashboard() {
             return (
               <article
                 key={team.id}
-                className="rounded-[28px] spatial-window p-6 sm:p-7 transition-all duration-300 hover:-translate-y-0.5"
+                className="rounded-[28px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow p-6 sm:p-7 transition-all duration-300 hover:-translate-y-0.5"
               >
                 {/* Card Header */}
                 <div className="flex flex-col gap-3 border-b border-slate-200/75 dark:border-white/10 pb-5 sm:flex-row sm:items-start sm:justify-between">
