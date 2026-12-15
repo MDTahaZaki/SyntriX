@@ -20,9 +20,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "SYNTRIX 2027 | National-Level Hackathon",
+  title: "SYNTRIX | National-Level 24-Hour Hackathon 2027",
   description:
     "Secure. Automate. Innovate. A 24-hour national-level hackathon uniting 50 elite teams across Cybersecurity & Blockchain and Agentic AI on 1–2 April 2027.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 const THEME_INIT_SCRIPT = `

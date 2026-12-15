@@ -2,13 +2,20 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Phone, ShieldCheck, UserCheck, Users } from "lucide-react";
+import {
+  ClipboardCheck,
+  HeartHandshake,
+  Phone,
+  ShieldCheck,
+  UserCheck,
+  Users,
+} from "lucide-react";
 
 const EASE_SPRING = [0.22, 1, 0.36, 1] as const;
 
 const FACULTY_COORDINATORS = [
   {
-    role: "Head of the Department & Chief Coordinator",
+    role: "Head of the Department & Organizing Convenor",
     name: "Prof. Deeksha K R",
     initials: "DK",
     phone: "+91 8217454877",
@@ -23,17 +30,33 @@ const FACULTY_COORDINATORS = [
     tel: "+919731752546",
     icon: UserCheck,
   },
+  {
+    role: "Hospitality Coordinator",
+    name: "Prof. Rooha Razmid Ahamed",
+    initials: "RR",
+    phone: "+91 98954 62665",
+    tel: "+919895462665",
+    icon: HeartHandshake,
+  },
+  {
+    role: "Registration Coordinator",
+    name: "Dr. Rameesa K",
+    initials: "RK",
+    phone: "+91 96453 90939",
+    tel: "+919645390939",
+    icon: ClipboardCheck,
+  },
 ];
 
 const STUDENT_COORDINATORS = [
   {
-    name: "Mohammed Thahazaki",
+    name: "Mohammed Tahazaki",
     initials: "MT",
     phone: "+91 94814 11952",
     tel: "+919481411952",
   },
   {
-    name: "Prem Gouda",
+    name: "Prem Gowda",
     initials: "PG",
     phone: "+91 7204970418",
     tel: "+917204970418",
@@ -53,7 +76,7 @@ const STUDENT_COORDINATORS = [
   {
     name: "Keshav Durgesh Marati",
     initials: "KM",
-    phone: "9480575267",
+    phone: "+91 9480575267",
     tel: "+919480575267",
   },
 ];
@@ -175,6 +198,10 @@ export function Contact() {
               ))}
             </div>
           </div>
+
+          <p className="mt-8 text-center text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+            Note: Coordinator numbers are strictly for event queries only.
+          </p>
         </motion.div>
       </div>
     </section>
