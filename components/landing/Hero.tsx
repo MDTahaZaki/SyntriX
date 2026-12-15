@@ -19,15 +19,23 @@ export function Hero() {
           className="relative overflow-hidden rounded-[32px] spatial-window dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow px-6 py-12 text-center sm:px-12 sm:py-16"
         >
           <div className="relative flex flex-col items-center">
-            {/* Event Pill */}
+            {/* Official Institute & Department Proposal Header */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08, ease: EASE_SPRING }}
-              className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 dark:border-cyan-400/20 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cyan-800 dark:text-cyan-200 backdrop-blur-md"
+              className="mb-7 flex flex-col items-center text-center"
             >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-300" />
-              <span>National-Level 24-Hour Hackathon</span>
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-[#00e5ff] dark:drop-shadow-[0_0_12px_rgba(0,229,255,0.45)] sm:text-sm">
+                YENEPOYA INSTITUTE OF TECHNOLOGY
+              </p>
+              <p className="mt-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 sm:text-xs">
+                Department of Information Science and Engineering
+              </p>
+              <div className="mt-3.5 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-cyan-500/25 dark:border-cyan-400/25 bg-cyan-500/10 px-4 py-1.5 text-[11px] font-medium tracking-wide text-cyan-800 dark:text-cyan-200 backdrop-blur-md shadow-[0_0_18px_-6px_rgba(0,229,255,0.35)] sm:text-xs">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-600 dark:text-cyan-300" />
+                <span>ORGANIZING • NATIONAL-LEVEL 24-HOUR HACKATHON – 2027</span>
+              </div>
             </motion.div>
 
             {/* Official Logo in Translucent Glass Medallion */}

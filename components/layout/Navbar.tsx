@@ -21,34 +21,45 @@ export function Navbar() {
   return (
     <header className="sticky top-4 z-50 w-full px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="flex h-14 items-center justify-between rounded-full spatial-pill-dock dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow px-4 sm:px-5">
+        <div className="flex h-14 sm:h-16 items-center justify-between gap-2 rounded-full spatial-pill-dock dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-border-glow px-3.5 sm:px-5">
           {/* Brand Logos */}
-          <Link
-            href="/"
-            onClick={() => setMobileOpen(false)}
-            className="group flex items-center gap-2.5 sm:gap-3"
-          >
-            <Image
-              src="/yit logo.png"
-              alt="Yenepoya Institute of Technology Logo"
-              width={225}
-              height={225}
-              priority
-              className="h-8 w-auto rounded-full border border-black/10 dark:border-white/20 bg-white p-0.5 object-contain transition-transform duration-300 group-hover:scale-105"
-            />
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Link
+              href="https://yit.edu.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yenepoya Institute of Technology Website"
+              className="flex h-9 sm:h-11 shrink-0 items-center justify-center rounded-xl bg-white px-2 sm:px-2.5 py-1 transition-transform duration-300 hover:scale-[1.03]"
+            >
+              <Image
+                src="/yit logo.png"
+                alt="Yenepoya Institute of Technology Logo"
+                width={225}
+                height={225}
+                priority
+                className="h-full w-auto object-contain"
+              />
+            </Link>
             <span
               aria-hidden="true"
-              className="h-5 w-px bg-slate-300/80 dark:bg-white/15"
+              className="h-6 w-px shrink-0 bg-slate-300/80 dark:bg-white/15"
             />
-            <Image
-              src="/logo.png"
-              alt="SYNTRIX Logo"
-              width={1536}
-              height={1024}
-              priority
-              className="h-8 w-auto rounded-xl border border-black/10 dark:border-white/15 object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-          </Link>
+            <Link
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              aria-label="SYNTRIX Home"
+              className="group flex h-9 sm:h-11 shrink-0 items-center justify-center"
+            >
+              <Image
+                src="/logo.png"
+                alt="SYNTRIX Logo"
+                width={1536}
+                height={1024}
+                priority
+                className="h-9 sm:h-11 w-auto rounded-lg border border-black/10 dark:border-white/15 object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
+          </div>
 
           {/* Desktop Links */}
           <nav

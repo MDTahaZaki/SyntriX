@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   description:
     "Secure. Automate. Innovate. A 24-hour national-level hackathon uniting 50 elite teams across Cybersecurity & Blockchain and Agentic AI on 1–2 April 2027.",
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/favicon-circle.png?v=3",
+    shortcut: "/favicon-circle.png?v=3",
+    apple: "/favicon-circle.png?v=3",
   },
 };
 
