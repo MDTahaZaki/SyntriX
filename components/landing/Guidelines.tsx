@@ -10,6 +10,8 @@ const SUBMISSION_CHECKLIST = [
   "PPT Presentation (6-8 slides).",
   "Video Explanation (5-7 minutes).",
   "Both must be uploaded to Google Drive with 'Anyone with the link can view' access.",
+  "Equal representation of male and female students is encouraged across both tracks.",
+  "Hardcopy certificates will be provided to all participants (and merit certificates for winners).",
 ];
 
 export function Guidelines() {

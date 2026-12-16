@@ -4,6 +4,7 @@ export interface SendStatusEmailParams {
   leadEmail: string;
   teamName: string;
   status: "shortlisted" | "rejected";
+  shortlistId?: string | null;
 }
 
 export interface SendStatusEmailResult {
@@ -24,6 +25,7 @@ export async function sendStatusEmail({
   leadEmail,
   teamName,
   status,
+  shortlistId,
 }: SendStatusEmailParams): Promise<SendStatusEmailResult> {
   try {
     const apiKey = process.env.BREVO_API_KEY;
@@ -38,6 +40,10 @@ export async function sendStatusEmail({
 
     const isShortlisted = status === "shortlisted";
     const safeTeamName = escapeHtml(teamName);
+    const trimmedShortlistId = shortlistId?.trim() || "";
+    const safeShortlistId = trimmedShortlistId
+      ? escapeHtml(trimmedShortlistId)
+      : "";
 
     const subject = isShortlisted
       ? "🎉 You are shortlisted for SYNTRIX 2027!"
@@ -48,6 +54,9 @@ export async function sendStatusEmail({
           `Dear Team ${teamName},`,
           "",
           "Congratulations!",
+          ...(trimmedShortlistId
+            ? ["", `Your Official Team ID: ${trimmedShortlistId}`]
+            : []),
           "",
           "We are pleased to inform you that your team has been shortlisted for Round 2 of SYNTRIX 2027, the National-Level Hackathon organized by Yenepoya Institute of Technology, Moodbidri.",
           "",
@@ -91,6 +100,11 @@ export async function sendStatusEmail({
       ? `
         <p style="margin: 0 0 16px;">Dear Team ${safeTeamName},</p>
         <p style="margin: 0 0 16px;"><strong>Congratulations!</strong></p>
+        ${
+          safeShortlistId
+            ? `<p style="margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.35); color: #38bdf8; font-family: monospace; font-size: 15px;">Your Official Team ID: <strong style="color: #f8fafc;">${safeShortlistId}</strong></p>`
+            : ""
+        }
         <p style="margin: 0 0 16px;">We are pleased to inform you that your team has been shortlisted for Round 2 of SYNTRIX 2027, the National-Level Hackathon organized by Yenepoya Institute of Technology, Moodbidri.</p>
         <p style="margin: 0 0 16px;">Your submission stood out during the evaluation process, and we appreciate the effort, creativity, and innovation demonstrated by your team.</p>
         <p style="margin: 0 0 16px;">We are excited to have you progress to the next stage of the competition. Further details regarding Round 2, including the schedule, guidelines, and other important instructions, will be communicated to you shortly.</p>

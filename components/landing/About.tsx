@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Clock, Cpu, ShieldCheck, Users } from "lucide-react";
+import { Award, Clock, Cpu, ShieldCheck, Users } from "lucide-react";
 
 const EASE_SPRING = [0.22, 1, 0.36, 1] as const;
 
@@ -107,6 +107,38 @@ export function About() {
                 </motion.div>
               );
             })}
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="flex items-start gap-3 rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 dark:border-cyan-400/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
+                <Users className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-heading text-sm font-bold text-slate-900 dark:text-[#F8FAFC] sm:text-base">
+                  Inclusive Team Representation
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-sm">
+                  Balanced participation with equal representation of male and
+                  female students is encouraged across both tracks.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 rounded-[20px] spatial-card dark:bg-[#0a0b10]/80 backdrop-blur-xl neon-hover-glow p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-500/20 dark:border-purple-400/20 bg-purple-500/10 text-purple-700 dark:text-purple-300">
+                <Award className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-heading text-sm font-bold text-slate-900 dark:text-[#F8FAFC] sm:text-base">
+                  Certificates for All Participants
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-sm">
+                  Hardcopy certificates will be provided to all participants,
+                  along with merit certificates for winners.
+                </p>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>

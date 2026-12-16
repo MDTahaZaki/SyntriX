@@ -44,7 +44,16 @@ interface TeamRecord {
   ppt_link: string;
   video_link: string;
   status: TeamStatus | string;
+  shortlist_id?: string | null;
   created_at: string;
+}
+
+interface ShortlistRpcRow {
+  shortlist_id?: string | null;
+  domain?: string | null;
+  team_name?: string | null;
+  lead_email?: string | null;
+  lead_name?: string | null;
 }
 
 function parseMembers(raw: unknown): TeamMember[] {
@@ -216,50 +225,107 @@ export function AdminDashboard() {
     setEmailNotice(null);
     try {
       const supabase = getSupabaseClient();
-      const { error } = await supabase
-        .from("teams")
-        .update({ status: nextStatus })
-        .eq("id", teamId);
+      let assignedShortlistId: string | null = targetTeam?.shortlist_id ?? null;
+      let resolvedLeadEmail = targetTeam?.lead_email ?? "";
+      let resolvedTeamName = targetTeam?.team_name ?? "";
+      let resolvedDomain = targetTeam?.domain ?? "";
 
-      if (error) {
-        setFetchError(error.message);
-        return;
+      if (nextStatus === "shortlisted") {
+        const { data: rpcData, error } = await supabase.rpc(
+          "shortlist_team",
+          {
+            p_team_id: teamId,
+          }
+        );
+
+        if (error) {
+          setFetchError(error.message);
+          return;
+        }
+
+        const rpcRow = Array.isArray(rpcData)
+          ? (rpcData[0] as ShortlistRpcRow | undefined)
+          : (rpcData as ShortlistRpcRow | null | undefined);
+
+        assignedShortlistId = rpcRow?.shortlist_id ?? assignedShortlistId;
+        resolvedLeadEmail = rpcRow?.lead_email || resolvedLeadEmail;
+        resolvedTeamName = rpcRow?.team_name || resolvedTeamName;
+        resolvedDomain = rpcRow?.domain || resolvedDomain;
+      } else {
+        const { error } = await supabase
+          .from("teams")
+          .update({ status: nextStatus })
+          .eq("id", teamId);
+
+        if (error) {
+          setFetchError(error.message);
+          return;
+        }
       }
 
       const updatedTeams = teams.map((team) =>
-        team.id === teamId ? { ...team, status: nextStatus } : team
+        team.id === teamId
+          ? {
+              ...team,
+              status: nextStatus,
+              shortlist_id:
+                nextStatus === "shortlisted"
+                  ? assignedShortlistId
+                  : team.shortlist_id,
+            }
+          : team
       );
       setTeams(updatedTeams);
 
-      if (nextStatus === "shortlisted" && targetTeam) {
-        const domainShortlistedCount = updatedTeams.filter(
+      // Re-fetch from Supabase so all coordinators see sequential shortlist IDs immediately
+      const { data: refreshedData, error: refreshError } = await supabase
+        .from("teams")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      const latestTeams =
+        !refreshError && refreshedData
+          ? (refreshedData as TeamRecord[])
+          : updatedTeams;
+      if (!refreshError && refreshedData) {
+        setTeams(latestTeams);
+      }
+
+      if (nextStatus === "shortlisted" && resolvedDomain) {
+        const domainShortlistedCount = latestTeams.filter(
           (t) =>
-            t.domain === targetTeam.domain &&
+            t.domain === resolvedDomain &&
             (t.status || "").toLowerCase() === "shortlisted"
         ).length;
 
         if (domainShortlistedCount === 25) {
           setDomainFullNotice(
-            targetTeam.domain === "cybersecurity"
+            resolvedDomain === "cybersecurity"
               ? "Cybersecurity & Blockchain"
               : "Agentic AI"
           );
         }
       }
 
-      if (targetTeam) {
+      if (resolvedLeadEmail && resolvedTeamName) {
         try {
-          console.log("Attempting to send email to:", targetTeam.lead_email);
+          console.log("Attempting to send email to:", resolvedLeadEmail);
           const emailRes = await sendStatusEmail({
-            leadEmail: targetTeam.lead_email,
-            teamName: targetTeam.team_name,
+            leadEmail: resolvedLeadEmail,
+            teamName: resolvedTeamName,
             status: nextStatus,
+            shortlistId:
+              nextStatus === "shortlisted" ? assignedShortlistId : undefined,
           });
 
           if (emailRes.success) {
             setEmailNotice({
               type: "success",
-              message: `Status updated and notification email sent to ${targetTeam.lead_email}.`,
+              message: `Status updated${
+                nextStatus === "shortlisted" && assignedShortlistId
+                  ? ` (${assignedShortlistId})`
+                  : ""
+              } and notification email sent to ${resolvedLeadEmail}.`,
             });
           } else {
             console.error("Status email failed:", emailRes.error);
@@ -326,6 +392,7 @@ export function AdminDashboard() {
       startY: 28,
       head: [
         [
+          "Team ID",
           "Domain",
           "Team Name",
           "College",
@@ -335,6 +402,7 @@ export function AdminDashboard() {
         ],
       ],
       body: shortlistedTeams.map((team) => [
+        team.shortlist_id || "—",
         team.domain === "cybersecurity"
           ? "Cybersecurity & Blockchain"
           : "Agentic AI",
@@ -394,7 +462,8 @@ export function AdminDashboard() {
       normalizedQuery === "" ||
       team.team_name.toLowerCase().includes(normalizedQuery) ||
       team.college_name.toLowerCase().includes(normalizedQuery) ||
-      team.lead_name.toLowerCase().includes(normalizedQuery);
+      team.lead_name.toLowerCase().includes(normalizedQuery) ||
+      (team.shortlist_id ?? "").toLowerCase().includes(normalizedQuery);
 
     return matchesDomain && matchesStatus && matchesQuery;
   });
@@ -748,6 +817,11 @@ export function AdminDashboard() {
                       <h2 className="font-heading text-xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-2xl">
                         {team.team_name}
                       </h2>
+                      {status === "shortlisted" && team.shortlist_id && (
+                        <span className="inline-flex items-center rounded-full border border-cyan-500/45 dark:border-[#00e5ff]/45 bg-cyan-500/15 px-3 py-0.5 font-mono text-xs font-bold tracking-wide text-cyan-800 dark:text-[#00e5ff] shadow-[0_0_16px_-4px_rgba(0,229,255,0.45)]">
+                          {team.shortlist_id}
+                        </span>
+                      )}
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium ${
                           isCyber
