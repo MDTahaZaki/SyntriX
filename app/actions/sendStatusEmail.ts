@@ -40,7 +40,7 @@ export async function sendStatusEmail({
 
     const isShortlisted = status === "shortlisted";
     const safeTeamName = escapeHtml(teamName);
-    const trimmedShortlistId = shortlistId?.trim() || "";
+    const trimmedShortlistId = shortlistId?.trim().toUpperCase() || "";
     const safeShortlistId = trimmedShortlistId
       ? escapeHtml(trimmedShortlistId)
       : "";
@@ -102,7 +102,7 @@ export async function sendStatusEmail({
         <p style="margin: 0 0 16px;"><strong>Congratulations!</strong></p>
         ${
           safeShortlistId
-            ? `<p style="margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.35); color: #38bdf8; font-family: monospace; font-size: 15px;">Your Official Team ID: <strong style="color: #f8fafc;">${safeShortlistId}</strong></p>`
+            ? `<p style="margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.35); color: #38bdf8; font-family: monospace; font-size: 15px;">Your Official Team ID: <strong style="color: #f8fafc; letter-spacing: 0.06em; text-transform: uppercase;">${safeShortlistId}</strong></p>`
             : ""
         }
         <p style="margin: 0 0 16px;">We are pleased to inform you that your team has been shortlisted for Round 2 of SYNTRIX 2027, the National-Level Hackathon organized by Yenepoya Institute of Technology, Moodbidri.</p>

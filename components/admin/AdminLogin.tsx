@@ -4,6 +4,12 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Lock, Mail } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import {
+  ADMIN_LAST_ACTIVITY_KEY,
+  ADMIN_TAB_SESSION_KEY,
+  ADMIN_TIMEOUT_MS,
+  clearAdminClientStorage,
+} from "@/lib/admin/sessionConstants";
 
 export function AdminLogin() {
   const router = useRouter();
@@ -24,8 +30,22 @@ export function AdminLogin() {
         } = await supabase.auth.getSession();
 
         if (!cancelled && session) {
-          router.replace("/admin/dashboard");
-          return;
+          const hasTabSession =
+            window.sessionStorage.getItem(ADMIN_TAB_SESSION_KEY) === "1";
+          const rawLast = window.localStorage.getItem(ADMIN_LAST_ACTIVITY_KEY);
+          const lastActivity = rawLast ? Number(rawLast) : NaN;
+          const isValid =
+            hasTabSession &&
+            Number.isFinite(lastActivity) &&
+            Date.now() - lastActivity < ADMIN_TIMEOUT_MS;
+
+          if (isValid) {
+            router.replace("/admin/dashboard");
+            return;
+          }
+
+          clearAdminClientStorage();
+          await supabase.auth.signOut({ scope: "local" });
         }
       } catch {
         // Ignore missing env / session check errors on login screen
@@ -59,6 +79,16 @@ export function AdminLogin() {
       if (signInError || !data.session) {
         setError("Invalid credentials");
         return;
+      }
+
+      try {
+        window.localStorage.setItem(
+          ADMIN_LAST_ACTIVITY_KEY,
+          String(Date.now())
+        );
+        window.sessionStorage.setItem(ADMIN_TAB_SESSION_KEY, "1");
+      } catch {
+        // Ignore storage write failures
       }
 
       router.push("/admin/dashboard");

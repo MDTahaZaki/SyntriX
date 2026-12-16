@@ -25,6 +25,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase/client";
+import { clearAdminClientStorage } from "@/lib/admin/sessionConstants";
 import { sendStatusEmail } from "@/app/actions/sendStatusEmail";
 import type { TeamMember } from "@/components/registration/types";
 
@@ -207,9 +208,10 @@ export function AdminDashboard() {
   }, [router]);
 
   const handleSignOut = async () => {
+    clearAdminClientStorage();
     try {
       const supabase = getSupabaseClient();
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: "local" });
     } finally {
       router.replace("/admin");
     }
@@ -225,7 +227,8 @@ export function AdminDashboard() {
     setEmailNotice(null);
     try {
       const supabase = getSupabaseClient();
-      let assignedShortlistId: string | null = targetTeam?.shortlist_id ?? null;
+      let assignedShortlistId: string | null =
+        targetTeam?.shortlist_id?.trim().toUpperCase() ?? null;
       let resolvedLeadEmail = targetTeam?.lead_email ?? "";
       let resolvedTeamName = targetTeam?.team_name ?? "";
       let resolvedDomain = targetTeam?.domain ?? "";
@@ -247,7 +250,9 @@ export function AdminDashboard() {
           ? (rpcData[0] as ShortlistRpcRow | undefined)
           : (rpcData as ShortlistRpcRow | null | undefined);
 
-        assignedShortlistId = rpcRow?.shortlist_id ?? assignedShortlistId;
+        assignedShortlistId =
+          (rpcRow?.shortlist_id ?? assignedShortlistId)?.trim().toUpperCase() ||
+          null;
         resolvedLeadEmail = rpcRow?.lead_email || resolvedLeadEmail;
         resolvedTeamName = rpcRow?.team_name || resolvedTeamName;
         resolvedDomain = rpcRow?.domain || resolvedDomain;
@@ -315,7 +320,9 @@ export function AdminDashboard() {
             teamName: resolvedTeamName,
             status: nextStatus,
             shortlistId:
-              nextStatus === "shortlisted" ? assignedShortlistId : undefined,
+              nextStatus === "shortlisted"
+                ? assignedShortlistId?.toUpperCase()
+                : undefined,
           });
 
           if (emailRes.success) {
@@ -323,7 +330,7 @@ export function AdminDashboard() {
               type: "success",
               message: `Status updated${
                 nextStatus === "shortlisted" && assignedShortlistId
-                  ? ` (${assignedShortlistId})`
+                  ? ` (${assignedShortlistId.toUpperCase()})`
                   : ""
               } and notification email sent to ${resolvedLeadEmail}.`,
             });
@@ -402,7 +409,7 @@ export function AdminDashboard() {
         ],
       ],
       body: shortlistedTeams.map((team) => [
-        team.shortlist_id || "—",
+        team.shortlist_id?.toUpperCase() || "—",
         team.domain === "cybersecurity"
           ? "Cybersecurity & Blockchain"
           : "Agentic AI",
@@ -818,8 +825,8 @@ export function AdminDashboard() {
                         {team.team_name}
                       </h2>
                       {status === "shortlisted" && team.shortlist_id && (
-                        <span className="inline-flex items-center rounded-full border border-cyan-500/45 dark:border-[#00e5ff]/45 bg-cyan-500/15 px-3 py-0.5 font-mono text-xs font-bold tracking-wide text-cyan-800 dark:text-[#00e5ff] shadow-[0_0_16px_-4px_rgba(0,229,255,0.45)]">
-                          {team.shortlist_id}
+                        <span className="inline-flex items-center rounded-full border border-cyan-500/45 dark:border-[#00e5ff]/45 bg-cyan-500/15 px-3 py-0.5 font-mono text-xs font-bold uppercase tracking-wide text-cyan-800 dark:text-[#00e5ff] shadow-[0_0_16px_-4px_rgba(0,229,255,0.45)]">
+                          {team.shortlist_id.toUpperCase()}
                         </span>
                       )}
                       <span
