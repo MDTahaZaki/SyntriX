@@ -31,20 +31,20 @@ const FACULTY_COORDINATORS = [
     icon: UserCheck,
   },
   {
-    role: "Hospitality Coordinator",
-    name: "Prof. Rooha Razmid Ahamed",
-    initials: "RR",
-    phone: "+91 98954 62665",
-    tel: "+919895462665",
-    icon: HeartHandshake,
-  },
-  {
     role: "Registration Coordinator",
     name: "Dr. Rameesa K",
     initials: "RK",
     phone: "+91 96453 90939",
     tel: "+919645390939",
     icon: ClipboardCheck,
+  },
+  {
+    role: "Hospitality Coordinator",
+    name: "Prof. Rooha Razmid Ahamed",
+    initials: "RR",
+    phone: "+91 98954 62665",
+    tel: "+919895462665",
+    icon: HeartHandshake,
   },
 ];
 
