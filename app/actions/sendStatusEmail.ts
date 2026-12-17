@@ -1,15 +1,23 @@
 "use server";
 
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isAllowedAdminEmail } from "@/lib/admin/allowlist";
+
 export interface SendStatusEmailParams {
-  leadEmail: string;
-  teamName: string;
+  teamId: string;
   status: "shortlisted" | "rejected";
-  shortlistId?: string | null;
 }
 
 export interface SendStatusEmailResult {
   success: boolean;
   error?: string;
+}
+
+interface TeamEmailRow {
+  team_name: string | null;
+  lead_email: string | null;
+  shortlist_id: string | null;
+  status: string | null;
 }
 
 function escapeHtml(value: string): string {
@@ -22,12 +30,66 @@ function escapeHtml(value: string): string {
 }
 
 export async function sendStatusEmail({
-  leadEmail,
-  teamName,
+  teamId,
   status,
-  shortlistId,
 }: SendStatusEmailParams): Promise<SendStatusEmailResult> {
   try {
+    if (
+      typeof teamId !== "string" ||
+      teamId.trim() === "" ||
+      (status !== "shortlisted" && status !== "rejected")
+    ) {
+      return {
+        success: false,
+        error: "Invalid request parameters.",
+      };
+    }
+
+    const supabase = await createSupabaseServerClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user || !isAllowedAdminEmail(user.email)) {
+      return {
+        success: false,
+        error: "Unauthorized",
+      };
+    }
+
+    const { data: teamData, error: teamError } = await supabase
+      .from("teams")
+      .select("team_name, lead_email, shortlist_id, status")
+      .eq("id", teamId.trim())
+      .single();
+
+    if (teamError || !teamData) {
+      return {
+        success: false,
+        error: "Team record not found.",
+      };
+    }
+
+    const team = teamData as TeamEmailRow;
+    const teamName = team.team_name?.trim() || "";
+    const leadEmail = team.lead_email?.trim() || "";
+    const dbStatus = (team.status || "").trim().toLowerCase();
+
+    if (!teamName || !leadEmail) {
+      return {
+        success: false,
+        error: "Team record is missing required contact details.",
+      };
+    }
+
+    if (dbStatus !== status) {
+      return {
+        success: false,
+        error: "Team status in database does not match requested notification.",
+      };
+    }
+
     const apiKey = process.env.BREVO_API_KEY;
 
     if (!apiKey) {
@@ -40,7 +102,9 @@ export async function sendStatusEmail({
 
     const isShortlisted = status === "shortlisted";
     const safeTeamName = escapeHtml(teamName);
-    const trimmedShortlistId = shortlistId?.trim().toUpperCase() || "";
+    const trimmedShortlistId = isShortlisted
+      ? team.shortlist_id?.trim().toUpperCase() || ""
+      : "";
     const safeShortlistId = trimmedShortlistId
       ? escapeHtml(trimmedShortlistId)
       : "";

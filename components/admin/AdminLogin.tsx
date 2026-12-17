@@ -3,12 +3,13 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Lock, Mail } from "lucide-react";
+import { verifyAdminSession } from "@/app/actions/auth";
+import { performFullAdminLogout } from "@/lib/admin/clientLogout";
 import { getSupabaseClient } from "@/lib/supabase/client";
 import {
   ADMIN_LAST_ACTIVITY_KEY,
   ADMIN_TAB_SESSION_KEY,
   ADMIN_TIMEOUT_MS,
-  clearAdminClientStorage,
 } from "@/lib/admin/sessionConstants";
 
 export function AdminLogin() {
@@ -24,12 +25,9 @@ export function AdminLogin() {
 
     const checkSession = async () => {
       try {
-        const supabase = getSupabaseClient();
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
+        const { authorized } = await verifyAdminSession();
 
-        if (!cancelled && session) {
+        if (!cancelled && authorized) {
           const hasTabSession =
             window.sessionStorage.getItem(ADMIN_TAB_SESSION_KEY) === "1";
           const rawLast = window.localStorage.getItem(ADMIN_LAST_ACTIVITY_KEY);
@@ -44,8 +42,7 @@ export function AdminLogin() {
             return;
           }
 
-          clearAdminClientStorage();
-          await supabase.auth.signOut({ scope: "local" });
+          await performFullAdminLogout();
         }
       } catch {
         // Ignore missing env / session check errors on login screen
@@ -78,6 +75,13 @@ export function AdminLogin() {
 
       if (signInError || !data.session) {
         setError("Invalid credentials");
+        return;
+      }
+
+      const { authorized } = await verifyAdminSession();
+      if (!authorized) {
+        await performFullAdminLogout();
+        setError("Access denied: this account is not an authorized admin.");
         return;
       }
 

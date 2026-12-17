@@ -3,13 +3,13 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Clock, Loader2, LogOut, ShieldCheck } from "lucide-react";
-import { getSupabaseClient } from "@/lib/supabase/client";
+import { verifyAdminSession } from "@/app/actions/auth";
+import { performFullAdminLogout } from "@/lib/admin/clientLogout";
 import {
   ADMIN_LAST_ACTIVITY_KEY,
   ADMIN_TAB_SESSION_KEY,
   ADMIN_TIMEOUT_MS,
   ADMIN_WARNING_BEFORE_MS,
-  clearAdminClientStorage,
 } from "@/lib/admin/sessionConstants";
 
 const ACTIVITY_THROTTLE_MS = 5000;
@@ -39,12 +39,8 @@ export function AdminSessionGuard({ children }: { children: React.ReactNode }) {
     if (isLoggingOutRef.current) return;
     isLoggingOutRef.current = true;
 
-    clearAdminClientStorage();
     try {
-      const supabase = getSupabaseClient();
-      await supabase.auth.signOut({ scope: "local" });
-    } catch {
-      // Proceed to login redirect even if client sign-out errors
+      await performFullAdminLogout();
     } finally {
       router.replace("/admin");
     }
@@ -83,14 +79,11 @@ export function AdminSessionGuard({ children }: { children: React.ReactNode }) {
           return;
         }
 
-        const supabase = getSupabaseClient();
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
+        const { authorized } = await verifyAdminSession();
 
         if (cancelled) return;
 
-        if (!session) {
+        if (!authorized) {
           await performLocalLogout();
           return;
         }

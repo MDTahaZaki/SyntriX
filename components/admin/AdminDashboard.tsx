@@ -25,7 +25,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { getSupabaseClient } from "@/lib/supabase/client";
-import { clearAdminClientStorage } from "@/lib/admin/sessionConstants";
+import { verifyAdminSession } from "@/app/actions/auth";
+import { performFullAdminLogout } from "@/lib/admin/clientLogout";
 import { sendStatusEmail } from "@/app/actions/sendStatusEmail";
 import type { TeamMember } from "@/components/registration/types";
 
@@ -81,6 +82,25 @@ function parseMembers(raw: unknown): TeamMember[] {
     .filter((m) => m.name !== "" || m.phone !== "" || m.email !== "");
 }
 
+const TEAM_SELECT_COLUMNS =
+  "id, team_name, college_name, state, district, domain, lead_name, lead_email, lead_phone, members, ppt_link, video_link, status, shortlist_id, created_at";
+const TEAMS_QUERY_LIMIT = 500;
+
+function getSafeHttpUrl(raw: string): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.href;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function formatTimestamp(iso: string): string {
   try {
     return new Date(iso).toLocaleString("en-IN", {
@@ -122,8 +142,9 @@ export function AdminDashboard() {
       const supabase = getSupabaseClient();
       const { data, error } = await supabase
         .from("teams")
-        .select("*")
-        .order("created_at", { ascending: false });
+        .select(TEAM_SELECT_COLUMNS)
+        .order("created_at", { ascending: false })
+        .limit(TEAMS_QUERY_LIMIT);
 
       if (error) {
         setFetchError(error.message);
@@ -146,19 +167,18 @@ export function AdminDashboard() {
 
     const initDashboard = async () => {
       try {
-        const supabase = getSupabaseClient();
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
+        const { authorized, email } = await verifyAdminSession();
 
         if (cancelled) return;
 
-        if (!session) {
+        if (!authorized) {
+          await performFullAdminLogout();
           router.replace("/admin");
           return;
         }
 
-        setAdminEmail(session.user.email ?? null);
+        const supabase = getSupabaseClient();
+        setAdminEmail(email);
         setAuthChecking(false);
 
         const {
@@ -174,8 +194,9 @@ export function AdminDashboard() {
         setFetchError(null);
         const { data, error } = await supabase
           .from("teams")
-          .select("*")
-          .order("created_at", { ascending: false });
+          .select(TEAM_SELECT_COLUMNS)
+          .order("created_at", { ascending: false })
+          .limit(TEAMS_QUERY_LIMIT);
 
         if (cancelled) return;
         if (error) {
@@ -208,10 +229,8 @@ export function AdminDashboard() {
   }, [router]);
 
   const handleSignOut = async () => {
-    clearAdminClientStorage();
     try {
-      const supabase = getSupabaseClient();
-      await supabase.auth.signOut({ scope: "local" });
+      await performFullAdminLogout();
     } finally {
       router.replace("/admin");
     }
@@ -233,19 +252,37 @@ export function AdminDashboard() {
       let resolvedTeamName = targetTeam?.team_name ?? "";
       let resolvedDomain = targetTeam?.domain ?? "";
 
-      if (nextStatus === "shortlisted") {
-        const { data: rpcData, error } = await supabase.rpc(
-          "shortlist_team",
-          {
-            p_team_id: teamId,
-          }
-        );
+      const rpcName =
+        nextStatus === "shortlisted" ? "shortlist_team" : "reject_team";
+      const { data: rpcData, error } = await supabase.rpc(rpcName, {
+        p_team_id: teamId,
+      });
 
-        if (error) {
-          setFetchError(error.message);
+      if (error) {
+        const msg = error.message || "";
+        if (msg.includes("TEAM_ALREADY_PROCESSED")) {
+          await fetchTeams();
+          setEmailNotice({
+            type: "warning",
+            message:
+              "This team was already processed by another coordinator. The list has been refreshed.",
+          });
           return;
         }
+        if (msg.includes("DOMAIN_FULL")) {
+          await fetchTeams();
+          setEmailNotice({
+            type: "warning",
+            message:
+              "Domain quota (25 teams) is already full. The list has been refreshed.",
+          });
+          return;
+        }
+        setFetchError(error.message);
+        return;
+      }
 
+      if (nextStatus === "shortlisted") {
         const rpcRow = Array.isArray(rpcData)
           ? (rpcData[0] as ShortlistRpcRow | undefined)
           : (rpcData as ShortlistRpcRow | null | undefined);
@@ -256,16 +293,6 @@ export function AdminDashboard() {
         resolvedLeadEmail = rpcRow?.lead_email || resolvedLeadEmail;
         resolvedTeamName = rpcRow?.team_name || resolvedTeamName;
         resolvedDomain = rpcRow?.domain || resolvedDomain;
-      } else {
-        const { error } = await supabase
-          .from("teams")
-          .update({ status: nextStatus })
-          .eq("id", teamId);
-
-        if (error) {
-          setFetchError(error.message);
-          return;
-        }
       }
 
       const updatedTeams = teams.map((team) =>
@@ -285,8 +312,9 @@ export function AdminDashboard() {
       // Re-fetch from Supabase so all coordinators see sequential shortlist IDs immediately
       const { data: refreshedData, error: refreshError } = await supabase
         .from("teams")
-        .select("*")
-        .order("created_at", { ascending: false });
+        .select(TEAM_SELECT_COLUMNS)
+        .order("created_at", { ascending: false })
+        .limit(TEAMS_QUERY_LIMIT);
 
       const latestTeams =
         !refreshError && refreshedData
@@ -316,13 +344,8 @@ export function AdminDashboard() {
         try {
           console.log("Attempting to send email to:", resolvedLeadEmail);
           const emailRes = await sendStatusEmail({
-            leadEmail: resolvedLeadEmail,
-            teamName: resolvedTeamName,
+            teamId,
             status: nextStatus,
-            shortlistId:
-              nextStatus === "shortlisted"
-                ? assignedShortlistId?.toUpperCase()
-                : undefined,
           });
 
           if (emailRes.success) {
@@ -940,25 +963,49 @@ export function AdminDashboard() {
                 <div className="mt-5 flex flex-col gap-4 border-t border-slate-200/75 dark:border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
                   {/* PPT & Video Glass Pill Buttons */}
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={team.ppt_link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full spatial-card spatial-card-hover px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-[#F8FAFC]"
-                    >
-                      <span>📄 View PPT</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                    </a>
+                    {(() => {
+                      const safePptUrl = getSafeHttpUrl(team.ppt_link);
+                      return safePptUrl ? (
+                        <a
+                          href={safePptUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full spatial-card spatial-card-hover px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-[#F8FAFC]"
+                        >
+                          <span>📄 View PPT</span>
+                          <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                        </a>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          className="inline-flex items-center gap-2 rounded-full spatial-card px-4 py-2 text-xs sm:text-sm font-medium text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed"
+                        >
+                          <span>📄 Invalid PPT Link</span>
+                        </span>
+                      );
+                    })()}
 
-                    <a
-                      href={team.video_link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full spatial-card spatial-card-hover px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-[#F8FAFC]"
-                    >
-                      <span>🎥 View Video</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                    </a>
+                    {(() => {
+                      const safeVideoUrl = getSafeHttpUrl(team.video_link);
+                      return safeVideoUrl ? (
+                        <a
+                          href={safeVideoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full spatial-card spatial-card-hover px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-[#F8FAFC]"
+                        >
+                          <span>🎥 View Video</span>
+                          <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                        </a>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          className="inline-flex items-center gap-2 rounded-full spatial-card px-4 py-2 text-xs sm:text-sm font-medium text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed"
+                        >
+                          <span>🎥 Invalid Video Link</span>
+                        </span>
+                      );
+                    })()}
                   </div>
 
                   {/* Shortlist / Reject Actions (Mutually Exclusive) */}
