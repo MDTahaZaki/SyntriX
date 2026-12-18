@@ -55,9 +55,9 @@ export function DomainSelect({ selectedDomain, onSelect }: DomainSelectProps) {
           Choose Your Competition Domain
         </h2>
         <p className="mt-2 text-sm text-slate-600 dark:text-[#94A3B8]">
-          Pick one track for Round 1 online idea screening (20 teams per domain:
-          18 Outside + 2 In-House). Problem statements will be revealed on the
-          spot at the event.
+          Pick one track for Round 1 online idea screening (40 Teams total • 20
+          Teams per domain). Problem statements will be revealed on the spot at
+          the event.
         </p>
         <p className="mt-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 tabular-nums">
           Round 1 is FREE. ₹1,250 registration fee applies only to shortlisted

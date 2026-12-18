@@ -36,7 +36,6 @@ interface TeamRecord {
   id: string;
   team_name: string;
   college_name: string;
-  is_inhouse?: boolean | null;
   state?: string | null;
   district?: string | null;
   domain: string;
@@ -52,22 +51,11 @@ interface TeamRecord {
 }
 
 const DOMAIN_QUOTA = 20;
-const OUTSIDE_QUOTA = 18;
-const INHOUSE_QUOTA = 2;
 
 const RPC_WARNING_MESSAGES: Record<string, string> = {
   DOMAIN_FULL: "This domain has reached the 20-team limit.",
-  OUTSIDE_FULL: "Outside college quota (18/18) is full for this domain.",
-  INHOUSE_FULL: "In-house Yenepoya quota (2/2) is full for this domain.",
   TEAM_ALREADY_PROCESSED: "This team has already been shortlisted or rejected.",
 };
-
-function isTeamInHouse(team: TeamRecord): boolean {
-  if (typeof team.is_inhouse === "boolean") {
-    return team.is_inhouse;
-  }
-  return (team.college_name || "").toLowerCase().includes("yenepoya");
-}
 
 interface ShortlistRpcRow {
   shortlist_id?: string | null;
@@ -102,7 +90,7 @@ function parseMembers(raw: unknown): TeamMember[] {
 }
 
 const TEAM_SELECT_COLUMNS =
-  "id, team_name, college_name, is_inhouse, state, district, domain, lead_name, lead_email, lead_phone, members, ppt_link, video_link, status, shortlist_id, created_at";
+  "id, team_name, college_name, state, district, domain, lead_name, lead_email, lead_phone, members, ppt_link, video_link, status, shortlist_id, created_at";
 const TEAMS_QUERY_LIMIT = 500;
 
 function getSafeHttpUrl(raw: string): string | null {
@@ -483,22 +471,16 @@ export function AdminDashboard() {
   }
 
   const totalSubmissions = teams.length;
-  const cyberShortlistedList = teams.filter(
+  const cyberShortlisted = teams.filter(
     (t) =>
       t.domain === "cybersecurity" &&
       (t.status || "").toLowerCase() === "shortlisted"
-  );
-  const aiShortlistedList = teams.filter(
+  ).length;
+  const aiShortlisted = teams.filter(
     (t) =>
       t.domain === "agentic-ai" &&
       (t.status || "").toLowerCase() === "shortlisted"
-  );
-  const cyberShortlisted = cyberShortlistedList.length;
-  const aiShortlisted = aiShortlistedList.length;
-  const cyberInHouse = cyberShortlistedList.filter(isTeamInHouse).length;
-  const cyberOutside = cyberShortlisted - cyberInHouse;
-  const aiInHouse = aiShortlistedList.filter(isTeamInHouse).length;
-  const aiOutside = aiShortlisted - aiInHouse;
+  ).length;
   const pendingCount = teams.filter(
     (t) => (t.status || "pending").toLowerCase() === "pending"
   ).length;
@@ -542,9 +524,9 @@ export function AdminDashboard() {
               Round 1 Evaluation Dashboard
             </h1>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8]">
-              Showing all registered teams with no cap. The 20-team-per-domain
-              limit ({OUTSIDE_QUOTA} Outside + {INHOUSE_QUOTA} In-House) applies
-              when shortlisted teams advance to Round 2.
+              Showing all registered teams with no cap. The 40 Teams total • 20
+              Teams per domain limit applies when shortlisted teams advance to
+              Round 2.
               {adminEmail ? (
                 <span className="ml-1.5 font-medium text-slate-700 dark:text-slate-200">
                   Signed in as {adminEmail}
@@ -635,10 +617,7 @@ export function AdminDashboard() {
                 {cyberQuotaPct}% quota
               </span>
             </div>
-            <div className="mt-1.5 text-[11px] font-medium text-slate-500 dark:text-[#94A3B8] tabular-nums">
-              Outside: {cyberOutside}/{OUTSIDE_QUOTA} • In-House: {cyberInHouse}/{INHOUSE_QUOTA}
-            </div>
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
               <div
                 style={{ width: `${cyberQuotaPct}%` }}
                 className="h-full rounded-full bg-cyan-500/80 dark:bg-cyan-400/85 transition-all duration-500"
@@ -666,10 +645,7 @@ export function AdminDashboard() {
                 {aiQuotaPct}% quota
               </span>
             </div>
-            <div className="mt-1.5 text-[11px] font-medium text-slate-500 dark:text-[#94A3B8] tabular-nums">
-              Outside: {aiOutside}/{OUTSIDE_QUOTA} • In-House: {aiInHouse}/{INHOUSE_QUOTA}
-            </div>
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
               <div
                 style={{ width: `${aiQuotaPct}%` }}
                 className="h-full rounded-full bg-purple-500/80 dark:bg-purple-400/85 transition-all duration-500"
@@ -902,15 +878,6 @@ export function AdminDashboard() {
                         )}
                         {isCyber ? "Cybersecurity & Blockchain" : "Agentic AI"}
                       </span>
-                      {isTeamInHouse(team) ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                          In-House
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-slate-300/60 dark:border-white/15 bg-slate-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                          Outside
-                        </span>
-                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8]">

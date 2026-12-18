@@ -63,11 +63,11 @@ export function Domains() {
               Two Tracks. Focused Evaluation.
             </h2>
             <p className="mt-4 text-base text-slate-600 dark:text-[#94A3B8]">
-              Select your primary battleground. Each domain admits{" "}
+              Select your primary battleground.{" "}
               <span className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
-                20 teams per domain (18 Outside + 2 In-House)
+                40 Teams total • 20 Teams per domain
               </span>{" "}
-              into Round 2.
+              admitted into Round 2.
             </p>
           </div>
 

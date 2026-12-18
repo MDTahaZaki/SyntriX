@@ -55,7 +55,7 @@ export function Footer() {
               <li className="flex items-start gap-2.5">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
                 <span className="tabular-nums">
-                  40 Shortlisted Teams • 20 Per Domain (18 Outside + 2 In-House)
+                  40 Teams total • 20 Teams per domain
                 </span>
               </li>
             </ul>

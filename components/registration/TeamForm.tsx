@@ -31,10 +31,6 @@ interface FormFieldErrors {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_REGEX = /^\d{10}$/;
 
-function isYenepoyaCollege(collegeName: string): boolean {
-  return collegeName.trim().toLowerCase().includes("yenepoya");
-}
-
 const INPUT_BASE =
   "w-full rounded-2xl spatial-input px-4 py-2.5 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500";
 
@@ -215,12 +211,10 @@ export function TeamForm({
 
     setFieldErrors({});
     setDuplicateError(null);
-    const trimmedCollege = form.college.trim();
     onNext({
       ...form,
       teamName: form.teamName.trim(),
-      college: trimmedCollege,
-      is_inhouse: isYenepoyaCollege(trimmedCollege),
+      college: form.college.trim(),
       state: form.state.trim(),
       district: form.district.trim(),
       leadName: form.leadName.trim(),
@@ -309,29 +303,11 @@ export function TeamForm({
             placeholder="e.g. Yenepoya Institute of Technology"
             value={form.college}
             onChange={(e) => {
-              const nextCollege = e.target.value;
-              setForm((prev) => ({
-                ...prev,
-                college: nextCollege,
-                is_inhouse: isYenepoyaCollege(nextCollege),
-              }));
+              setForm((prev) => ({ ...prev, college: e.target.value }));
               clearFieldError("college");
             }}
             className={fieldErrors.college ? INPUT_ERROR : INPUT_BASE}
           />
-          <div className="mt-2 flex items-center gap-2">
-            {isYenepoyaCollege(form.college) ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 dark:border-cyan-400/30 bg-cyan-500/10 px-3 py-0.5 text-[11px] font-semibold text-cyan-800 dark:text-cyan-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                In-House (Yenepoya)
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 dark:border-purple-400/25 bg-purple-500/10 px-3 py-0.5 text-[11px] font-semibold text-purple-800 dark:text-purple-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
-                Outside College
-              </span>
-            )}
-          </div>
           {fieldErrors.college && (
             <p className="mt-1 text-xs text-rose-500">{fieldErrors.college}</p>
           )}
