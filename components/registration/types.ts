@@ -15,6 +15,7 @@ export interface TeamMember {
 export interface TeamData {
   teamName: string;
   college: string;
+  is_inhouse: boolean;
   state: string;
   district: string;
   leadName: string;

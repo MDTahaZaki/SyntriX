@@ -15,17 +15,18 @@ const HIGHLIGHTS = [
     iconTint: "spatial-card text-slate-800 dark:text-slate-100",
   },
   {
-    value: "50 Teams",
+    value: "40 Teams",
     label: "National Shortlist",
-    description: "Top collegiate and independent squads selected nationwide.",
+    description:
+      "Top squads selected nationwide — 20 per domain (18 Outside + 2 In-House).",
     icon: Users,
     iconTint: "spatial-card text-slate-800 dark:text-slate-100",
   },
   {
-    value: "25 / Domain",
+    value: "20 / Domain",
     label: "Balanced Cohorts",
     description:
-      "Equal capacity across Cybersecurity & Blockchain and Agentic AI.",
+      "18 Outside College + 2 In-House teams per track across Cybersecurity & Blockchain and Agentic AI.",
     icon: ShieldCheck,
     iconTint:
       "border-cyan-500/20 dark:border-cyan-400/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
@@ -63,11 +64,11 @@ export function About() {
               boundaries of next-generation defense and autonomous software.
               Only{" "}
               <span className="font-semibold text-slate-900 dark:text-[#F8FAFC] tabular-nums">
-                50 shortlisted teams
+                40 shortlisted teams
               </span>{" "}
               —{" "}
               <span className="font-semibold text-slate-900 dark:text-[#F8FAFC] tabular-nums">
-                25 per domain
+                20 teams per domain (18 Outside + 2 In-House)
               </span>{" "}
               — enter the arena to ship functional prototypes alongside
               industry mentors.

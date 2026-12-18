@@ -20,7 +20,7 @@ const PROCESS_STEPS = [
     step: "Shortlisting",
     title: "Expert Evaluation",
     description:
-      "Top 25 teams per domain will be shortlisted and invited via email.",
+      "20 teams per domain (18 Outside + 2 In-House) will be shortlisted and invited via email.",
     icon: MailCheck,
     iconTint: "spatial-card text-slate-800 dark:text-slate-100",
   },

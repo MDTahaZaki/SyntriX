@@ -36,6 +36,7 @@ interface TeamRecord {
   id: string;
   team_name: string;
   college_name: string;
+  is_inhouse?: boolean | null;
   state?: string | null;
   district?: string | null;
   domain: string;
@@ -48,6 +49,24 @@ interface TeamRecord {
   status: TeamStatus | string;
   shortlist_id?: string | null;
   created_at: string;
+}
+
+const DOMAIN_QUOTA = 20;
+const OUTSIDE_QUOTA = 18;
+const INHOUSE_QUOTA = 2;
+
+const RPC_WARNING_MESSAGES: Record<string, string> = {
+  DOMAIN_FULL: "This domain has reached the 20-team limit.",
+  OUTSIDE_FULL: "Outside college quota (18/18) is full for this domain.",
+  INHOUSE_FULL: "In-house Yenepoya quota (2/2) is full for this domain.",
+  TEAM_ALREADY_PROCESSED: "This team has already been shortlisted or rejected.",
+};
+
+function isTeamInHouse(team: TeamRecord): boolean {
+  if (typeof team.is_inhouse === "boolean") {
+    return team.is_inhouse;
+  }
+  return (team.college_name || "").toLowerCase().includes("yenepoya");
 }
 
 interface ShortlistRpcRow {
@@ -83,7 +102,7 @@ function parseMembers(raw: unknown): TeamMember[] {
 }
 
 const TEAM_SELECT_COLUMNS =
-  "id, team_name, college_name, state, district, domain, lead_name, lead_email, lead_phone, members, ppt_link, video_link, status, shortlist_id, created_at";
+  "id, team_name, college_name, is_inhouse, state, district, domain, lead_name, lead_email, lead_phone, members, ppt_link, video_link, status, shortlist_id, created_at";
 const TEAMS_QUERY_LIMIT = 500;
 
 function getSafeHttpUrl(raw: string): string | null {
@@ -260,21 +279,14 @@ export function AdminDashboard() {
 
       if (error) {
         const msg = error.message || "";
-        if (msg.includes("TEAM_ALREADY_PROCESSED")) {
+        const matchedCode = Object.keys(RPC_WARNING_MESSAGES).find((code) =>
+          msg.includes(code)
+        );
+        if (matchedCode) {
           await fetchTeams();
           setEmailNotice({
             type: "warning",
-            message:
-              "This team was already processed by another coordinator. The list has been refreshed.",
-          });
-          return;
-        }
-        if (msg.includes("DOMAIN_FULL")) {
-          await fetchTeams();
-          setEmailNotice({
-            type: "warning",
-            message:
-              "Domain quota (25 teams) is already full. The list has been refreshed.",
+            message: RPC_WARNING_MESSAGES[matchedCode],
           });
           return;
         }
@@ -331,7 +343,7 @@ export function AdminDashboard() {
             (t.status || "").toLowerCase() === "shortlisted"
         ).length;
 
-        if (domainShortlistedCount === 25) {
+        if (domainShortlistedCount === DOMAIN_QUOTA) {
           setDomainFullNotice(
             resolvedDomain === "cybersecurity"
               ? "Cybersecurity & Blockchain"
@@ -413,7 +425,7 @@ export function AdminDashboard() {
     doc.setFontSize(10);
     doc.setTextColor(71, 85, 105);
     doc.text(
-      `Exported: ${new Date().toLocaleString("en-IN")} | Total Shortlisted: ${shortlistedTeams.length} (Cybersecurity & Blockchain: ${cyberCount}, Agentic AI: ${aiCount})`,
+      `Exported: ${new Date().toLocaleString("en-IN")} | Total Shortlisted: ${shortlistedTeams.length}/40 (Cybersecurity & Blockchain: ${cyberCount}/${DOMAIN_QUOTA}, Agentic AI: ${aiCount}/${DOMAIN_QUOTA})`,
       14,
       23
     );
@@ -471,12 +483,22 @@ export function AdminDashboard() {
   }
 
   const totalSubmissions = teams.length;
-  const cyberShortlisted = teams.filter(
-    (t) => t.domain === "cybersecurity" && t.status === "shortlisted"
-  ).length;
-  const aiShortlisted = teams.filter(
-    (t) => t.domain === "agentic-ai" && t.status === "shortlisted"
-  ).length;
+  const cyberShortlistedList = teams.filter(
+    (t) =>
+      t.domain === "cybersecurity" &&
+      (t.status || "").toLowerCase() === "shortlisted"
+  );
+  const aiShortlistedList = teams.filter(
+    (t) =>
+      t.domain === "agentic-ai" &&
+      (t.status || "").toLowerCase() === "shortlisted"
+  );
+  const cyberShortlisted = cyberShortlistedList.length;
+  const aiShortlisted = aiShortlistedList.length;
+  const cyberInHouse = cyberShortlistedList.filter(isTeamInHouse).length;
+  const cyberOutside = cyberShortlisted - cyberInHouse;
+  const aiInHouse = aiShortlistedList.filter(isTeamInHouse).length;
+  const aiOutside = aiShortlisted - aiInHouse;
   const pendingCount = teams.filter(
     (t) => (t.status || "pending").toLowerCase() === "pending"
   ).length;
@@ -498,8 +520,14 @@ export function AdminDashboard() {
     return matchesDomain && matchesStatus && matchesQuery;
   });
 
-  const cyberQuotaPct = Math.min(100, Math.round((cyberShortlisted / 25) * 100));
-  const aiQuotaPct = Math.min(100, Math.round((aiShortlisted / 25) * 100));
+  const cyberQuotaPct = Math.min(
+    100,
+    Math.round((cyberShortlisted / DOMAIN_QUOTA) * 100)
+  );
+  const aiQuotaPct = Math.min(
+    100,
+    Math.round((aiShortlisted / DOMAIN_QUOTA) * 100)
+  );
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
@@ -514,8 +542,9 @@ export function AdminDashboard() {
               Round 1 Evaluation Dashboard
             </h1>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8]">
-              Showing all registered teams with no cap. The 25-team-per-domain
-              limit applies when shortlisted teams advance to Round 2.
+              Showing all registered teams with no cap. The 20-team-per-domain
+              limit ({OUTSIDE_QUOTA} Outside + {INHOUSE_QUOTA} In-House) applies
+              when shortlisted teams advance to Round 2.
               {adminEmail ? (
                 <span className="ml-1.5 font-medium text-slate-700 dark:text-slate-200">
                   Signed in as {adminEmail}
@@ -599,14 +628,17 @@ export function AdminDashboard() {
               <div className="font-heading text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] tabular-nums">
                 {cyberShortlisted}
                 <span className="ml-1 text-base font-normal text-slate-400 dark:text-slate-500">
-                  / 25
+                  / {DOMAIN_QUOTA}
                 </span>
               </div>
               <span className="text-[11px] font-medium text-cyan-700 dark:text-cyan-300 tabular-nums">
                 {cyberQuotaPct}% quota
               </span>
             </div>
-            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+            <div className="mt-1.5 text-[11px] font-medium text-slate-500 dark:text-[#94A3B8] tabular-nums">
+              Outside: {cyberOutside}/{OUTSIDE_QUOTA} • In-House: {cyberInHouse}/{INHOUSE_QUOTA}
+            </div>
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
               <div
                 style={{ width: `${cyberQuotaPct}%` }}
                 className="h-full rounded-full bg-cyan-500/80 dark:bg-cyan-400/85 transition-all duration-500"
@@ -627,14 +659,17 @@ export function AdminDashboard() {
               <div className="font-heading text-3xl font-semibold tracking-tight text-slate-900 dark:text-[#F8FAFC] tabular-nums">
                 {aiShortlisted}
                 <span className="ml-1 text-base font-normal text-slate-400 dark:text-slate-500">
-                  / 25
+                  / {DOMAIN_QUOTA}
                 </span>
               </div>
               <span className="text-[11px] font-medium text-purple-700 dark:text-purple-300 tabular-nums">
                 {aiQuotaPct}% quota
               </span>
             </div>
-            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+            <div className="mt-1.5 text-[11px] font-medium text-slate-500 dark:text-[#94A3B8] tabular-nums">
+              Outside: {aiOutside}/{OUTSIDE_QUOTA} • In-House: {aiInHouse}/{INHOUSE_QUOTA}
+            </div>
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
               <div
                 style={{ width: `${aiQuotaPct}%` }}
                 className="h-full rounded-full bg-purple-500/80 dark:bg-purple-400/85 transition-all duration-500"
@@ -644,7 +679,7 @@ export function AdminDashboard() {
         </div>
       </div>
 
-      {/* 25-Team Limit Notification Modal */}
+      {/* 20-Team Limit Notification Modal */}
       {domainFullNotice && (
         <div
           role="dialog"
@@ -670,11 +705,12 @@ export function AdminDashboard() {
               id="domain-full-title"
               className="font-heading text-xl font-semibold text-slate-900 dark:text-[#F8FAFC] sm:text-2xl"
             >
-              Domain Quota Reached (25/25)
+              Domain Quota Reached ({DOMAIN_QUOTA}/{DOMAIN_QUOTA})
             </h2>
 
             <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-base">
-              🎉 Domain Full! You have successfully shortlisted 25 teams for{" "}
+              🎉 Domain Full! You have successfully shortlisted {DOMAIN_QUOTA}{" "}
+              teams for{" "}
               <span className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
                 {domainFullNotice}
               </span>
@@ -866,6 +902,15 @@ export function AdminDashboard() {
                         )}
                         {isCyber ? "Cybersecurity & Blockchain" : "Agentic AI"}
                       </span>
+                      {isTeamInHouse(team) ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                          In-House
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-slate-300/60 dark:border-white/15 bg-slate-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                          Outside
+                        </span>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8]">

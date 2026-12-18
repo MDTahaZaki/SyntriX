@@ -63,16 +63,12 @@ export function Guidelines() {
                 </div>
 
                 <div className="mt-6 font-heading text-3xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:neon-text-glow tabular-nums sm:text-4xl">
-                  ₹1,000 / Team
+                  ₹1,250 / Team
                 </div>
 
                 <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-base">
-                  Round 1 (Idea Screening) is completely{" "}
-                  <strong className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
-                    FREE
-                  </strong>{" "}
-                  to submit. The ₹1,000 fee is applicable ONLY if your team is
-                  shortlisted for Round 2 (On-the-Spot Coding).
+                  Round 1 is FREE. ₹1,250 registration fee applies only to
+                  shortlisted teams for Round 2 (On-the-Spot Coding).
                 </p>
               </div>
             </motion.div>

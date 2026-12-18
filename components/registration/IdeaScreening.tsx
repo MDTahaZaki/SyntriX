@@ -180,10 +180,10 @@ export function IdeaScreening({
       )}
 
       <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm leading-relaxed text-amber-800 dark:text-amber-300">
-        <strong className="font-semibold">Note:</strong> Round 1 Idea
-        Submission is 100% FREE. The ₹1,000 registration fee is only applicable
-        for teams that are shortlisted for Round 2 (On-the-Spot Coding). Payment
-        details will be sent via email to shortlisted teams.
+        <strong className="font-semibold">Note:</strong> Round 1 is FREE. ₹1,250
+        registration fee applies only to shortlisted teams for Round 2
+        (On-the-Spot Coding). Payment details will be sent via email to
+        shortlisted teams.
       </div>
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">

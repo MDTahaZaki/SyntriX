@@ -22,7 +22,7 @@ const DOMAINS: DomainTrack[] = [
     title: "Cybersecurity & Blockchain",
     subtitle:
       "Defend critical infrastructure, harden APIs, secure smart contracts, and neutralize evolving threat vectors in real time.",
-    badge: "0/25 Teams Shortlisted",
+    badge: "0/20 Teams Shortlisted",
     icon: ShieldAlert,
     accentTint:
       "border-cyan-500/20 dark:border-cyan-400/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
@@ -33,7 +33,7 @@ const DOMAINS: DomainTrack[] = [
     title: "Agentic AI",
     subtitle:
       "Architect reliable multi-agent systems capable of reasoning, tool execution, and verifiable autonomy.",
-    badge: "0/25 Teams Shortlisted",
+    badge: "0/20 Teams Shortlisted",
     icon: Bot,
     accentTint:
       "border-purple-500/20 dark:border-purple-400/20 bg-purple-500/10 text-purple-700 dark:text-purple-300",
@@ -63,8 +63,11 @@ export function Domains() {
               Two Tracks. Focused Evaluation.
             </h2>
             <p className="mt-4 text-base text-slate-600 dark:text-[#94A3B8]">
-              Select your primary battleground. Each domain admits up to 25
-              shortlisted teams into Round 2.
+              Select your primary battleground. Each domain admits{" "}
+              <span className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                20 teams per domain (18 Outside + 2 In-House)
+              </span>{" "}
+              into Round 2.
             </p>
           </div>
 

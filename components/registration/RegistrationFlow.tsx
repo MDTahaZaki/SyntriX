@@ -29,6 +29,7 @@ const STEP_LABELS: {
 const INITIAL_TEAM: TeamData = {
   teamName: "",
   college: "",
+  is_inhouse: false,
   state: "",
   district: "",
   leadName: "",
@@ -83,6 +84,7 @@ export function RegistrationFlow() {
       const { error } = await supabase.from("teams").insert({
         team_name: teamData.teamName,
         college_name: teamData.college,
+        is_inhouse: teamData.is_inhouse,
         state: teamData.state,
         district: teamData.district,
         domain,

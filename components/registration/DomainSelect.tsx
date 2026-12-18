@@ -25,7 +25,7 @@ const DOMAIN_OPTIONS: DomainOption[] = [
     title: "Cybersecurity & Blockchain",
     subtitle:
       "Defend critical infrastructure, harden APIs, secure smart contracts, and neutralize evolving threat vectors in real time.",
-    badge: "0/25 Teams Shortlisted",
+    badge: "0/20 Teams Shortlisted",
     icon: ShieldAlert,
     iconTint:
       "border-cyan-500/20 dark:border-cyan-400/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
@@ -36,7 +36,7 @@ const DOMAIN_OPTIONS: DomainOption[] = [
     title: "Agentic AI",
     subtitle:
       "Architect reliable multi-agent systems capable of reasoning, tool execution, and verifiable autonomy.",
-    badge: "0/25 Teams Shortlisted",
+    badge: "0/20 Teams Shortlisted",
     icon: Bot,
     iconTint:
       "border-purple-500/20 dark:border-purple-400/20 bg-purple-500/10 text-purple-700 dark:text-purple-300",
@@ -55,8 +55,13 @@ export function DomainSelect({ selectedDomain, onSelect }: DomainSelectProps) {
           Choose Your Competition Domain
         </h2>
         <p className="mt-2 text-sm text-slate-600 dark:text-[#94A3B8]">
-          Pick one track for Round 1 online idea screening. Problem statements
-          will be revealed on the spot at the event.
+          Pick one track for Round 1 online idea screening (20 teams per domain:
+          18 Outside + 2 In-House). Problem statements will be revealed on the
+          spot at the event.
+        </p>
+        <p className="mt-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 tabular-nums">
+          Round 1 is FREE. ₹1,250 registration fee applies only to shortlisted
+          teams for Round 2.
         </p>
       </div>
 
